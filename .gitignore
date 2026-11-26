@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+dist/
+build/
+*.egg-info/
+
+# Downloaded regulations and the local database are rebuilt by `regtrust run`, never committed.
+data/
+
+.env
+.DS_Store

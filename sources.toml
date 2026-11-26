@@ -1,0 +1,56 @@
+# Regulation sources the pipeline fetches.
+#
+# Each [[document]] is one regulation; each [[document.version]] is one published version of it.
+# Older versions are kept on purpose: GapBench tests whether an agent cites the rule that is
+# in force, not a superseded one.
+#
+# Only links and metadata live in this repo. The documents themselves are downloaded to
+# data/raw/ on your machine and are not committed (see README: "Source documents").
+
+[[document]]
+id = "mas-n626"
+title = "MAS Notice 626: Prevention of Money Laundering and Countering the Financing of Terrorism - Banks"
+jurisdiction = "SG"
+regulator = "MAS"
+topic = "aml-cft"
+page = "https://www.mas.gov.sg/regulation/notices/notice-626"
+
+  [[document.version]]
+  label = "2022-03-01"
+  status = "superseded"
+  url = "https://www.mas.gov.sg/-/media/mas-media-library/regulation/notices/amld/notice-626/mas-notice-626-last-revised-on-1-March-2022-4.pdf"
+
+  [[document.version]]
+  label = "2025-06-30"
+  status = "in-force"
+  url = "https://www.mas.gov.sg/-/media/amld-amendments---30-june-2025/mas-notice-626-amendment--new.pdf"
+
+[[document]]
+id = "mas-airm"
+title = "MAS Guidelines on Artificial Intelligence Risk Management"
+jurisdiction = "SG"
+regulator = "MAS"
+topic = "ai-risk"
+page = "https://www.mas.gov.sg/regulation/guidelines/guidelines-on-artificial-intelligence-risk-management-for-financial-institutions"
+
+  [[document.version]]
+  label = "2026-10-07"
+  status = "in-force"
+  url = "https://www.mas.gov.sg/-/media/mas-media-library/regulation/guidelines/bd/guidelines-on-artificial-intelligence-risk-management-for-financial-institutions/guidelines-on-artificial-intelligence-risk-management.pdf"
+
+[[document]]
+id = "hkma-amlcft-ai"
+title = "HKMA Guideline on Anti-Money Laundering and Counter-Financing of Terrorism (For Authorized Institutions)"
+jurisdiction = "HK"
+regulator = "HKMA"
+topic = "aml-cft"
+page = "https://www.hkma.gov.hk/eng/key-functions/banking/anti-money-laundering-and-counter-financing-of-terrorism/"
+# HKMA guidelines print statutory references in the left margin (e.g. "s.1, Sch. 1, AMLO 1.9 The term...").
+margin_notes = true
+
+  # HKMA's Banking Regulatory Document Repository copy ("Revised May 2023", in force 1 June 2023).
+  # The same text was gazetted as G.N. 3117 of 2023. It replaced the October 2018 version.
+  [[document.version]]
+  label = "2023-05"
+  status = "in-force"
+  url = "https://brdr.hkma.gov.hk/chi/doc-ldg/docId/getPdf/20230525-4-EN/AML-2.pdf"
