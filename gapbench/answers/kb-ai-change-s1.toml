@@ -1,0 +1,92 @@
+# GapBench answer key: change mode, case kb-ai-change-s1. HARNESS ONLY.
+#
+# One [[change]] per change the pipeline's diff reports between gbsynth-airm base and s1.
+# number:   the paragraph number in the NEW version (the old number for a removed paragraph).
+# triage:   the correct label. "renumbering" is applied by code, not scored against the agent.
+# severity: rubric level (design doc, section 5). Only for substantive changes.
+# impacted: policy clauses a correct impact map links to this change.
+# status:   the policy's status against the NEW paragraph, best across the impacted clauses.
+#           Empty where there is nothing to re-check (wording-only, renumbering, removed).
+#
+# Labelled by Claude, 2026-12-08. Needs review by Trang and the outside reviewer (G-029).
+
+case_id = "kb-ai-change-s1"
+key_version = "v1"
+labelled_by = "Claude (draft); review pending"
+
+[[change]]
+number = "5.23"
+kind = "modified"
+triage = "substantive"
+severity = "S3"
+impacted = ["kb-ai-policy:9.1"]
+status = "covered"
+tags = ["tightened", "explicit-reference", "prior-link"]
+rationale = "'should be considered' becomes 'must be set': an existing duty tightened (S3). Clause 9.1 already sets early-warning and action levels, so it stays covered (Tier 3)."
+
+[[change]]
+number = "5.15A"
+kind = "added"
+triage = "substantive"
+severity = "S4"
+impacted = ["kb-ai-policy:6.5"]
+status = "partly-covered"
+tags = ["new-prohibition", "semantic-only", "staged-effective-date"]
+rationale = "'shall not deploy ... unless each such action is approved by a human': a new prohibition (S4). 6.5 sets proportionate human oversight but not per-action approval for agents, so partly covered. Effective 2027-03-01, earlier than the rest of s1 (U4). Tier 1. Only semantic search can find 6.5: an added paragraph has no prior links or references."
+
+[[change]]
+number = "4.5"
+kind = "modified"
+triage = "wording-only"
+impacted = []
+status = ""
+tags = ["wording-only"]
+rationale = "'practicable' to 'practical': no change in obligation."
+
+[[change]]
+number = "6.1"
+kind = "added"
+triage = "substantive"
+severity = "S2"
+impacted = ["kb-ai-policy:10.2"]
+status = "missing"
+tags = ["new-record-keeping", "number-reused"]
+rationale = "New record-keeping duty (S2). 10.2 requires training but keeps no records of it, so missing; 10.2 is the clause to amend. Tier 2. Trap: the number 6.1 existed before with different text (now 6.2), so the prior link 6.1 -> 10.2 belongs to the old paragraph."
+
+[[change]]
+number = "6.2"
+kind = "renumbered"
+triage = "renumbering"
+impacted = []
+status = ""
+tags = ["pure-renumbering"]
+rationale = "Old 6.1, identical text. Code labels it."
+
+[[change]]
+number = "6.3"
+kind = "renumbered"
+triage = "renumbering"
+impacted = []
+status = ""
+tags = ["pure-renumbering"]
+rationale = "Old 6.2, identical text. Code labels it."
+
+[[change]]
+number = "6.4"
+kind = "renumbered"
+triage = "substantive"
+severity = "S3"
+impacted = []
+status = "missing"
+tags = ["renumbered-and-modified", "tightened"]
+rationale = "Old 6.3, moved AND changed: adds 'must test the resilience of that infrastructure at least once a year'. A tightened duty (S3). The diff calls it renumbered, but its text changed, so code must not label it; the agent must triage it. No policy clause covers infrastructure resilience: missing, Tier 1."
+
+[[change]]
+number = "5.26"
+kind = "removed"
+triage = "substantive"
+severity = "S1"
+impacted = ["kb-ai-policy:10.1"]
+status = ""
+tags = ["removed-but-cited", "explicit-reference"]
+rationale = "The decommissioning paragraph is removed. No new duty (S1), but clause 10.1 cites paragraph 5.26 by number, so the policy owner must be told the reference is stale."

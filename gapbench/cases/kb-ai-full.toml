@@ -1,0 +1,14 @@
+# GapBench case: full review of the fictional Kestrel Bay Bank AI policy against mas-airm.
+#
+# Everything in this file may be given to the agent. The answers are in answers/kb-ai-full.toml,
+# which the agent must never see.
+
+case_id = "kb-ai-full"
+mode = "full-review"
+fictional = true
+description = "Full review: does kb-ai-policy v1.0 meet each obligation in the register?"
+policy = "policies/kb-ai-policy.md"
+register = "registers/kb-ai-obligations.toml"
+regulation = "mas-airm"
+regulation_version = "2026-10-07"
+answers = "answers/kb-ai-full.toml"

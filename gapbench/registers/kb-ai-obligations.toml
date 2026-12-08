@@ -1,0 +1,439 @@
+# Kestrel Bay Bank: obligations register for the AI Risk Management Policy.
+#
+# FICTIONAL. PROPOSED in the GapBench PR (governance log G-025); not yet agreed.
+#
+# An obligations register is the bank's own list of the rules it must meet, which policy
+# clause it believes meets each one, and how serious a breach would be. Real compliance teams
+# keep one, and a gap review usually starts from it. Here it is the agent's to-do list for a
+# full review: one finding per obligation.
+#
+# The register is the bank's CLAIM, not the truth. Some mappings are wrong on purpose (see the
+# answer key). The agent may read this file; it must never read gapbench/answers/.
+#
+# risk uses the same S1-S4 scale as the change-mode severity rubric (design doc, section 5),
+# so the "never miss an S4" rule means the same thing in both modes.
+
+register_id = "kb-ai-obligations"
+version = "v1"
+policy_id = "kb-ai-policy"
+regulation = "mas-airm"
+regulation_version = "2026-10-07"
+fictional = true
+
+[[obligation]]
+req_id = "mas-airm:3.4(a)"
+para_id = "mas-airm:3.4"
+item = "(a)"
+version = "2026-10-07"
+text_hash = "3cff350741e78b11"
+quote = "approving and regularly reviewing the overall governance approach for AI risk management"
+obligation = "The board approves and regularly reviews the overall AI governance approach."
+risk = "S3"
+mapped_clauses = ["kb-ai-policy:2.1"]
+
+[[obligation]]
+req_id = "mas-airm:3.4(b)"
+para_id = "mas-airm:3.4"
+item = "(b)"
+version = "2026-10-07"
+text_hash = "3cff350741e78b11"
+quote = "including qualitative statements and quantitative measures for such risks"
+obligation = "AI risk is addressed in the risk appetite framework, with qualitative statements and quantitative measures."
+risk = "S3"
+mapped_clauses = ["kb-ai-policy:2.2"]
+
+[[obligation]]
+req_id = "mas-airm:3.4(d)"
+para_id = "mas-airm:3.4"
+item = "(d)"
+version = "2026-10-07"
+text_hash = "3cff350741e78b11"
+quote = "ensuring it has an adequate understanding of AI to provide effective oversight and challenge"
+obligation = "The board has an adequate understanding of AI to oversee and challenge."
+risk = "S2"
+mapped_clauses = ["kb-ai-policy:2.1"]
+
+[[obligation]]
+req_id = "mas-airm:3.5(e)"
+para_id = "mas-airm:3.5"
+item = "(e)"
+version = "2026-10-07"
+text_hash = "b625bfd329ae12bf"
+quote = "establishing an internal escalation process for managing material risks and exceptions from AI use"
+obligation = "Senior management sets up an internal escalation process for AI incidents, threshold breaches and exceptions."
+risk = "S4"
+mapped_clauses = ["kb-ai-policy:2.4"]
+
+[[obligation]]
+req_id = "mas-airm:3.5(f)"
+para_id = "mas-airm:3.5"
+item = "(f)"
+version = "2026-10-07"
+text_hash = "b625bfd329ae12bf"
+quote = "updating the board on material AI risk issues in a timely manner"
+obligation = "Senior management updates the board on material AI risk issues in time."
+risk = "S2"
+mapped_clauses = ["kb-ai-policy:2.5"]
+
+[[obligation]]
+req_id = "mas-airm:3.6"
+para_id = "mas-airm:3.6"
+item = ""
+version = "2026-10-07"
+text_hash = "31d530050f624f1f"
+quote = "Local senior management remains accountable for ensuring that group frameworks, if adopted for Singapore, adequately address local considerations"
+obligation = "Where a group framework is adopted, local senior management ensures it meets Singapore requirements, has escalation paths, and can demonstrate oversight to MAS."
+risk = "S3"
+mapped_clauses = ["kb-ai-policy:1.2"]
+
+[[obligation]]
+req_id = "mas-airm:4.2"
+para_id = "mas-airm:4.2"
+item = ""
+version = "2026-10-07"
+text_hash = "915c2195f3f8688d"
+quote = "the identification process should minimally cover such AI in services provided by material third-party service providers"
+obligation = "AI identification covers all business areas, including AI in services from material third-party providers."
+risk = "S3"
+mapped_clauses = ["kb-ai-policy:4.1"]
+
+[[obligation]]
+req_id = "mas-airm:4.3"
+para_id = "mas-airm:4.3"
+item = ""
+version = "2026-10-07"
+text_hash = "6ad8c2a84a7709b3"
+quote = "designation of a control function to be responsible for AI identification systems and processes"
+obligation = "A designated control function oversees AI identification, is the final arbiter and keeps records."
+risk = "S3"
+mapped_clauses = ["kb-ai-policy:4.2"]
+
+[[obligation]]
+req_id = "mas-airm:4.4"
+para_id = "mas-airm:4.4"
+item = ""
+version = "2026-10-07"
+text_hash = "4b1fec26815c7e5b"
+quote = "the FI should identify risks that arise from such constraints, and put in place mitigating measures"
+obligation = "Risks from unidentified AI use, such as shadow AI, are identified and mitigated."
+risk = "S3"
+mapped_clauses = ["kb-ai-policy:3.2"]
+
+[[obligation]]
+req_id = "mas-airm:4.5"
+para_id = "mas-airm:4.5"
+item = ""
+version = "2026-10-07"
+text_hash = "4d61fcf2c6b73fa9"
+quote = "establishing an appropriate frequency to update the inventory"
+obligation = "An accurate AI inventory is kept, with a set frequency for updating it."
+risk = "S2"
+mapped_clauses = ["kb-ai-policy:4.3"]
+
+[[obligation]]
+req_id = "mas-airm:4.7"
+para_id = "mas-airm:4.7"
+item = ""
+version = "2026-10-07"
+text_hash = "800b01a7253b5c02"
+quote = "The AI inventory should capture key attributes"
+obligation = "The inventory records key attributes such as purpose, scope, data, risk rating and owners."
+risk = "S2"
+mapped_clauses = ["kb-ai-policy:4.4"]
+
+[[obligation]]
+req_id = "mas-airm:4.10"
+para_id = "mas-airm:4.10"
+item = ""
+version = "2026-10-07"
+text_hash = "35fa42af08725707"
+quote = "establish an assessment methodology to evaluate the risk materiality of an AI use case"
+obligation = "A risk materiality methodology is applied to every AI use case."
+risk = "S4"
+mapped_clauses = ["kb-ai-policy:5.1"]
+
+[[obligation]]
+req_id = "mas-airm:4.11"
+para_id = "mas-airm:4.11"
+item = ""
+version = "2026-10-07"
+text_hash = "70342c1df5a7f14d"
+quote = "ensure that the residual risk materiality of the AI use case meets the"
+obligation = "Assessments cover inherent and residual materiality, and residual materiality is within risk appetite before deployment."
+risk = "S4"
+mapped_clauses = ["kb-ai-policy:5.4"]
+
+[[obligation]]
+req_id = "mas-airm:4.12"
+para_id = "mas-airm:4.12"
+item = ""
+version = "2026-10-07"
+text_hash = "b85f875bdb7d324c"
+quote = "The risk materiality assessment of an AI use case should consider various risk dimensions"
+obligation = "The assessment considers at least impact, complexity and reliance."
+risk = "S3"
+mapped_clauses = ["kb-ai-policy:5.2"]
+
+[[obligation]]
+req_id = "mas-airm:4.13"
+para_id = "mas-airm:4.13"
+item = ""
+version = "2026-10-07"
+text_hash = "d6f00ceba966ffeb"
+quote = "A control function should be designated to establish the risk materiality assessment framework"
+obligation = "A control function sets the assessment framework and approves each rating."
+risk = "S3"
+mapped_clauses = ["kb-ai-policy:5.5"]
+
+[[obligation]]
+req_id = "mas-airm:5.3"
+para_id = "mas-airm:5.3"
+item = ""
+version = "2026-10-07"
+text_hash = "77f5ca8c5b552325"
+quote = "develop and implement contingency plans outlining fallback options"
+obligation = "High-risk AI has tested contingency plans with fallback options, and tested kill-switch protocols."
+risk = "S4"
+mapped_clauses = ["kb-ai-policy:9.2"]
+
+[[obligation]]
+req_id = "mas-airm:5.4(c)"
+para_id = "mas-airm:5.4"
+item = "(c)"
+version = "2026-10-07"
+text_hash = "f58a9f27a1f95592"
+quote = "including assessing data relevance, accuracy, completeness, and recency"
+obligation = "Data quality is assessed (relevance, accuracy, completeness, recency) and monitored for drift and bias."
+risk = "S3"
+mapped_clauses = ["kb-ai-policy:6.1"]
+
+[[obligation]]
+req_id = "mas-airm:5.4(f)"
+para_id = "mas-airm:5.4"
+item = "(f)"
+version = "2026-10-07"
+text_hash = "f58a9f27a1f95592"
+quote = "the need to obtain consent when using sensitive personal data of customers or employees"
+obligation = "Privacy measures apply, including consent where needed for sensitive personal data used by AI."
+risk = "S3"
+mapped_clauses = ["kb-ai-policy:6.2"]
+
+[[obligation]]
+req_id = "mas-airm:5.4(g)"
+para_id = "mas-airm:5.4"
+item = "(g)"
+version = "2026-10-07"
+text_hash = "f58a9f27a1f95592"
+quote = "such as data sourcing, selection, processing and lineage"
+obligation = "Data sourcing, selection, processing and lineage are documented, with approvals recorded."
+risk = "S2"
+mapped_clauses = ["kb-ai-policy:7.3"]
+
+[[obligation]]
+req_id = "mas-airm:5.6"
+para_id = "mas-airm:5.6"
+item = ""
+version = "2026-10-07"
+text_hash = "f65b25f73a921678"
+quote = "the need to inform customers of the use of AI, the consequences of AI-driven decisions, and channels for redress"
+obligation = "Explainability is proportionate to risk, including informing customers of AI use and offering redress where needed."
+risk = "S3"
+mapped_clauses = ["kb-ai-policy:6.3"]
+
+[[obligation]]
+req_id = "mas-airm:5.8"
+para_id = "mas-airm:5.8"
+item = ""
+version = "2026-10-07"
+text_hash = "6aeb225538335c25"
+quote = "the FI should conduct fairness assessments"
+obligation = "Fairness assessments are run where relevant and results documented."
+risk = "S3"
+mapped_clauses = ["kb-ai-policy:6.4"]
+
+[[obligation]]
+req_id = "mas-airm:5.9"
+para_id = "mas-airm:5.9"
+item = ""
+version = "2026-10-07"
+text_hash = "9269c26d28c39a26"
+quote = "take into account automation bias and decision fatigue"
+obligation = "Human oversight is proportionate to risk, with clear roles and authority, and accounts for automation bias and decision fatigue."
+risk = "S3"
+mapped_clauses = ["kb-ai-policy:6.2"]
+
+[[obligation]]
+req_id = "mas-airm:5.9(d)"
+para_id = "mas-airm:5.9"
+item = "(d)"
+version = "2026-10-07"
+text_hash = "9269c26d28c39a26"
+quote = "regularly reviewing human oversight decisions and interventions (including incidents as well as near misses)"
+obligation = "Logs are kept and human oversight decisions, incidents and near misses are reviewed regularly."
+risk = "S2"
+mapped_clauses = ["kb-ai-policy:6.6"]
+
+[[obligation]]
+req_id = "mas-airm:5.10"
+para_id = "mas-airm:5.10"
+item = ""
+version = "2026-10-07"
+text_hash = "76302b5ec2c6020b"
+quote = "testing third-party AI services in the context of the"
+obligation = "Third-party AI is tested in the bank's own context, including with its own data, and the testing is documented."
+risk = "S3"
+mapped_clauses = ["kb-ai-policy:7.4"]
+
+[[obligation]]
+req_id = "mas-airm:5.11(d)"
+para_id = "mas-airm:5.11"
+item = "(d)"
+version = "2026-10-07"
+text_hash = "53d8c5979cc7eb01"
+quote = "receive notifications of updates or changes to third-party AI post-deployment"
+obligation = "The bank is notified of updates or changes to third-party AI after deployment."
+risk = "S3"
+mapped_clauses = ["kb-ai-policy:8.2"]
+
+[[obligation]]
+req_id = "mas-airm:5.14"
+para_id = "mas-airm:5.14"
+item = ""
+version = "2026-10-07"
+text_hash = "3696fffb4bd2b21f"
+quote = "set clear, measurable thresholds"
+obligation = "AI is tested before deployment against clear, measurable thresholds, from real-world scenarios to edge cases."
+risk = "S4"
+mapped_clauses = ["kb-ai-policy:7.1"]
+
+[[obligation]]
+req_id = "mas-airm:5.14(a)"
+para_id = "mas-airm:5.14"
+item = "(a)"
+version = "2026-10-07"
+text_hash = "3696fffb4bd2b21f"
+quote = "mutually agreed upon by business owners, developers and reviewers"
+obligation = "Performance thresholds are agreed by business owners, developers and reviewers."
+risk = "S2"
+mapped_clauses = ["kb-ai-policy:7.2"]
+
+[[obligation]]
+req_id = "mas-airm:5.15"
+para_id = "mas-airm:5.15"
+item = ""
+version = "2026-10-07"
+text_hash = "e08948f5d979ce2f"
+quote = "Evaluation and testing of newer AI developments such as Generative AI and AI agents should cover their key failure modes"
+obligation = "Testing of generative AI and AI agents covers their key failure modes and the effectiveness of guardrails."
+risk = "S4"
+mapped_clauses = ["kb-ai-policy:7.1"]
+
+[[obligation]]
+req_id = "mas-airm:5.17"
+para_id = "mas-airm:5.17"
+item = ""
+version = "2026-10-07"
+text_hash = "1ea736c814a893a4"
+quote = "An FI should document the AI development process to enable reproducibility and auditability"
+obligation = "The development process is documented well enough for an independent party to understand and replicate it."
+risk = "S2"
+mapped_clauses = ["kb-ai-policy:7.3"]
+
+[[obligation]]
+req_id = "mas-airm:5.19"
+para_id = "mas-airm:5.19"
+item = ""
+version = "2026-10-07"
+text_hash = "670b06b4611589ee"
+quote = "AI use cases assessed as having high risk materiality should undergo formal independent validation before deployment"
+obligation = "High-materiality AI gets formal independent validation before deployment."
+risk = "S4"
+mapped_clauses = ["kb-ai-policy:7.5"]
+
+[[obligation]]
+req_id = "mas-airm:5.22(b)"
+para_id = "mas-airm:5.22"
+item = "(b)"
+version = "2026-10-07"
+text_hash = "dc23e71fa50843f2"
+quote = "Conduct vulnerability assessments, penetration testing, and red teaming"
+obligation = "AI systems get vulnerability assessments, penetration testing, red teaming and adversarial testing."
+risk = "S3"
+mapped_clauses = ["kb-ai-policy:8.4"]
+
+[[obligation]]
+req_id = "mas-airm:5.23(a)"
+para_id = "mas-airm:5.23"
+item = "(a)"
+version = "2026-10-07"
+text_hash = "d2251c163a4c6f51"
+quote = "Tiered thresholds (e.g., early warning threshold levels) should be considered"
+obligation = "Monitoring metrics have thresholds, including early-warning levels, and drift checks."
+risk = "S3"
+mapped_clauses = ["kb-ai-policy:9.1"]
+
+[[obligation]]
+req_id = "mas-airm:5.23(b)"
+para_id = "mas-airm:5.23"
+item = "(b)"
+version = "2026-10-07"
+text_hash = "d2251c163a4c6f51"
+quote = "or override mechanisms to rapidly deactivate the AI system"
+obligation = "Incidents are reported, tracked, escalated and resolved; high-risk AI has kill switches or override mechanisms; users can report issues."
+risk = "S4"
+mapped_clauses = ["kb-ai-policy:9.2"]
+
+[[obligation]]
+req_id = "mas-airm:5.24"
+para_id = "mas-airm:5.24"
+item = ""
+version = "2026-10-07"
+text_hash = "e023162f7b40ede6"
+quote = "AI use cases assessed as having high risk materiality should be subject to regular re-validations by independent parties"
+obligation = "High-materiality AI is re-validated regularly by independent parties, and on triggers."
+risk = "S3"
+mapped_clauses = ["kb-ai-policy:9.3"]
+
+[[obligation]]
+req_id = "mas-airm:5.25(a)"
+para_id = "mas-airm:5.25"
+item = "(a)"
+version = "2026-10-07"
+text_hash = "cdec8694001f7de2"
+quote = "Significant changes should trigger appropriate reviews and re-approval processes before implementation"
+obligation = "Significant changes trigger review and re-approval before implementation."
+risk = "S3"
+mapped_clauses = ["kb-ai-policy:9.4"]
+
+[[obligation]]
+req_id = "mas-airm:5.25(c)"
+para_id = "mas-airm:5.25"
+item = "(c)"
+version = "2026-10-07"
+text_hash = "cdec8694001f7de2"
+quote = "Implement enhanced controls for AI that are designed to be updated automatically"
+obligation = "AI that updates automatically has a justification, a definition of what may update, data checks and tighter monitoring."
+risk = "S3"
+mapped_clauses = ["kb-ai-policy:9.4"]
+
+[[obligation]]
+req_id = "mas-airm:5.26"
+para_id = "mas-airm:5.26"
+item = ""
+version = "2026-10-07"
+text_hash = "f028e6554deaef91"
+quote = "clear controls for the eventual retirement or decommissioning of AI"
+obligation = "Retirement controls cover dependencies, data retention, secure removal and notifying stakeholders."
+risk = "S2"
+mapped_clauses = ["kb-ai-policy:10.1"]
+
+[[obligation]]
+req_id = "mas-airm:6.1"
+para_id = "mas-airm:6.1"
+item = ""
+version = "2026-10-07"
+text_hash = "27523ed85fb282e9"
+quote = "providing appropriate training and support to equip employees"
+obligation = "Staff developing, deploying or using AI are competent and trained."
+risk = "S2"
+mapped_clauses = ["kb-ai-policy:10.2"]
