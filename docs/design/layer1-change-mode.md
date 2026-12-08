@@ -178,6 +178,13 @@ thresholds to be agreed by the business owner, developer and reviewer before use
 | S3 | An existing obligation tightened: wider scope, lower threshold, shorter deadline | changed numbers, added "including" lists |
 | S2 | New documentation, record-keeping or reporting duty | "maintain records", "document", "report to" |
 | S1 | Clarification, example or guidance wording | "for example", "may", "should consider" |
+| S0 | Relaxation: a duty removed or narrowed, a new permission or concession, or a whole paragraph deleted | "upon request" replacing a set duty, "may ... in lieu of", "Deleted" |
+
+S0 was added on 2026-12-08 (decided by Trang, `G-032`). A relaxation is still a **substantive**
+change at triage, never wording only: the policy may now be stricter than needed, or cite a rule
+that no longer exists, and the policy owner should decide. Check before using S0 that the duty
+has not simply moved to another paragraph (MAS 626 6.7 in 2025 says "Deleted", but its duty moved
+into 6.6).
 
 **Urgency (code, from the effective date and today's date)**
 
@@ -198,8 +205,12 @@ not "too late".
 | Tier | Which findings | Within the tier |
 | --- | --- | --- |
 | 1 | S4 or S3 change, and the policy is **missing** or **partly covered** | Nearest effective date first (U4 before U1); then missing before partly covered |
-| 2 | Every other gap (S1 or S2, missing or partly covered) | Nearest effective date first; then higher severity |
-| 3 | Clause still **covered** after the change | Nearest effective date first. These only need a quick confirmation |
+| 2 | Every other gap (S0 to S2, missing or partly covered) | Nearest effective date first; then higher severity, so S0 comes last |
+| 3 | Clause still **covered** after the change, including most relaxations | Nearest effective date first. These only need a quick confirmation |
+
+A relaxation (S0) cannot create a gap. When its re-check still finds one, the gap was already
+there; it goes to Tier 2, after every S1 and S2 item, because it is real but not caused by this
+change.
 
 Why tiers rather than multiplying the scores: a multiplied score ranks a new prohibition due in
 two years (S4 × U1) level with a clarification due next week (S1 × U4). A serious change needs

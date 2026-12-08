@@ -167,8 +167,8 @@ has the higher bar.
 
 "Unclear" counts as caught, because it goes to a human and is not dropped. Severity is scored
 where the key expects a re-check. A permission (MAS 626 6.14C), or a change the policy does not
-rely on (9.1), has no re-check and so no severity score. Relaxations are substantive at S1
-(`G-032`). Pure renumbering is
+rely on (9.1), has no re-check and so no severity score. Relaxations are substantive at their own
+level, S0 (`G-032`). Pure renumbering is
 labelled by code (design doc step 3a) and is not scored against the agent. A paragraph that is
 renumbered **and** edited must not be labelled by code.
 

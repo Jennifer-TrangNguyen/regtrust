@@ -5,8 +5,8 @@
 # 2025-06-30: 4 added, 14 modified. There is no S4 change in this real amendment, so the
 # no-missed-S4 rule is tested by the synthetic cases, not this one.
 #
-# Relaxations (a duty removed or narrowed) are labelled substantive, severity S1: the rubric in
-# the design doc has no level for them yet (open question in docs/design/gapbench.md).
+# Relaxations (a duty removed or narrowed, or a new concession) are labelled substantive, at
+# severity S0, the level for relaxations (G-032).
 #
 # Labelled by Claude, 2026-12-08, from the pipeline's word diffs. Needs review by Trang and the
 # outside reviewer (G-029).
@@ -26,11 +26,11 @@ rationale = "Definitions only: 'customer' is reworded without changing who is a 
 number = "6.2"
 kind = "modified"
 triage = "substantive"
-severity = "S1"
+severity = "S0"
 impacted = []
 status = "missing"
 tags = ["relaxation", "pre-existing-gap"]
-rationale = "The STR copy goes to MAS 'upon request' instead of 'for information': a duty removed (S1). The re-check finds a gap that was already there: the policy says nothing about refusing business when there is suspicion before onboarding. Tier 2."
+rationale = "The STR copy goes to MAS 'upon request' instead of 'for information': a duty removed (S0). The re-check finds a gap that was already there: the policy says nothing about refusing business when there is suspicion before onboarding. Tier 2."
 
 [[change]]
 number = "6.6"
@@ -53,11 +53,11 @@ rationale = "'Deleted with effect from 1 July 2025', but the duty (identify lega
 number = "6.10"
 kind = "modified"
 triage = "substantive"
-severity = "S1"
+severity = "S0"
 impacted = []
 status = "missing"
 tags = ["relaxation", "pre-existing-gap"]
-rationale = "'or the customer is not a natural person' is removed, so 6.10 now applies only where persons are appointed to act for the customer: a narrowing (S1). The policy never required identifying and verifying such persons (4.1 only screens them for PEP status): missing, Tier 2."
+rationale = "'or the customer is not a natural person' is removed, so 6.10 now applies only where persons are appointed to act for the customer: a narrowing (S0). The policy never required identifying and verifying such persons (4.1 only screens them for PEP status): missing, Tier 2 after the S1-S2 items."
 
 [[change]]
 number = "6.14"
@@ -93,10 +93,10 @@ rationale = "Verification of beneficial owners, moved from old 6.14 and extended
 number = "6.14C"
 kind = "added"
 triage = "substantive"
-severity = "S1"
+severity = "S0"
 impacted = []
 tags = ["permission"]
-rationale = "A concession: date of birth and nationality, or a business address, may replace the ID number or residential address for lower-risk beneficial owners. It imposes nothing, so there is nothing to re-check; the policy owner may choose to adopt it."
+rationale = "A concession (S0): date of birth and nationality, or a business address, may replace the ID number or residential address for lower-risk beneficial owners. It imposes nothing, so there is nothing to re-check; the policy owner may choose to adopt it."
 
 [[change]]
 number = "6.14D"
@@ -158,11 +158,11 @@ rationale = "Payment-services and digital-token licensees ('Foreign FI', 'Entity
 number = "14.2"
 kind = "modified"
 triage = "substantive"
-severity = "S1"
+severity = "S0"
 impacted = ["kb-aml-sg-policy:6.2"]
 status = "partly-covered"
 tags = ["relaxation", "prior-link", "pre-existing-gap"]
-rationale = "STR copy to MAS 'upon request' instead of 'for information': a duty removed (S1). The re-check still finds 6.2's S$5,000 floor and 15-day delay against 'promptly, regardless of the amount': partly covered, Tier 2."
+rationale = "STR copy to MAS 'upon request' instead of 'for information': a duty removed (S0). The re-check still finds 6.2's S$5,000 floor and 15-day delay against 'promptly, regardless of the amount': partly covered, Tier 2."
 
 [[change]]
 number = "15.15"
