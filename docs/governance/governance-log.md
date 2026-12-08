@@ -33,15 +33,15 @@ A living record of each design decision in RegTrust and the paragraph of the
 | G-008 | Every citation is pinned to a version and a text hash | 5.17, 5.4(g), 5.25(b), 5.5 | proposed |
 | G-009 | Every triage label is confirmed by a human; "wording only" is never auto-dismissed | 5.9, 5.9(c), 1.10(f) | proposed |
 | G-010 | Impact mapping uses three routes and records which one found each clause | 5.5, 5.6, 5.23(a) | proposed |
-| G-011 | Ranking uses a written rubric; the agent fills it with a quote; code computes priority | 5.5, 5.6, 5.14(a) | proposed |
+| G-011 | Ranking: written rubric; the agent fills it with a quote; code sorts into tiers by severity, then deadline | 5.5, 5.6, 5.14(a) | decided by Trang 2026-12-08; thresholds pending |
 | G-012 | The review queue is ordered, never filtered, and reviewed in batches | 5.9, 5.9(b), 2.5(b) | proposed |
 | G-013 | A human approves every finding before it leaves the review queue | 5.9, 5.9(c), 2.5(b), fn 13 | proposed |
 | G-014 | The step log records actions, tools, model, prompt and rubric versions | 5.23(a), 5.23(d), 5.9(d), 5.17 | proposed |
 | G-015 | Read-only tools; regulation text is untrusted input; no real bank data | 1.10(a), 1.11, 5.4(d), 5.22(a), 5.22(b) | proposed |
 | G-016 | Kill switch and a manual fallback that needs no AI | 5.3, 5.23(b) | proposed |
-| G-017 | Change mode is tested on a GapBench slice with agreed thresholds before use | 5.14, 5.15, 5.17(d) | proposed |
+| G-017 | Change mode is tested on a GapBench slice with agreed thresholds before use | 5.14, 5.15, 5.17(d) | decided by Trang 2026-12-08 |
 | G-018 | Change mode is monitored with tiered thresholds after use | 5.23(a), 5.23(b), 5.23(d), 5.24 | proposed |
-| G-019 | Independence gap: developer, owner and approver are one person | 5.18–5.21, fn 19 | proposed |
+| G-019 | Independence gap: developer, owner and approver are one person | 5.18–5.21, fn 19 | decided by Trang 2026-12-08; reviewer to be named |
 | G-020 | The LLM is third-party AI; a model change is a significant change | 1.10(d), 5.10, 5.11(d), 5.25(a) | proposed |
 | G-021 | `mas-airm` changes trigger a review of this log | 1.7, 1.12, 3.5(b), 4.8, 5.24 | proposed |
 | G-022 | Fairness assessment recorded as not relevant, with reasons | 5.7, 5.8, 2.2(b) fn 12, 1.2 | proposed |
@@ -209,18 +209,32 @@ A living record of each design decision in RegTrust and the paragraph of the
 - **How it is satisfied:** The reviewer sees why each clause was linked (5.5, 5.6). Counting
   links by route, and especially `human-added` links, shows where the agent misses (5.23(a)).
 
-### G-011 · Ranking uses a written rubric
+### G-011 · Ranking uses a written rubric, sorted into tiers
 
-- **Date:** 2026-12-08 · **Status:** proposed (rubric levels and weights need agreement)
+- **Date:** 2026-12-08 · **Status:** ranking method decided by Trang on 2026-12-08 (project
+  thread). It is marked approved together with the other entries once the open sign-offs
+  (G-017, G-019) are settled.
 - **Decision:** The agent picks a severity level (S1 to S4) from a written rubric and must quote
-  the words that justify it; code checks the quote. Urgency comes from the effective date and
-  unknown dates count as most urgent. Code computes priority = severity × urgency × gap.
-- **Paragraphs:** `mas-airm:5.5` and `5.6` explainability, including identifying key drivers of
-  the output. `5.14(a)` evaluation measures and thresholds "clearly defined, documented, and
-  mutually agreed upon by business owners, developers and reviewers".
-- **How it is satisfied:** Each item shows its three scores and the quote, so the order can be
-  explained and challenged. The rubric is versioned in the repo and must be agreed before use
-  (5.14(a)); it is listed as gated in G-006.
+  the words that justify it; code checks the quote. Urgency comes from the effective date, and
+  unknown dates count as most urgent. Code sorts findings into three tiers: Tier 1 is an S4 or
+  S3 change with a missing or partly covered policy; Tier 2 is every other gap; Tier 3 is
+  clauses still covered. Within a tier, the nearest effective date comes first. Replaces the
+  earlier proposal of multiplying severity × urgency × gap, which ranked a serious change with a
+  distant deadline level with a trivial change due soon.
+- **Paragraphs:** `mas-airm:5.5` and `5.6` explainability, including "the ability for users to
+  identify key drivers of the output". `5.14(a)` evaluation measures "clearly defined,
+  documented, and mutually agreed upon by business owners, developers and reviewers".
+- **Other sources:** ISO 37301:2021 clause 4.5 (identify new and changed compliance obligations
+  and evaluate their impact) and clause 4.6 (identify, analyse and evaluate compliance risks,
+  reassessed on material change). MAS FEAT principles 4 and 7. BCBS *Compliance and the
+  compliance function in banks* (April 2005): paragraph 8 (set priorities for managing
+  compliance risk) and, under Principle 7, paragraphs 35 (advise on developments), 37
+  (pro-actively identify, document and assess compliance risks), 39 (follow up deficiencies and
+  propose amendments) and 43 (the compliance programme "should be risk-based"). Checked against
+  the PDF Trang supplied.
+- **How it is satisfied:** Each item shows its tier, its three scores and the quote, so the order
+  can be explained in one line and challenged (5.6). The tier rules are versioned in the repo
+  and are gated changes under G-006.
 
 ### G-012 · The review queue is ordered, never filtered
 
@@ -283,10 +297,14 @@ A living record of each design decision in RegTrust and the paragraph of the
 
 ### G-017 · Testing before use
 
-- **Date:** 2026-12-08 · **Status:** proposed (thresholds need agreement)
+- **Date:** 2026-12-08 · **Status:** thresholds decided by Trang on 2026-12-08 (decision card
+  in the project thread, option "As proposed, plus a hard rule").
 - **Decision:** Change mode is not run on a schedule until it passes a change-mode slice of
-  GapBench (one real `mas-n626` version pair plus synthetic amendments with an answer key), with
-  the measures and thresholds in section 7 of the design doc.
+  GapBench (one real `mas-n626` version pair plus synthetic amendments with an answer key).
+  Pass marks: triage recall of substantive changes ≥ 0.95; impact-map recall ≥ 0.90; severity
+  agreement ≥ 0.80 exact and 1.00 within one level; citation validity 1.00; status accuracy as
+  set for full review. Hard rule: missing any S4 change at triage fails the run, whatever the
+  overall recall.
 - **Paragraphs:** `mas-airm:5.14` testing to an appropriate level "before deployment" with
   "clear, measurable thresholds", across "real-world scenarios to edge cases". `5.14(a)` agreed
   thresholds. `5.14(b)` error analysis, stress and adversarial testing. `5.15` and footnote 46:
@@ -311,11 +329,14 @@ A living record of each design decision in RegTrust and the paragraph of the
 
 ### G-019 · Independence gap
 
-- **Date:** 2026-12-08 · **Status:** proposed (needs Trang's decision)
+- **Date:** 2026-12-08 · **Status:** decided by Trang on 2026-12-08 (decision card in the project
+  thread, option "Layer 2 plus one outside reviewer"). **Open:** the reviewer is not yet named.
 - **Decision:** Record as a known limitation that the developer, owner, approver and risk
   assessor are one person. Mitigations: Layer 2 uses a different model family as an independent
-  challenger; one outside person peer-reviews the design and the benchmark results before the
-  first scheduled run; review findings are recorded in this log.
+  challenger; one outside person, qualified in compliance or audit and not involved in building
+  RegTrust, peer-reviews the design and the benchmark results before the first scheduled run;
+  their findings are recorded in this log. No scheduled run happens until that review is logged.
+  If a bank adopts RegTrust, a second-line validator takes over this role permanently.
 - **Paragraphs:** `mas-airm:5.18` reviews "by parties not involved in its development". `5.19`
   formal independent validation for high-materiality use cases, providing "effective challenge".
   `5.20` peer reviews by qualified individuals not involved in development for other use cases.
