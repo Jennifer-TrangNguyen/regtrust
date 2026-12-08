@@ -99,6 +99,11 @@ terms of use.
 | 6 | Scorecard and regression monitoring | Planned |
 | 7 | Governance pack: model cards, risk assessment, MAS FEAT mapping | Planned |
 
+Design documents live in [`docs/design/`](docs/design/), starting with
+[Layer 1 change mode](docs/design/layer1-change-mode.md). Every design decision is recorded in
+the [governance log](docs/governance/governance-log.md) with the paragraph of the MAS Guidelines
+on AI Risk Management it satisfies.
+
 ## Why an AI auditor can be trusted
 
 1. Plain code checks first: does each cited paragraph exist, and does the quote match it?

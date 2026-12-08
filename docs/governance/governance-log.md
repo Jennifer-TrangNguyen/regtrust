@@ -1,0 +1,374 @@
+# Governance log
+
+A living record of each design decision in RegTrust and the paragraph of the
+**MAS Guidelines on Artificial Intelligence Risk Management** it satisfies.
+
+## How to use this log
+
+- **Source.** Paragraph references are to `mas-airm@2026-10-07`, the version stored by the
+  regulation pipeline, written as the pipeline's paragraph IDs: `mas-airm:5.25(c)` is paragraph
+  5.25, item (c). Each citation was checked against the text of the PDF, not written from
+  memory.
+- **One entry per decision.** Entries are never deleted. A decision that is replaced gets status
+  `superseded` and a pointer to the entry that replaces it.
+- **Status.** `proposed` until the system owner signs it off; then `approved`, with name and
+  date. Merging the pull request that adds an entry counts as sign-off, and the approver and
+  date are filled in at merge.
+- **Self-check.** `mas-airm` is itself a watched source. When MAS issues a new version, change
+  mode runs against this log the same way it runs against a bank policy (`G-021`), so entries
+  that cite a changed paragraph are flagged for review.
+
+## Index
+
+| ID | Decision | Main paragraphs | Status |
+| --- | --- | --- | --- |
+| G-000 | Apply the guidelines in full from day one, ahead of their effective dates | 1.8, 1.5, 1.3 | proposed |
+| G-001 | Change mode is a second entry point into Layer 1, inventoried as its own use case | 1.4, 4.5, 4.7, 4.10 | proposed |
+| G-002 | Change mode does not qualify for basic governance under 2.3 | 2.3, 2.4(c), 1.9(d) | proposed |
+| G-003 | Change mode gets its own risk materiality assessment | 4.10–4.13 | proposed |
+| G-004 | Named owner and roles for change mode | 2.5(a), 3.5(d), 4.7, 5.9(a), 5.23(c) | proposed |
+| G-005 | Plain code wherever plain code is enough; AI only for reading comprehension | 1.3 (fn 6), 5.12, 5.13, 5.14(c) | proposed |
+| G-006 | "Updates itself" means regulation data only | 5.25(a)–(c), fn 49 | proposed |
+| G-007 | A human registers each new regulation version and its effective dates | 5.4(c), 5.4(g), 5.25(c), 5.9(c) | proposed |
+| G-008 | Every citation is pinned to a version and a text hash | 5.17, 5.4(g), 5.25(b), 5.5 | proposed |
+| G-009 | Every triage label is confirmed by a human; "wording only" is never auto-dismissed | 5.9, 5.9(c), 1.10(f) | proposed |
+| G-010 | Impact mapping uses three routes and records which one found each clause | 5.5, 5.6, 5.23(a) | proposed |
+| G-011 | Ranking uses a written rubric; the agent fills it with a quote; code computes priority | 5.5, 5.6, 5.14(a) | proposed |
+| G-012 | The review queue is ordered, never filtered, and reviewed in batches | 5.9, 5.9(b), 2.5(b) | proposed |
+| G-013 | A human approves every finding before it leaves the review queue | 5.9, 5.9(c), 2.5(b), fn 13 | proposed |
+| G-014 | The step log records actions, tools, model, prompt and rubric versions | 5.23(a), 5.23(d), 5.9(d), 5.17 | proposed |
+| G-015 | Read-only tools; regulation text is untrusted input; no real bank data | 1.10(a), 1.11, 5.4(d), 5.22(a), 5.22(b) | proposed |
+| G-016 | Kill switch and a manual fallback that needs no AI | 5.3, 5.23(b) | proposed |
+| G-017 | Change mode is tested on a GapBench slice with agreed thresholds before use | 5.14, 5.15, 5.17(d) | proposed |
+| G-018 | Change mode is monitored with tiered thresholds after use | 5.23(a), 5.23(b), 5.23(d), 5.24 | proposed |
+| G-019 | Independence gap: developer, owner and approver are one person | 5.18–5.21, fn 19 | proposed |
+| G-020 | The LLM is third-party AI; a model change is a significant change | 1.10(d), 5.10, 5.11(d), 5.25(a) | proposed |
+| G-021 | `mas-airm` changes trigger a review of this log | 1.7, 1.12, 3.5(b), 4.8, 5.24 | proposed |
+| G-022 | Fairness assessment recorded as not relevant, with reasons | 5.7, 5.8, 2.2(b) fn 12, 1.2 | proposed |
+| G-023 | Fix: the pipeline cannot express "issued but not yet effective" | 1.8, 5.4(c) | proposed |
+
+---
+
+## Entries
+
+### G-000 · Apply the guidelines in full from day one
+
+- **Date:** 2026-12-08 · **Status:** proposed · **Design doc:** [change mode](../design/layer1-change-mode.md)
+- **Decision:** RegTrust applies every section of the guidelines from the start of design, even
+  though they are not yet in effect.
+- **Paragraphs:** `mas-airm:1.8` says the guidelines take effect on 7 October 2027, with
+  Sections 5 and 6 expected by 7 October 2028. `mas-airm:1.5` says they apply to Generative AI
+  and AI agents. `mas-airm:1.3` and footnote 6 put LLMs and AI agents inside the definition of AI.
+- **How it is satisfied:** Layer 1 is an LLM agent, so it is AI under 1.3. Trang chose to apply
+  the guidelines "strictly and throughout the project" (project thread, 2026-12-08), so the later
+  dates in 1.8 are not used as a reason to defer any control.
+
+### G-001 · Change mode is a second entry point into Layer 1, inventoried as its own use case
+
+- **Date:** 2026-12-08 · **Status:** proposed · **Decided by:** Trang (entry point), proposal (inventory)
+- **Decision:** Change mode shares the Layer 1 agent, tools, finding format, IDs and step log. In
+  the AI inventory it is one **system** with two **use cases**: "policy gap review" and
+  "regulatory change impact review".
+- **Paragraphs:** `mas-airm:1.4(b)` defines a system and `1.4(c)` a use case as "a specific
+  real-world context". `mas-airm:4.5` requires an inventory of use cases, systems or models.
+  `mas-airm:4.7` lists attributes including purpose, approved scope of use, data used,
+  dependencies, risk materiality rating and owners. `mas-airm:4.10` requires a risk materiality
+  assessment "for each AI use case".
+- **How it is satisfied:** The two modes have different triggers, inputs and failure modes, so
+  they are different real-world contexts under 1.4(c). Separate inventory rows let each carry its
+  own scope, rating and owner (4.7) and its own assessment (4.10), while sharing one system entry.
+  Footnote 25 to 4.8 suggests agent-specific attributes (tools it can access, guardrails); both
+  rows link to the same tool list.
+
+### G-002 · Change mode does not qualify for basic governance under 2.3
+
+- **Date:** 2026-12-08 · **Status:** proposed
+- **Decision:** Change mode gets the full controls of Sections 3 to 6, not the basic policies of
+  `mas-airm:2.5`.
+- **Paragraphs:** `mas-airm:2.3` allows basic governance only if poor performance "is unlikely
+  to have a material adverse impact", considering regulatory and legal impact (2.3(a)).
+  `mas-airm:2.4(c)` lists "initial review or analysis of documents for internal reference" as a
+  typical example. `mas-airm:1.9(d)` names financial crime risk when AI supports AML work.
+- **How it is satisfied:** Change mode looks like 2.4(c), but its output decides which AML policy
+  clauses get fixed before a new rule takes effect. A miss could leave an obligation unmet, which
+  is a material regulatory impact under 2.3(a). The example in 2.4(c) is therefore not relied on.
+
+### G-003 · Change mode gets its own risk materiality assessment
+
+- **Date:** 2026-12-08 · **Status:** proposed (assessment itself still to be written)
+- **Decision:** Write a risk materiality assessment (RMA) for the change-mode use case, covering
+  inherent and residual materiality, before any scheduled run. Provisional view, to be confirmed
+  in the RMA: inherent **high** (impact: missed AML obligation; complexity: LLM; reliance:
+  scheduled trigger and hidden triage/impact steps); residual target **medium** after the
+  controls in G-009 to G-018.
+- **Paragraphs:** `mas-airm:4.10` (methodology applied to each use case), `4.11` (inherent and
+  residual; residual within risk appetite before deployment), `4.12(a)` impact, `4.12(b)`
+  complexity, `4.12(c)` reliance, "including the extent of autonomy granted", and `4.13` (a
+  control function approves the rating).
+- **How it is satisfied:** The design doc (section 8) records the dimensions that change for this
+  use case. The RMA document will score all three dimensions. Who acts as the 4.13 control
+  function in a one-person project is part of G-019.
+
+### G-004 · Named owner and roles for change mode
+
+- **Date:** 2026-12-08 · **Status:** proposed
+- **Decision:** Trang is the named owner of both Layer 1 use cases, the approver of findings,
+  the person who registers new regulation versions (step 1), and the accountable person for
+  monitoring and incidents, until a bank deploys the system and reassigns these roles.
+- **Paragraphs:** `mas-airm:2.5(a)` clear accountability; `3.5(d)` clear roles and
+  responsibilities; `4.7` key roles such as owners in the inventory; `5.9(a)` roles for human
+  oversight, including escalation; `5.23(c)` "an appropriate accountable person" for monitoring
+  and incidents.
+- **How it is satisfied:** Each role is named in the inventory entry. Holding all of them in one
+  person is a known weakness, recorded in G-019.
+
+### G-005 · Plain code wherever plain code is enough
+
+- **Date:** 2026-12-08 · **Status:** proposed
+- **Decision:** Detection, diffing, renumbering triage, citation re-pinning, urgency and priority
+  are plain code. The agent only does triage of real text changes, semantic search for impacted
+  clauses, coverage re-checks and choosing a severity level.
+- **Paragraphs:** `mas-airm:1.3` and footnote 6 exclude rule-based tools from the definition of
+  AI. `mas-airm:5.12` asks for documented selection considerations "particularly when selecting
+  more complex systems ... over simpler or conventional alternatives". `mas-airm:5.13` asks to
+  weigh benefits against risks such as hallucination. `mas-airm:5.14(c)` favours "simpler models
+  unless higher complexity is justified".
+- **How it is satisfied:** Each AI step in the design doc (section 2) is one where plain code
+  cannot do the job (reading whether a change creates an obligation). Every other step stays
+  deterministic, which keeps the AI surface, and the testing burden, small.
+
+### G-006 · "Updates itself" means regulation data only
+
+- **Date:** 2026-12-08 · **Status:** proposed
+- **Decision:** The only thing that updates without a person is regulation text entering the
+  store and draft findings being produced from it. Prompts, tools, permissions, rubric,
+  thresholds and the model go through change control. See the table in section 3 of the design
+  doc.
+- **Paragraphs:** `mas-airm:5.25(a)` significant changes trigger review and re-approval;
+  footnote 49 lists "training data, model or system architectures, key assumptions, scope of use,
+  or possible impact of the change on downstream AI systems". `5.25(b)` change control with
+  version control and rollback. `5.25(c)` for AI updated automatically: "strict justifications",
+  "clear definitions of what can be updated automatically", "enhanced data quality checks" and
+  "more stringent performance monitoring".
+- **How it is satisfied:** The justification (5.25(c)) is that regulation text must be current
+  or every finding is wrong. The definition of what may update is the table. Enhanced data
+  quality checks are the pipeline's blocking checks. Stringent monitoring is G-018. Everything
+  else is in git, versioned and reviewed (5.25(b)).
+
+### G-007 · A human registers each new regulation version and its effective dates
+
+- **Date:** 2026-12-08 · **Status:** proposed
+- **Decision:** The page watcher only raises an alert. A named person adds the version to
+  `sources.toml` with its status, issue date and effective date(s). A new version never becomes
+  "in force" for full-review mode without that record.
+- **Paragraphs:** `mas-airm:5.4(c)` data quality, including "accuracy, completeness, and
+  recency". `5.4(g)` documentation of "data sourcing" and "recording approvals ... related to
+  data". `5.25(c)` enhanced controls for automatic updates. `5.9(c)` designing systems to enable
+  human oversight.
+- **How it is satisfied:** Effective dates drive urgency, and wrong ones silently mis-rank every
+  finding, so they are entered by a person from the regulator's text (5.4(c)). The registration
+  record (who, when, source URL, file hash) is the data approval record of 5.4(g).
+
+### G-008 · Every citation is pinned to a version and a text hash
+
+- **Date:** 2026-12-08 · **Status:** proposed
+- **Decision:** A citation is `{para_id, version, text_hash}`, for regulation paragraphs and
+  policy clauses alike.
+- **Paragraphs:** `mas-airm:5.17` documentation detailed enough for an independent party "to
+  understand and potentially replicate". `5.4(g)` data lineage. `5.25(b)` traceability and the
+  ability to roll back. `5.5` transparency so users can assess reliability.
+- **How it is satisfied:** `para_id` alone is stable by number, so after a renumbering the same
+  ID can point at different text. Pinning the version and hash lets a reviewer, and Layer 2,
+  reproduce exactly what the agent read.
+
+### G-009 · Every triage label is confirmed by a human
+
+- **Date:** 2026-12-08 · **Status:** proposed
+- **Decision:** The agent proposes "substantive", "wording only" or "unclear" for each added,
+  removed or modified paragraph, with a reason quoting the changed words. A person confirms or
+  overrides each label, seeing the word diff, before any change is dropped. Only pure
+  renumbering (identical text) is labelled by code without confirmation.
+- **Paragraphs:** `mas-airm:5.9` human oversight proportionate to risk, taking into account
+  "automation bias and decision fatigue". `5.9(c)` mechanisms to escalate outputs for human
+  review where pre-defined conditions are met. `1.10(f)` human-factor risks including automation
+  bias.
+- **How it is satisfied:** A wrong "wording only" label removes a real obligation before any
+  human sees a finding, so this is where human review must sit. Relaxing it is open question 2
+  in the design doc and would need benchmark evidence and a new entry.
+
+### G-010 · Impact mapping uses three routes and records which one found each clause
+
+- **Date:** 2026-12-08 · **Status:** proposed
+- **Decision:** Policy clauses are linked to a change by prior approved findings, by explicit
+  paragraph references (plain code), and by the agent's semantic search. Each link records its
+  route; links the reviewer adds by hand are recorded as `human-added`.
+- **Paragraphs:** `mas-airm:5.5` transparency to let users assess "reliability and limitations".
+  `5.6` the ability for users to identify key drivers of the output. `5.23(a)` where relevant,
+  monitoring "information flow and decision-making paths ... such as reasoning processes,
+  actions taken, tools used".
+- **How it is satisfied:** The reviewer sees why each clause was linked (5.5, 5.6). Counting
+  links by route, and especially `human-added` links, shows where the agent misses (5.23(a)).
+
+### G-011 · Ranking uses a written rubric
+
+- **Date:** 2026-12-08 · **Status:** proposed (rubric levels and weights need agreement)
+- **Decision:** The agent picks a severity level (S1 to S4) from a written rubric and must quote
+  the words that justify it; code checks the quote. Urgency comes from the effective date and
+  unknown dates count as most urgent. Code computes priority = severity × urgency × gap.
+- **Paragraphs:** `mas-airm:5.5` and `5.6` explainability, including identifying key drivers of
+  the output. `5.14(a)` evaluation measures and thresholds "clearly defined, documented, and
+  mutually agreed upon by business owners, developers and reviewers".
+- **How it is satisfied:** Each item shows its three scores and the quote, so the order can be
+  explained and challenged. The rubric is versioned in the repo and must be agreed before use
+  (5.14(a)); it is listed as gated in G-006.
+
+### G-012 · The review queue is ordered, never filtered
+
+- **Date:** 2026-12-08 · **Status:** proposed
+- **Decision:** Priority orders the queue but never hides an item. A run counts as reviewed only
+  when every item has a decision. Large runs are split into batches.
+- **Paragraphs:** `mas-airm:5.9` names "automation bias and decision fatigue as the use of AI
+  increases in speed and scale". `5.9(b)` reviewers need "the necessary authority and ability to
+  intervene". `2.5(b)` mandatory human review and validation of AI outputs.
+- **How it is satisfied:** A low-priority item can be wrongly ranked; hiding it would turn a
+  ranking error into a missed finding. Batching limits fatigue.
+
+### G-013 · A human approves every finding
+
+- **Date:** 2026-12-08 · **Status:** proposed
+- **Decision:** Findings from change mode, including from scheduled runs, are drafts until a
+  person approves, edits or rejects them. Reports are built only from approved findings.
+- **Paragraphs:** `mas-airm:5.9`, `5.9(c)`, `2.5(b)` "mandatory human review and validation of
+  AI outputs prior to use", and footnote 13 to 2.4: humans "should be reviewing and checking the
+  outputs before using them".
+- **How it is satisfied:** The review state is a field on every finding, and the report builder
+  reads only approved findings.
+
+### G-014 · The step log records actions, tools, model, prompt and rubric versions
+
+- **Date:** 2026-12-08 · **Status:** proposed
+- **Decision:** The shared step log stores, per step: run, mode, trigger, tool, input and output
+  IDs, model and model version, prompt version, rubric version, time and the agent's stated
+  reason.
+- **Paragraphs:** `mas-airm:5.23(a)` monitoring "reasoning processes, actions taken, tools
+  used". `5.23(d)` for AI agents, "logging prompts and model responses, together with applicable
+  model versions and reasoning processes used". `5.9(d)` documenting logs to review human
+  oversight. `5.17` reproducibility.
+- **How it is satisfied:** Every finding and change item points to the step that made it, so a
+  reviewer or Layer 2 can replay the path.
+
+### G-015 · Read-only tools; regulation text is untrusted input; no real bank data
+
+- **Date:** 2026-12-08 · **Status:** proposed
+- **Decision:** Change mode uses the same read-only tools as full review and adds no tool that
+  writes; its only write is to the store of draft findings. Paragraph text is passed to the agent as data. Only fictional
+  bank policies are used. The benchmark includes a paragraph with injected instructions.
+- **Paragraphs:** `mas-airm:1.10(a)` prompt injection and data poisoning. `1.11` agents with
+  tools executing unauthorised actions. `5.4(d)` data classification. `5.22(a)` least privilege.
+  `5.22(b)` testing against adversarial threats such as manipulation and poisoning.
+- **How it is satisfied:** Read-only tools bound what a manipulated agent can do (1.11, 5.22(a)).
+  The injection test case checks the guardrail works (5.22(b)). Fictional data means no
+  sensitive data is processed (5.4(d)).
+
+### G-016 · Kill switch and a manual fallback
+
+- **Date:** 2026-12-08 · **Status:** proposed
+- **Decision:** A configuration flag disables change mode, including scheduled runs. The fallback
+  is the analyst reading `regtrust diff --verbose`, which uses no AI.
+- **Paragraphs:** `mas-airm:5.3` contingency plans with "alternative systems or manual
+  processes" for high-risk use cases, and tested activation protocols for kill switches.
+  `5.23(b)` kill switches or override mechanisms for high-materiality AI.
+- **How it is satisfied:** The fallback already exists and is tested by the pipeline's test
+  suite. The kill switch gets its own test when change mode is built.
+
+### G-017 · Testing before use
+
+- **Date:** 2026-12-08 · **Status:** proposed (thresholds need agreement)
+- **Decision:** Change mode is not run on a schedule until it passes a change-mode slice of
+  GapBench (one real `mas-n626` version pair plus synthetic amendments with an answer key), with
+  the measures and thresholds in section 7 of the design doc.
+- **Paragraphs:** `mas-airm:5.14` testing to an appropriate level "before deployment" with
+  "clear, measurable thresholds", across "real-world scenarios to edge cases". `5.14(a)` agreed
+  thresholds. `5.14(b)` error analysis, stress and adversarial testing. `5.15` and footnote 46:
+  testing of AI agents should cover "key failure modes and the effectiveness of associated
+  guardrails". `5.17(d)` documenting measures, thresholds and results.
+- **How it is satisfied:** The failure modes named in the design (silent triage miss, impact-map
+  miss, wrong effective date, injection) each have a test case and a threshold. Results are
+  committed with the benchmark.
+
+### G-018 · Monitoring after use
+
+- **Date:** 2026-12-08 · **Status:** proposed
+- **Decision:** Track per run: overturned triage labels (by label), `human-added` impact links,
+  changed severity levels, time to decision against time to effective date, and failed runs. Each
+  has an early-warning level and an action level. Breaching an action level is logged as an
+  incident and triggers a re-validation.
+- **Paragraphs:** `mas-airm:5.23(a)` key metrics with "tiered thresholds (e.g., early warning
+  threshold levels)". `5.23(b)` incident and issue management. `5.23(d)` records of monitoring and
+  remediation. `5.24` re-validation triggered by "alerts or breaches from ongoing monitoring".
+- **How it is satisfied:** The metrics come straight from the step log and review records, so no
+  extra data collection is needed.
+
+### G-019 · Independence gap
+
+- **Date:** 2026-12-08 · **Status:** proposed (needs Trang's decision)
+- **Decision:** Record as a known limitation that the developer, owner, approver and risk
+  assessor are one person. Mitigations: Layer 2 uses a different model family as an independent
+  challenger; one outside person peer-reviews the design and the benchmark results before the
+  first scheduled run; review findings are recorded in this log.
+- **Paragraphs:** `mas-airm:5.18` reviews "by parties not involved in its development". `5.19`
+  formal independent validation for high-materiality use cases, providing "effective challenge".
+  `5.20` peer reviews by qualified individuals not involved in development for other use cases.
+  `5.21` review findings reported to an approval body. Footnote 19 to 3.5(d) describes the three
+  lines of defence.
+- **How it is satisfied:** Only partly. A real deployment needs a second-line validator. This
+  entry exists so the gap is visible rather than assumed away.
+
+### G-020 · The LLM is third-party AI; a model change is a significant change
+
+- **Date:** 2026-12-08 · **Status:** proposed
+- **Decision:** The model and model version are pinned in config and logged on every step
+  (G-014). Changing either requires a full GapBench re-run and sign-off before use.
+- **Paragraphs:** `mas-airm:1.10(d)` third-party AI risks. `5.10` testing third-party AI "in the
+  context of the FI's use cases". `5.11(d)` managing updates or changes to third-party AI
+  post-deployment. `5.25(a)` significant changes trigger review and re-approval.
+- **How it is satisfied:** GapBench is the in-context test (5.10). Pinning plus re-testing is the
+  change management of 5.11(d) and 5.25(a).
+
+### G-021 · `mas-airm` changes trigger a review of this log
+
+- **Date:** 2026-12-08 · **Status:** proposed
+- **Decision:** `mas-airm` stays a watched source. When a new version is registered, change mode
+  treats this governance log as a policy document: entries citing changed paragraphs are flagged
+  for review.
+- **Paragraphs:** `mas-airm:1.7` regularly review adequacy against AI developments. `1.12` the
+  guidelines "will be updated or augmented as necessary". `3.5(b)` revising frameworks to keep
+  pace with "relevant regulatory requirements". `4.8` regularly reviewing inventory design.
+  `5.24` reviews triggered by "regulatory ... developments".
+- **How it is satisfied:** The system that tracks regulatory change also tracks the regulation
+  that governs it, so the log cannot quietly go stale.
+
+### G-022 · Fairness recorded as not relevant, with reasons
+
+- **Date:** 2026-12-08 · **Status:** proposed
+- **Decision:** No fairness assessment is run for change mode. Its inputs are regulations and
+  fictional internal policies, with no customer or employee data, and its output does not decide
+  any outcome for an individual.
+- **Paragraphs:** `mas-airm:5.7` fairness controls calibrated to context. `5.8` assessments
+  "where fairness considerations are relevant". `2.2(b)` and footnote 12: controls such as
+  fairness "may be more relevant" for credit scoring and similar uses, while data management,
+  safety and cybersecurity controls still apply. `1.2` FEAT principles continue to apply.
+- **How it is satisfied:** The reasons are written down so the decision can be revisited if the
+  inputs change (for example, real policies naming customer segments). The FEAT mapping itself is
+  pending (design doc, open question 5).
+
+### G-023 · Fix: the pipeline cannot express "issued but not yet effective"
+
+- **Date:** 2026-12-08 · **Status:** proposed (code change for a later PR)
+- **Decision:** Add `issued`, `effective`, optional `effective_by_section` and a status
+  `issued-not-yet-effective` to regulation versions, and correct `mas-airm` 2026-10-07, which
+  `sources.toml` currently marks `in-force`.
+- **Paragraphs:** `mas-airm:1.8` takes effect on 7 October 2027, with Sections 5 and 6 by
+  7 October 2028. `mas-airm:5.4(c)` data accuracy and recency.
+- **How it is satisfied:** Not yet. Found while designing change mode, whose urgency score
+  depends on these dates.
