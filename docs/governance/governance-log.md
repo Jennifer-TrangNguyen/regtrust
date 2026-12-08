@@ -227,8 +227,11 @@ A living record of each design decision in RegTrust and the paragraph of the
 - **Other sources:** ISO 37301:2021 clause 4.5 (identify new and changed compliance obligations
   and evaluate their impact) and clause 4.6 (identify, analyse and evaluate compliance risks,
   reassessed on material change). MAS FEAT principles 4 and 7. BCBS *Compliance and the
-  compliance function in banks* (2005), risk-based compliance programme: **principle and
-  paragraph numbers not yet checked against the text**, because the BIS site was unreachable.
+  compliance function in banks* (April 2005): paragraph 8 (set priorities for managing
+  compliance risk) and, under Principle 7, paragraphs 35 (advise on developments), 37
+  (pro-actively identify, document and assess compliance risks), 39 (follow up deficiencies and
+  propose amendments) and 43 (the compliance programme "should be risk-based"). Checked against
+  the PDF Trang supplied.
 - **How it is satisfied:** Each item shows its tier, its three scores and the quote, so the order
   can be explained in one line and challenged (5.6). The tier rules are versioned in the repo
   and are gated changes under G-006.

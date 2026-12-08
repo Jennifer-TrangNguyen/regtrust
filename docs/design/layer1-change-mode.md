@@ -217,11 +217,15 @@ are plain code, not a model judgement.
   Clause 4.6 asks the organisation to "identify, analyse and evaluate its compliance risks", and
   to reassess them "whenever there are material changes". Change mode does exactly this, and
   the tiers are the "evaluate" step.
-- **BCBS, *Compliance and the compliance function in banks* (April 2005)** sets out the
-  compliance function's job of identifying and assessing compliance risk and running a
-  risk-based compliance programme. *Not yet checked against the text:* the BIS website could
-  not be reached from the build environment, so the exact principle and paragraph numbers will
-  be added once the PDF is read.
+- **BCBS, *Compliance and the compliance function in banks* (April 2005).** Paragraph 8: a bank
+  should "set priorities for the management of its compliance risk in a way that is consistent
+  with its own risk management strategy". Under Principle 7, paragraph 35 asks the compliance
+  function to keep senior management "informed on developments" in compliance laws and rules;
+  paragraph 37 to "on a pro-active basis, identify, document and assess the compliance risks";
+  paragraph 39 to "promptly follow up any identified deficiencies, and, where necessary,
+  formulate proposals for amendments"; and paragraph 43 says the compliance programme "should
+  be risk-based". The paper does not prescribe a ranking method. The tiers are our way of
+  making these priorities explicit.
 - **MAS FEAT principles (2018, updated 2019).** Principle 4 asks that AI-driven decisions be
   "regularly reviewed so that models behave as designed and intended", and Principle 7 asks
   that use of AI be "approved by an appropriate internal authority". The tiers make the order
