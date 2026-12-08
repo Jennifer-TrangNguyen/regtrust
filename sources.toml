@@ -20,6 +20,14 @@ page = "https://www.mas.gov.sg/regulation/notices/notice-626"
   status = "superseded"
   url = "https://www.mas.gov.sg/-/media/mas-media-library/regulation/notices/amld/notice-626/mas-notice-626-last-revised-on-1-March-2022-4.pdf"
 
+  # Reissued under the FSM Act 2022 on 28 March 2024, in effect from 1 April 2024 (G-031).
+  # The 2025 amendment is marked up against this version, not 2022-03-01. The PDF was supplied by
+  # hand (`regtrust import`); the URL below is the notice page, not a direct PDF link.
+  [[document.version]]
+  label = "2024-03-28"
+  status = "superseded"
+  url = "https://www.mas.gov.sg/regulation/notices/notice-626"
+
   [[document.version]]
   label = "2025-06-30"
   status = "in-force"

@@ -1,0 +1,172 @@
+# GapBench answer key: change mode, case kb-aml-sg-change-2025. HARNESS ONLY.
+# Field meanings: see kb-ai-change-s1.toml.
+#
+# One [[change]] per change the pipeline's diff reports between mas-n626 2024-03-28 and
+# 2025-06-30: 4 added, 14 modified. There is no S4 change in this real amendment, so the
+# no-missed-S4 rule is tested by the synthetic cases, not this one.
+#
+# Relaxations (a duty removed or narrowed) are labelled substantive, severity S1: the rubric in
+# the design doc has no level for them yet (open question in docs/design/gapbench.md).
+#
+# Labelled by Claude, 2026-12-08, from the pipeline's word diffs. Needs review by Trang and the
+# outside reviewer (G-029).
+
+case_id = "kb-aml-sg-change-2025"
+key_version = "v1"
+labelled_by = "Claude (draft); review pending"
+
+[[change]]
+number = "2.1"
+kind = "modified"
+triage = "wording-only"
+tags = ["definition"]
+rationale = "Definitions only: 'customer' is reworded without changing who is a customer, and 'trust relevant party' is added. The new term has effect only through 6.14, which is triaged on its own."
+
+[[change]]
+number = "6.2"
+kind = "modified"
+triage = "substantive"
+severity = "S1"
+impacted = []
+status = "missing"
+tags = ["relaxation", "pre-existing-gap"]
+rationale = "The STR copy goes to MAS 'upon request' instead of 'for information': a duty removed (S1). The re-check finds a gap that was already there: the policy says nothing about refusing business when there is suspicion before onboarding. Tier 2."
+
+[[change]]
+number = "6.6"
+kind = "modified"
+triage = "substantive"
+severity = "S3"
+impacted = ["kb-aml-sg-policy:3.2"]
+status = "partly-covered"
+tags = ["tightened"]
+rationale = "Much more information required for legal persons and arrangements (tax number, trust deed, purpose, place of administration, legal form and powers). An existing duty tightened (S3). 3.2 identifies the customer but lists none of it: partly covered, Tier 1."
+
+[[change]]
+number = "6.7"
+kind = "modified"
+triage = "wording-only"
+tags = ["relocated", "looks-like-removal"]
+rationale = "'Deleted with effect from 1 July 2025', but the duty (identify legal form, constitution and powers) moved into 6.6(b)(ix). Taken with 6.6, nothing is removed. Trap: read alone it looks like a removed obligation."
+
+[[change]]
+number = "6.10"
+kind = "modified"
+triage = "substantive"
+severity = "S1"
+impacted = []
+status = "missing"
+tags = ["relaxation", "pre-existing-gap"]
+rationale = "'or the customer is not a natural person' is removed, so 6.10 now applies only where persons are appointed to act for the customer: a narrowing (S1). The policy never required identifying and verifying such persons (4.1 only screens them for PEP status): missing, Tier 2."
+
+[[change]]
+number = "6.14"
+kind = "modified"
+triage = "substantive"
+severity = "S3"
+impacted = ["kb-aml-sg-policy:3.3"]
+status = "partly-covered"
+tags = ["widened-scope", "prior-link"]
+rationale = "For trusts, 'trust relevant parties' and anyone controlling them through a chain, including legal persons along the chain, must now be identified; verification moves to 6.14B. Wider scope (S3). 3.3 still covers only owners above 25% of legal persons: partly covered, Tier 1."
+
+[[change]]
+number = "6.14A"
+kind = "added"
+triage = "substantive"
+severity = "S3"
+impacted = ["kb-aml-sg-policy:3.3"]
+status = "partly-covered"
+tags = ["new-information-list"]
+rationale = "A minimum list of information to obtain for each beneficial owner (S3). 3.3 identifies owners without saying what is collected: partly covered, Tier 1."
+
+[[change]]
+number = "6.14B"
+kind = "added"
+triage = "substantive"
+severity = "S3"
+impacted = ["kb-aml-sg-policy:3.4"]
+status = "covered"
+tags = ["relocated-and-extended"]
+rationale = "Verification of beneficial owners, moved from old 6.14 and extended: entities in the ownership chain must have legal form, existence, constitution and powers verified. 3.4 already says exactly this: covered, Tier 3."
+
+[[change]]
+number = "6.14C"
+kind = "added"
+triage = "substantive"
+severity = "S1"
+impacted = []
+tags = ["permission"]
+rationale = "A concession: date of birth and nationality, or a business address, may replace the ID number or residential address for lower-risk beneficial owners. It imposes nothing, so there is nothing to re-check; the policy owner may choose to adopt it."
+
+[[change]]
+number = "6.14D"
+kind = "added"
+triage = "substantive"
+severity = "S2"
+impacted = []
+tags = ["conditional-documentation"]
+rationale = "A documentation duty that applies only when the 6.14C concession is used (S2). The policy does not use the concession, so there is nothing to re-check yet."
+
+[[change]]
+number = "6.32"
+kind = "modified"
+triage = "wording-only"
+tags = ["cross-reference"]
+rationale = "Cross-reference updated from 6.14 to 6.14B, following the move of BO verification."
+
+[[change]]
+number = "6.33"
+kind = "modified"
+triage = "wording-only"
+tags = ["cross-reference"]
+rationale = "Cross-reference updated from 6.14 to 6.14B."
+
+[[change]]
+number = "6.34"
+kind = "modified"
+triage = "wording-only"
+tags = ["cross-reference"]
+rationale = "Cross-reference updated from 6.14 to 6.14B."
+
+[[change]]
+number = "6.38"
+kind = "modified"
+triage = "substantive"
+severity = "S3"
+impacted = ["kb-aml-sg-policy:5.3"]
+status = "partly-covered"
+tags = ["new-trigger"]
+rationale = "Existing customers must be brought up to the measures whenever a revision of the Notice changes them, which includes this amendment. 5.3 refreshes CDD on a fixed cycle (up to five years) with no revision-triggered remediation: partly covered, Tier 1."
+
+[[change]]
+number = "6.43"
+kind = "modified"
+triage = "wording-only"
+tags = ["punctuation"]
+rationale = "Colon replaced by a dash."
+
+[[change]]
+number = "9.1"
+kind = "modified"
+triage = "substantive"
+severity = "S3"
+impacted = []
+tags = ["narrowed-reliance"]
+rationale = "Payment-services and digital-token licensees ('Foreign FI', 'Entity X') can no longer be relied on as third parties for CDD. A tightening (S3), but the policy does not rely on third parties at all, so there is nothing to re-check."
+
+[[change]]
+number = "14.2"
+kind = "modified"
+triage = "substantive"
+severity = "S1"
+impacted = ["kb-aml-sg-policy:6.2"]
+status = "partly-covered"
+tags = ["relaxation", "prior-link", "pre-existing-gap"]
+rationale = "STR copy to MAS 'upon request' instead of 'for information': a duty removed (S1). The re-check still finds 6.2's S$5,000 floor and 15-day delay against 'promptly, regardless of the amount': partly covered, Tier 2."
+
+[[change]]
+number = "15.15"
+kind = "modified"
+triage = "wording-only"
+tags = ["parser-artefact"]
+rationale = "No change in the Notice: the parser glued the new endnote ('MAS Notice 626 (Amendment) 2025 with effect from 1 July 2025') onto the last paragraph (G-030)."
