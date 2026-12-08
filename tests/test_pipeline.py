@@ -51,7 +51,11 @@ def test_sources_file_loads():
     docs = load_sources(ROOT / "sources.toml")
     assert {d.id for d in docs} >= {"mas-n626", "mas-airm", "hkma-amlcft-ai"}
     n626 = next(d for d in docs if d.id == "mas-n626")
-    assert [v.status for v in n626.versions] == [VersionStatus.SUPERSEDED, VersionStatus.IN_FORCE]
+    assert [v.status for v in n626.versions] == [
+        VersionStatus.SUPERSEDED,
+        VersionStatus.SUPERSEDED,
+        VersionStatus.IN_FORCE,
+    ]
 
 
 def test_ingest_store_and_diff(data_dir):
@@ -165,5 +169,5 @@ def test_cli_import_rejects_non_pdf_and_unknown_version(tmp_path):
     base = ["--data", str(tmp_path / "data"), "--sources", str(ROOT / "sources.toml")]
     with pytest.raises(SystemExit, match="not a PDF"):
         main([*base, "import", "mas-n626", "2025-06-30", str(page)])
-    with pytest.raises(SystemExit, match="Known: 2022-03-01, 2025-06-30"):
+    with pytest.raises(SystemExit, match="Known: 2022-03-01, 2024-03-28, 2025-06-30"):
         main([*base, "import", "mas-n626", "1999-01-01", str(page)])
