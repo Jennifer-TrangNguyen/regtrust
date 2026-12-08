@@ -58,9 +58,12 @@ class Status(StrEnum):
 
 
 class Severity(StrEnum):
-    """Rubric levels from the change-mode design doc, section 5. Also used as risk ratings in
-    the obligations register, so one hard rule ("never miss an S4") works in both modes."""
+    """Rubric levels from the change-mode design doc, section 5. S1 to S4 are also the risk
+    ratings in the obligations register, so one hard rule ("never miss an S4") works in both
+    modes. S0 is for relaxations (a duty removed or narrowed) and is never a register rating
+    (G-032)."""
 
+    S0 = "S0"
     S1 = "S1"
     S2 = "S2"
     S3 = "S3"

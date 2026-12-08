@@ -22,6 +22,8 @@ def verify(prepared: Prepared) -> list[str]:
     clause_ids = {c.clause_id for c in policy.clauses}
 
     for ob in register.obligations:
+        if ob.risk.level == 0:
+            errors.append(f"{ob.req_id}: S0 is for relaxations, not a register risk rating")
         if ob.req_id != ob.para_id + (ob.item or ""):
             errors.append(f"{ob.req_id}: req_id does not match para_id + item")
         for c in ob.mapped_clauses:

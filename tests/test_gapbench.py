@@ -468,6 +468,19 @@ def test_tiers_follow_the_design_doc():
     assert tier(Severity.S3, Status.PARTLY_COVERED) == 1
     assert tier(Severity.S2, Status.MISSING) == 2
     assert tier(Severity.S4, Status.COVERED) == 3
+    # Relaxations (S0): Tier 3 when covered; a gap still found goes to Tier 2, after S1-S2.
+    assert tier(Severity.S0, Status.COVERED) == 3
+    assert tier(Severity.S0, Status.MISSING) == 2
+    from regtrust.gapbench.ranking import sort_key
+
+    assert sort_key(Severity.S1, Status.MISSING, 4) < sort_key(Severity.S0, Status.MISSING, 4)
+
+
+def test_register_may_not_rate_an_obligation_s0(bench: Path, store: Store):
+    reg = bench / "registers" / "toy.toml"
+    reg.write_text(reg.read_text().replace('risk = "S2"', 'risk = "S0"'))
+    errors = verify(_prep(bench, store, "toy-full"))
+    assert any("S0 is for relaxations" in e for e in errors)
 
 
 def test_finding_ids_are_stable_and_distinct():

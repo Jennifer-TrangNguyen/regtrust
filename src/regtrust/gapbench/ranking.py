@@ -29,7 +29,10 @@ def urgency(effective: date | None, as_of: date) -> int:
 
 
 def tier(severity: Severity, status: Status) -> int:
-    """Tier 1: S4/S3 with a gap. Tier 2: any other gap. Tier 3: still covered."""
+    """Tier 1: S4/S3 with a gap. Tier 2: any other gap. Tier 3: still covered.
+
+    An S0 change (a relaxation) cannot create a gap. If the re-check still finds one, that gap
+    was already there, so it goes to Tier 2, after every S1 to S2 item (G-032)."""
     if not status.is_gap:
         return 3
     if severity.level >= 3:
