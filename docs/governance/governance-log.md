@@ -54,7 +54,7 @@ A living record of each design decision in RegTrust and the paragraph of the
 | G-029 | Known limitation: the answer key is not independent of the benchmark author | 5.18, 5.20, 5.14(a), 5.17(f) | proposed |
 | G-030 | Fix: parser leaks footnotes, headings and margin notes into paragraph text; citation hashes depend on it | 5.4(c), 5.4(g) | proposed |
 | G-031 | Fix: `mas-n626` has a 28 March 2024 version that `sources.toml` leaves out | 5.4(c), 5.4(g), 5.14 | proposed |
-| G-032 | Relaxations are triaged substantive, at severity S1, until the rubric has a level for them | 5.14(a), 5.6 | proposed |
+| G-032 | Relaxations get their own severity level, S0 | 5.14(a), 5.6 | decided by Trang 2026-12-08 |
 
 ---
 
@@ -548,17 +548,23 @@ A living record of each design decision in RegTrust and the paragraph of the
   registration under `G-007`; merging the PR that adds it is the system owner's confirmation.
   The 2022-03-01 version stays listed but is not in the store yet.
 
-### G-032 · Relaxations are triaged substantive, at severity S1, until the rubric has a level for them
+### G-032 · Relaxations get their own severity level, S0
 
-- **Date:** 2026-12-08 · **Status:** proposed
-- **Decision:** A change that removes or narrows a duty (for example `mas-n626:6.2` and `14.2`,
-  where the STR copy to MAS is now sent "upon request" instead of "for information") is labelled
-  **substantive**, never wording-only, and given severity S1. The rubric of the change-mode
-  design doc (section 5) only describes new or tightened duties, so S1 is a placeholder until a
-  level for relaxations is agreed.
+- **Date:** 2026-12-08 · **Status:** decided by Trang on 2026-12-08 (project thread: relaxations
+  should "get their own level in the severity scale"), replacing the first proposal of labelling
+  them S1.
+- **Decision:** The severity rubric gets a fifth level, **S0: relaxation**. It covers a duty
+  removed or narrowed, a new permission or concession, and a deleted paragraph whose duty has not
+  moved elsewhere. Relaxations are always triaged **substantive**, never wording only. Tier
+  placement: a relaxation cannot create a gap, so it goes to Tier 3 when the policy is still
+  covered. When the re-check still finds a gap, the gap was already there: it goes to Tier 2,
+  after every S1 and S2 item. S0 is never an obligations-register risk rating (checked by
+  `regtrust bench verify`). Labels updated: MAS 626 6.2, 6.10, 6.14C and 14.2 in
+  `kb-aml-sg-change-2025`, and the removed paragraph 5.26 in `kb-ai-change-s1`.
 - **Paragraphs:** `mas-airm:5.14(a)` evaluation measures "clearly defined, documented, and
-  mutually agreed". `5.6` key drivers of the output must be identifiable.
+  mutually agreed". `5.6` the ability for users to "identify key drivers of the output".
 - **How it is satisfied:** A relaxation still changes what the policy must say (the bank may
-  simplify, or must stop citing a removed rule), so the policy owner should see it, and it must
-  not be filtered out at triage. S1 puts it at the bottom of its tier. Labelling relaxations
-  consistently, and writing the rule down, keeps severity scores comparable between runs.
+  simplify, or must stop citing a removed rule), so it must reach the policy owner and must not
+  be dropped at triage. A level of its own tells the reviewer in one word why the item is in the
+  queue, which S1 ("clarification") did not (5.6). Severity agreement is still scored on the same
+  numeric scale, so S0 against S1 is "within one level" and S0 against S2 is not.
