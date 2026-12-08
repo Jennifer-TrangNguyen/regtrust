@@ -5,7 +5,7 @@ entries it adds to the [governance log](../governance/governance-log.md) (`G-024
 Nothing here is the agent. The agent core (prompts, tool loop, guardrails) is written separately
 by Trang and is scored by this harness.
 
-## 1. What it is, in one paragraph
+## 1. What it is
 
 GapBench is an exam for the Layer 1 agent. It has a fictional bank policy with gaps planted on
 purpose, the list of rules the policy should meet, and an answer key saying which rules are
