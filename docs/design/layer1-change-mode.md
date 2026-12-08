@@ -153,7 +153,7 @@ useful monitoring signal in this mode (section 7).
 | `change_id` | Empty in full-review mode |
 | `severity` | Rubric level S1–S4, plus `severity_quote`: the words in the new paragraph that justify it |
 | `urgency` | U1–U4, computed by code from the effective date |
-| `priority` | Computed by code |
+| `tier` | 1 to 3, computed by code from severity and gap status (section 5) |
 | `review` | `pending` / `approved` / `edited` / `rejected`, with reviewer and date |
 
 ### 4.6 Step log
@@ -191,11 +191,43 @@ thresholds to be agreed by the business owner, developer and reviewer before use
 A missing effective date counts as most urgent, never least. The safe failure is "too early",
 not "too late".
 
-**Gap status (agent, as in full review):** missing = 3, partly covered = 2, covered = 1.
+**Gap status (agent, as in full review):** missing, partly covered or covered.
 
-**Priority = severity × urgency × gap**, from 1 to 48. The queue is sorted by priority, and each
-item shows its three parts so the reviewer can see why it sits where it does (`mas-airm:5.6`,
-"the ability for users to identify key drivers of the output").
+**Priority: tiers by severity, then deadline** (decided by Trang on 2026-12-08, `G-011`).
+
+| Tier | Which findings | Within the tier |
+| --- | --- | --- |
+| 1 | S4 or S3 change, and the policy is **missing** or **partly covered** | Nearest effective date first (U4 before U1); then missing before partly covered |
+| 2 | Every other gap (S1 or S2, missing or partly covered) | Nearest effective date first; then higher severity |
+| 3 | Clause still **covered** after the change | Nearest effective date first. These only need a quick confirmation |
+
+Why tiers rather than multiplying the scores: a multiplied score ranks a new prohibition due in
+two years (S4 × U1) level with a clarification due next week (S1 × U4). A serious change needs
+months of remediation (new controls, systems, training), so it has to start early whatever its
+deadline. Tiers also give each position a reason a reviewer can read in one line: "Tier 1
+because it is a new prohibition and our policy does not cover it" (`mas-airm:5.6`).
+
+Each item in the queue shows its tier, its three scores and the severity quote. The tier rules
+are plain code, not a model judgement.
+
+**Industry basis.** Ranking compliance work by risk is standard practice:
+
+- **ISO 37301:2021** (compliance management systems), clause 4.5 asks for processes to "identify
+  new and changed compliance obligations" and "evaluate the impact of the identified changes".
+  Clause 4.6 asks the organisation to "identify, analyse and evaluate its compliance risks", and
+  to reassess them "whenever there are material changes". Change mode does exactly this, and
+  the tiers are the "evaluate" step.
+- **BCBS, *Compliance and the compliance function in banks* (April 2005)** sets out the
+  compliance function's job of identifying and assessing compliance risk and running a
+  risk-based compliance programme. *Not yet checked against the text:* the BIS website could
+  not be reached from the build environment, so the exact principle and paragraph numbers will
+  be added once the PDF is read.
+- **MAS FEAT principles (2018, updated 2019).** Principle 4 asks that AI-driven decisions be
+  "regularly reviewed so that models behave as designed and intended", and Principle 7 asks
+  that use of AI be "approved by an appropriate internal authority". The tiers make the order
+  reviewable and the human approval meaningful. FEAT's Transparency principles (12 to 14) are
+  about explaining decisions to customers ("data subjects"), so they apply here only by
+  analogy. The explainability duty that applies directly is `mas-airm:5.5` and `5.6`.
 
 ## 6. Guardrails specific to change mode
 
@@ -277,9 +309,8 @@ These are places where the guidelines push back on the current plan.
    AI). I recommend starting with full confirmation and relaxing it only with benchmark
    evidence.
 3. **Who registers new versions in a real bank?** Step 1 needs a named role. For now it is you.
-4. **Rubric weights.** The multiplication in section 5 is simple and explainable, but it treats
-   S4 × U1 the same as S1 × U4. If that feels wrong, tiers ("any S4 missing goes to the top")
-   are the alternative.
+4. ~~**Rubric weights.**~~ Decided 2026-12-08: tiers by severity, then deadline (section 5,
+   `G-011`).
 5. **FEAT mapping.** `mas-airm:1.2` says the FEAT principles continue to apply. The governance
    log maps decisions to `mas-airm` paragraphs only, because FEAT is not yet in the pipeline.
    Adding FEAT as a source would let the log cite it the same way.
