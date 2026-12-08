@@ -125,19 +125,26 @@ class SyntheticOp(BaseModel):
     map: dict[str, str] | None = None
 
 
-class Synthetic(BaseModel):
+class VersionPair(BaseModel):
+    """Two versions of one regulation that a change-mode case compares."""
+
     doc_id: str
-    base_doc: str
-    base_version: str
     from_version: str
     to_version: str
     issued: date
     effective: date | None = None
     effective_by_paragraph: dict[str, date] = Field(default_factory=dict)
-    op: list[SyntheticOp]
 
     def effective_for(self, number: str) -> date | None:
         return self.effective_by_paragraph.get(number, self.effective)
+
+
+class Synthetic(VersionPair):
+    """A fictional amendment, written as edits to a real version (see build_synthetic)."""
+
+    base_doc: str
+    base_version: str
+    op: list[SyntheticOp]
 
 
 class PriorLink(BaseModel):
@@ -156,11 +163,19 @@ class Case(BaseModel):
     regulation_version: str | None = None
     as_of: date | None = None
     synthetic: Synthetic | None = None
+    pair: VersionPair | None = Field(
+        default=None, description="A real version pair, both versions in the regulation store"
+    )
     prior_link: list[PriorLink] = Field(default_factory=list)
 
     @property
+    def versions(self) -> VersionPair | None:
+        """The version pair of a change-mode case, synthetic or real."""
+        return self.synthetic or self.pair
+
+    @property
     def regulation_doc(self) -> str:
-        return self.synthetic.doc_id if self.synthetic else str(self.regulation)
+        return self.versions.doc_id if self.versions else str(self.regulation)
 
 
 class LoadedCase(BaseModel):
@@ -300,9 +315,9 @@ class Prepared(BaseModel):
         return self.loaded.case
 
     def change_id(self, number: str) -> str:
-        syn = self.case.synthetic
-        assert syn is not None
-        return make_change_id(syn.doc_id, syn.from_version, syn.to_version, number)
+        pair = self.case.versions
+        assert pair is not None
+        return make_change_id(pair.doc_id, pair.from_version, pair.to_version, number)
 
 
 def prepare(loaded: LoadedCase, store: Store) -> Prepared:
@@ -312,6 +327,19 @@ def prepare(loaded: LoadedCase, store: Store) -> Prepared:
     if case.synthetic:
         syn = case.synthetic
         old, new = build_synthetic(syn, store.paragraphs(syn.base_doc, syn.base_version))
+        index.add(old)
+        index.add(new)
+        changes = diff_versions(old, new)
+    elif case.pair:
+        pair = case.pair
+        old = store.paragraphs(pair.doc_id, pair.from_version)
+        new = store.paragraphs(pair.doc_id, pair.to_version)
+        for version, paras in ((pair.from_version, old), (pair.to_version, new)):
+            if not paras:
+                raise ValueError(
+                    f"{pair.doc_id}@{version} is not in the regulation store. "
+                    f"Run `regtrust import` and `regtrust ingest` first."
+                )
         index.add(old)
         index.add(new)
         changes = diff_versions(old, new)

@@ -128,7 +128,7 @@ def _full_review(prepared: Prepared, name: str, status_of) -> RunOutput:
 
 def _change(prepared: Prepared, name: str, lazy: bool) -> RunOutput:
     r = _Run(prepared, name)
-    syn = prepared.case.synthetic
+    syn = prepared.case.versions
     assert syn is not None
     policy_id = prepared.loaded.policy.policy_id
     key = {a.number: a for a in prepared.loaded.answers.changes}
@@ -159,7 +159,7 @@ def _change(prepared: Prepared, name: str, lazy: bool) -> RunOutput:
         if lazy or a.triage is not TriageLabel.SUBSTANTIVE:
             continue
         fid = None
-        if a.status is not None and new is not None:
+        if a.status is not None and new is not None and a.kind is not ChangeKind.REMOVED:
             fid = make_finding_id(Mode.CHANGE, new.para_id, policy_id, cid)
             r.run.findings.append(
                 Finding(

@@ -1,0 +1,35 @@
+# GapBench case: change mode on a REAL version pair of MAS Notice 626.
+#
+# MAS Notice 626 as issued on 28 March 2024 against the version revised on 30 June 2025 (MAS
+# Notice 626 (Amendment) 2025, in effect from 1 July 2025). Both versions must be in your local
+# regulation store; no MAS text is committed (G-031).
+#
+# The scenario replays the run that change mode would have made the day the amendment was
+# published (as_of), against the fictional Singapore branch policy as it stands today.
+#
+# Everything in this file may be given to the agent. Answers: answers/kb-aml-sg-change-2025.toml.
+
+case_id = "kb-aml-sg-change-2025"
+mode = "change"
+fictional = true
+description = "Change mode: real MAS 626 amendment, 28 March 2024 -> 30 June 2025, against the Singapore branch policy."
+policy = "policies/kb-aml-sg-policy.md"
+register = "registers/kb-aml-sg-obligations.toml"
+answers = "answers/kb-aml-sg-change-2025.toml"
+as_of = "2025-06-30"
+
+[pair]
+doc_id = "mas-n626"
+from_version = "2024-03-28"
+to_version = "2025-06-30"
+issued = "2025-06-30"
+effective = "2025-07-01"
+
+# Approved findings from the last full review that cite paragraphs this amendment touches.
+[[prior_link]]
+number = "6.14"
+clause = "kb-aml-sg-policy:3.3"
+
+[[prior_link]]
+number = "14.2"
+clause = "kb-aml-sg-policy:6.2"

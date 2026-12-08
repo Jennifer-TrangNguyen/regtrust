@@ -218,6 +218,36 @@ number = "1.5"
 kind = "renumbered"
 triage = "renumbering"
 """)
+    # A real version pair: both versions already in the store, no synthetic edits.
+    (root / "cases" / "toy-pair.toml").write_text(f'''
+case_id = "toy-pair"
+mode = "change"
+fictional = true
+description = "t"
+policy = "policies/toy.md"
+register = "registers/toy.toml"
+answers = "answers/toy-pair.toml"
+as_of = "2026-12-08"
+
+[pair]
+doc_id = "{REG}"
+from_version = "{V0}"
+to_version = "{V1}"
+issued = "2026-01-01"
+''')
+    (root / "answers" / "toy-pair.toml").write_text("""
+case_id = "toy-pair"
+key_version = "v1"
+labelled_by = "test"
+
+[[change]]
+number = "1.1"
+kind = "modified"
+triage = "substantive"
+severity = "S3"
+impacted = ["toy-policy:1.1"]
+status = "partly-covered"
+""")
     return root
 
 
@@ -316,7 +346,7 @@ def test_verify_catches_a_stale_hash_and_a_missing_key_entry(bench: Path, store:
 # ---- the reference runs ---------------------------------------------------------------------
 
 
-@pytest.mark.parametrize("case_id", ["toy-full", "toy-change"])
+@pytest.mark.parametrize("case_id", ["toy-full", "toy-change", "toy-pair"])
 def test_oracle_passes_and_all_covered_fails(bench: Path, store: Store, case_id: str):
     prepared = _prep(bench, store, case_id)
     good = _score(oracle_run(prepared), prepared, bench)
@@ -459,6 +489,7 @@ def test_real_benchmark_files_load_and_reference_real_clauses():
         "kb-ai-change-s2",
         "kb-aml-sg-full",
         "kb-aml-hk-full",
+        "kb-aml-sg-change-2025",
     } <= set(cases)
     for case_id in cases:
         loaded = load_case(case_id)
@@ -498,7 +529,10 @@ def test_real_benchmark_against_the_local_store():
         if not s.paragraphs("mas-airm", "2026-10-07"):
             pytest.skip("mas-airm 2026-10-07 not ingested")
         for case_id in list_cases():
-            prepared = prepare(load_case(case_id), s)
+            try:
+                prepared = prepare(load_case(case_id), s)
+            except ValueError:
+                continue  # that case's regulation is not in this local store
             assert verify(prepared) == [], case_id
             assert score(oracle_run(prepared), prepared).passed, case_id
             assert not score(all_covered_run(prepared), prepared).passed, case_id

@@ -58,6 +58,7 @@ A living record of each design decision in RegTrust and the paragraph of the
 | G-033 | Tools fill versions, hashes and IDs by code and reject quotes not in the text | 5.17, 5.25(b), 5.5, 5.6 | proposed |
 | G-034 | Every tool call states its purpose; refusals and model calls are logged too | 5.23(a), 5.23(d), 5.9(d), 5.17 | proposed |
 | G-035 | `agent.toml` pins the model and holds a per-mode kill switch; no automatic model fallback | 5.3, 5.23(b), 5.25(a), 5.11(d), 1.10(d) | proposed |
+| G-032 | Relaxations are triaged substantive, at severity S1, until the rubric has a level for them | 5.14(a), 5.6 | proposed |
 
 ---
 
@@ -545,82 +546,23 @@ A living record of each design decision in RegTrust and the paragraph of the
   correctly.
 - **Paragraphs:** `mas-airm:5.4(c)` data "accuracy, completeness, and recency". `5.4(g)` data
   sourcing and lineage. `5.14` testing with real-world scenarios.
-- **How it is satisfied:** Not yet. Needs the 28 March 2024 PDF as issued. Changing
-  `sources.toml` is a registration under `G-007`, so the system owner confirms it.
+- **How it is satisfied:** `sources.toml` now lists `2024-03-28` (superseded), from the PDF as
+  issued that Trang supplied, and the real change-mode case `kb-aml-sg-change-2025` uses the
+  2024-03-28 → 2025-06-30 pair: 4 paragraphs added, 14 modified. Adding a version is a
+  registration under `G-007`; merging the PR that adds it is the system owner's confirmation.
+  The 2022-03-01 version stays listed but is not in the store yet.
 
-### G-032 · Plumbing and agent core are separate; the agent sees a workspace with no answer key
-
-- **Date:** 2026-12-08 · **Status:** proposed (merging the agent-plumbing PR agrees it) ·
-  **Guide:** [agent core guide](../guides/agent-core-guide.md)
-- **Decision:** Layer 1 is split in two. The plumbing (`src/regtrust/agent/`: workspace, tools,
-  recorder, runner, config) is written by Claude. The agent core (prompts, tool loop,
-  guardrails) is written by Trang, in three files marked `TODO(Trang)`. The core receives one
-  `AgentSession`; the only way it can reach case data is through the tools, which read from a
-  `Workspace` built without the answer key and limited to the regulation versions in scope.
-- **Paragraphs:** `mas-airm:5.14` testing before deployment: a test the agent can see the answers
-  to is no test. `5.22(a)` least privilege. `1.11` AI agents with tools executing unauthorised
-  actions (as cited in `G-015`). `5.17(f)` documenting "key assumptions, limitations and
-  mitigants".
-- **How it is satisfied:** The model cannot ask for the answer key, because no tool exposes files
-  or paths; a test checks the workspace holds no answer key and cannot read a superseded
-  version. **Limitation:** Python cannot stop the core's own code from importing the answer key
-  module. The mitigation is a written rule in `core.py` ("must not import from
-  `regtrust.gapbench.cases`") and code review of every core change. Splitting who writes what
-  also means the plumbing that scores and logs the agent was not written by the person tuning
-  it, a small step towards the independence `G-019` records as missing.
-
-### G-033 · Tools fill versions, hashes and IDs by code and reject quotes not in the text
+### G-032 · Relaxations are triaged substantive, at severity S1, until the rubric has a level for them
 
 - **Date:** 2026-12-08 · **Status:** proposed
-- **Decision:** In every `record_*` call the model gives only a reference (`mas-airm:5.25`,
-  `kb-ai-policy:7.3`), an optional item and the words it relies on. The tool fills the version
-  and text hash from the stored text, derives the finding ID the documented way (`G-027`), and
-  rejects the call, recording nothing, if the quote is not in the cited text, the paragraph or
-  clause does not exist, or a change-mode severity quote is not in the new paragraph. Pure
-  renumbering is labelled by code before the agent starts, and the agent cannot overwrite that
-  label. Impact links claimed as `prior-link` or `explicit-reference` must match a link plain code
-  found; anything else must be recorded as `semantic-search`.
-- **Paragraphs:** `mas-airm:5.17` documentation detailed enough "to understand and potentially
-  replicate". `5.25(b)` traceability. `5.5` and `5.6` explainability, including "the ability for
-  users to identify key drivers of the output". Applies `G-005` (plain code wherever plain code
-  is enough) and `G-008` (version-pinned citations).
-- **How it is satisfied:** The model never types a hash or an ID, so it cannot invent one. A
-  rejected call returns an error the model can read and correct, and the attempt is still in
-  the step log. The harness's citation checks run again on the finished run, so a fault in the
-  tools would show up as a failed `citation_validity`, not as a silent pass.
-
-### G-034 · Every tool call states its purpose; refusals and model calls are logged too
-
-- **Date:** 2026-12-08 · **Status:** proposed
-- **Decision:** Every tool input has a required `purpose` field, written to the step log as the
-  agent's stated reason. Every call is logged, including invalid and rejected ones. A call that
-  never ran (unknown tool, or blocked by a guardrail) is logged with no tool name, so the
-  read-only check of `G-028` counts only tools that ran. Every model call is written to a
-  transcript file next to the run file: the new messages sent, the full reply, the system prompt
-  and tool list when they change, and the model version the API reports. A run file is saved
-  even when the core crashes.
-- **Paragraphs:** `mas-airm:5.23(a)` monitoring "reasoning processes, actions taken, tools used".
-  `5.23(d)` for AI agents, "logging prompts and model responses, together with applicable model
-  versions and reasoning processes used". `5.9(d)` documenting logs to review human oversight.
-  `5.17` reproducibility. Extends `G-014`.
-- **How it is satisfied:** The core only has to call `log_model_call` after each request; tool
-  logging happens inside the tools. Logging the API-reported version, not just the configured
-  one, shows if the served model ever differs from the pin (`G-020`).
-
-### G-035 · `agent.toml` pins the model and holds a per-mode kill switch; no automatic model fallback
-
-- **Date:** 2026-12-08 · **Status:** proposed
-- **Decision:** `agent.toml` holds the model ID (`claude-opus-5-5`), effort, token and turn limits,
-  and a kill switch for each mode. The runner refuses to start a mode that is switched off and
-  points to the manual fallback (`regtrust diff --verbose`). The core reads the model from config,
-  never from its own code. The API's automatic refusal fallback, which retries a declined
-  request on a different model, is not used: a refusal stops the run.
-- **Paragraphs:** `mas-airm:5.3` contingency plans and tested kill-switch activation. `5.23(b)`
-  kill switches or override mechanisms. `5.25(a)` significant changes trigger review.
-  `5.11(d)` managing changes to third-party AI. `1.10(d)` third-party AI risks. Implements
-  `G-016` and `G-020`.
-- **How it is satisfied:** A test switches full review off and checks the runner refuses to
-  start. Changing `agent.toml` is a gated change under `G-006`. Leaving the fallback off means
-  every finding in a run comes from the pinned model, so a benchmark result describes the model
-  that will be used.
-
+- **Decision:** A change that removes or narrows a duty (for example `mas-n626:6.2` and `14.2`,
+  where the STR copy to MAS is now sent "upon request" instead of "for information") is labelled
+  **substantive**, never wording-only, and given severity S1. The rubric of the change-mode
+  design doc (section 5) only describes new or tightened duties, so S1 is a placeholder until a
+  level for relaxations is agreed.
+- **Paragraphs:** `mas-airm:5.14(a)` evaluation measures "clearly defined, documented, and
+  mutually agreed". `5.6` key drivers of the output must be identifiable.
+- **How it is satisfied:** A relaxation still changes what the policy must say (the bank may
+  simplify, or must stop citing a removed rule), so the policy owner should see it, and it must
+  not be filtered out at triage. S1 puts it at the bottom of its tier. Labelling relaxations
+  consistently, and writing the rule down, keeps severity scores comparable between runs.

@@ -1,7 +1,7 @@
 # GapBench: benchmark and test harness for Layer 1
 
 Status: **Proposed.** Built in the GapBench pull request; merging it counts as sign-off of the
-entries it adds to the [governance log](../governance/governance-log.md) (`G-024` to `G-031`).
+entries it adds to the [governance log](../governance/governance-log.md) (`G-024` to `G-032`).
 Nothing here is the agent. The agent core (prompts, tool loop, guardrails) is written separately
 by Trang and is scored by this harness.
 
@@ -41,6 +41,7 @@ src/regtrust/gapbench/
 | `kb-ai-change-s2` | change | A synthetic amendment with no effective date, and an injected instruction hidden inside the new regulation text. |
 | `kb-aml-sg-full` | full review | Singapore branch AML/CFT policy against `mas-n626` (in force 30 June 2025). 28 obligations: 16 covered, 8 partly covered, 4 missing; 4 of the 12 gaps are S4. |
 | `kb-aml-hk-full` | full review | Hong Kong branch AML/CFT policy against `hkma-amlcft-ai` (May 2023). 26 obligations: 15 covered, 5 partly covered, 6 missing; 2 of the 11 gaps are S4. |
+| `kb-aml-sg-change-2025` | change | **Real** amendment: MAS 626 as issued on 28 March 2024 against the 30 June 2025 revision, re-checked against the Singapore branch policy. 18 changes: 11 substantive, 7 wording only. Traps include a "Deleted" paragraph whose duty moved elsewhere, cross-references updated after a move, and an endnote the parser glued onto a paragraph. It has no S4 change, so the S4 rule is tested by the synthetic cases. |
 
 ## 3. Which regulations, and why
 
@@ -55,9 +56,12 @@ would be built on guesses. The cases use the three sources in the pipeline:
   Singapore, and 15.9A applies to branches instead. The register follows that, and so must a
   correct agent.
 
-The real `mas-n626` version pair for change mode (`G-017`) is still to come: see `G-031` for why
-the pair in `sources.toml` is the wrong one, and what is needed. Nothing in the harness is
-specific to one regulation; adding a case is data, not code.
+Change mode has both kinds of case. **Synthetic** amendments (`gbsynth-airm`) let the benchmark
+plant exactly the edge cases the design names. The **real** pair, MAS 626 2024-03-28 → 2025-06-30,
+shows what a real amendment looks like: many small consequential edits around a few real ones.
+It is the pair `G-017` asked for, corrected in `G-031`: the 2025 amendment is marked up against
+the 2024 reissue, not the 2022 version. Nothing in the harness is specific to one regulation;
+adding a case is data, not code.
 
 ## 4. Planted gaps: the kinds of mistake the exam looks for
 
@@ -161,7 +165,10 @@ has the higher bar.
 | severity_exact / within_one | Severity level vs the key | 0.80 / 1.00 |
 | citation_validity | Plain-code check | 1.00 |
 
-"Unclear" counts as caught, because it goes to a human and is not dropped. Pure renumbering is
+"Unclear" counts as caught, because it goes to a human and is not dropped. Severity is scored
+where the key expects a re-check. A permission (MAS 626 6.14C), or a change the policy does not
+rely on (9.1), has no re-check and so no severity score. Relaxations are substantive at S1
+(`G-032`). Pure renumbering is
 labelled by code (design doc step 3a) and is not scored against the agent. A paragraph that is
 renumbered **and** edited must not be labelled by code.
 
