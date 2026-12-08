@@ -13,6 +13,11 @@ cites a rule that was replaced last year is worse than no AI at all. RegTrust bu
 | **Layer 1: audit agent** | Reads a bank policy and the relevant regulations, and reports each requirement as covered, partly covered or missing, citing both the policy clause and the regulation paragraph. |
 | **Layer 2: AI auditor** | Checks the agent's work: on a benchmark with planted gaps (offline), and on every run, finding by finding and citation by citation (live). |
 
+Governance is built in from the start, not added at the end: every design decision is recorded
+in the [governance log](docs/governance/governance-log.md) with the paragraph of the MAS
+Guidelines on AI Risk Management it satisfies. Design documents are in
+[`docs/design/`](docs/design/).
+
 ## Quick start
 
 Requires Python 3.12+ and [uv](https://docs.astral.sh/uv/).
@@ -77,7 +82,7 @@ checks are for.
 | ID | Document | Versions |
 | --- | --- | --- |
 | `mas-n626` | MAS Notice 626, AML/CFT for banks | 2022-03-01 (superseded), 2025-06-30 (in force) |
-| `mas-airm` | MAS Guidelines on AI Risk Management | 2026-10-07 (in force) |
+| `mas-airm` | MAS Guidelines on AI Risk Management | 2026-10-07 (issued; takes effect 7 Oct 2027, Sections 5 and 6 by 7 Oct 2028) |
 | `hkma-amlcft-ai` | HKMA AML/CFT Guideline for Authorized Institutions | May 2023 (in force from 1 June 2023) |
 
 ### Source documents
@@ -92,7 +97,7 @@ terms of use.
 | # | Component | Status |
 | --- | --- | --- |
 | 1 | Regulation pipeline | Done |
-| 2 | Layer 1: policy gap agent | Next |
+| 2 | Layer 1: policy gap agent, with two ways in: full review, and change mode (re-check affected policies when a regulation changes, ranked by risk and urgency) | Next (change mode [designed](docs/design/layer1-change-mode.md)) |
 | 3 | GapBench: fictional bank policies with planted gaps, plus Q&A items | Next |
 | 4 | Layer 2: offline auditor (benchmark scoring, judge calibration) | Planned |
 | 5 | Layer 2: live auditor (per-run checks, audit reports, human review queue) | Planned |
