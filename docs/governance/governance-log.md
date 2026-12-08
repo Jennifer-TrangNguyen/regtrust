@@ -566,8 +566,6 @@ A living record of each design decision in RegTrust and the paragraph of the
   simplify, or must stop citing a removed rule), so the policy owner should see it, and it must
   not be filtered out at triage. S1 puts it at the bottom of its tier. Labelling relaxations
   consistently, and writing the rule down, keeps severity scores comparable between runs.
-- **How it is satisfied:** Not yet. Needs the 28 March 2024 PDF as issued. Changing
-  `sources.toml` is a registration under `G-007`, so the system owner confirms it.
 
 ### G-033 · Plumbing and agent core are separate; the agent sees a workspace with no answer key
 
