@@ -121,8 +121,8 @@ class CitationChecker:
 
     def _expected_version(self, doc_id: str) -> str | None:
         case = self.p.case
-        if case.synthetic:
-            return None  # both versions of a synthetic pair are legitimate to cite
+        if case.versions:
+            return None  # both versions of a change-mode pair are legitimate to cite
         return case.regulation_version if doc_id == case.regulation else None
 
 
@@ -284,7 +284,7 @@ def _score_full(run: RunOutput, prepared: Prepared, problems: list[str], rules_c
 
 def _score_change(run: RunOutput, prepared: Prepared, problems: list[str], rules_cfg: dict):
     case = prepared.case
-    syn = case.synthetic
+    syn = case.versions
     assert syn is not None and case.as_of is not None
     policy_id = prepared.loaded.policy.policy_id
     diff_ids = {prepared.change_id(c.number): c for c in prepared.changes}
@@ -367,7 +367,10 @@ def _score_change(run: RunOutput, prepared: Prepared, problems: list[str], rules
                     f"{cid}: status {f.status if f else 'nothing'}, expected {a.status}"
                 )
 
-        if a.severity is not None and a.kind is not ChangeKind.REMOVED:
+        # Severity is read from the change's finding, so it is scored where the key expects a
+        # re-check (a status). Removed paragraphs, and changes with nothing in the policy to
+        # re-check, carry a severity in the key for the queue but are not scored on it.
+        if a.severity is not None and a.status is not None and a.kind is not ChangeKind.REMOVED:
             sev_total += 1
             got = f.severity if f else None
             if got is not None:

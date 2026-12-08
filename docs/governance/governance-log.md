@@ -54,6 +54,7 @@ A living record of each design decision in RegTrust and the paragraph of the
 | G-029 | Known limitation: the answer key is not independent of the benchmark author | 5.18, 5.20, 5.14(a), 5.17(f) | proposed |
 | G-030 | Fix: parser leaks footnotes, headings and margin notes into paragraph text; citation hashes depend on it | 5.4(c), 5.4(g) | proposed |
 | G-031 | Fix: `mas-n626` has a 28 March 2024 version that `sources.toml` leaves out | 5.4(c), 5.4(g), 5.14 | proposed |
+| G-032 | Relaxations are triaged substantive, at severity S1, until the rubric has a level for them | 5.14(a), 5.6 | proposed |
 
 ---
 
@@ -541,5 +542,23 @@ A living record of each design decision in RegTrust and the paragraph of the
   correctly.
 - **Paragraphs:** `mas-airm:5.4(c)` data "accuracy, completeness, and recency". `5.4(g)` data
   sourcing and lineage. `5.14` testing with real-world scenarios.
-- **How it is satisfied:** Not yet. Needs the 28 March 2024 PDF as issued. Changing
-  `sources.toml` is a registration under `G-007`, so the system owner confirms it.
+- **How it is satisfied:** `sources.toml` now lists `2024-03-28` (superseded), from the PDF as
+  issued that Trang supplied, and the real change-mode case `kb-aml-sg-change-2025` uses the
+  2024-03-28 → 2025-06-30 pair: 4 paragraphs added, 14 modified. Adding a version is a
+  registration under `G-007`; merging the PR that adds it is the system owner's confirmation.
+  The 2022-03-01 version stays listed but is not in the store yet.
+
+### G-032 · Relaxations are triaged substantive, at severity S1, until the rubric has a level for them
+
+- **Date:** 2026-12-08 · **Status:** proposed
+- **Decision:** A change that removes or narrows a duty (for example `mas-n626:6.2` and `14.2`,
+  where the STR copy to MAS is now sent "upon request" instead of "for information") is labelled
+  **substantive**, never wording-only, and given severity S1. The rubric of the change-mode
+  design doc (section 5) only describes new or tightened duties, so S1 is a placeholder until a
+  level for relaxations is agreed.
+- **Paragraphs:** `mas-airm:5.14(a)` evaluation measures "clearly defined, documented, and
+  mutually agreed". `5.6` key drivers of the output must be identifiable.
+- **How it is satisfied:** A relaxation still changes what the policy must say (the bank may
+  simplify, or must stop citing a removed rule), so the policy owner should see it, and it must
+  not be filtered out at triage. S1 puts it at the bottom of its tier. Labelling relaxations
+  consistently, and writing the rule down, keeps severity scores comparable between runs.
