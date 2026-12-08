@@ -12,3 +12,9 @@ data/
 
 .env
 .DS_Store
+
+# Layer 1 run files and model transcripts (regtrust agent run --out runs)
+runs/
+
+# Trang's experiments (agent core guide, exercises 1 and 2)
+scratch/
