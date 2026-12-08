@@ -39,7 +39,7 @@ A living record of each design decision in RegTrust and the paragraph of the
 | G-014 | The step log records actions, tools, model, prompt and rubric versions | 5.23(a), 5.23(d), 5.9(d), 5.17 | proposed |
 | G-015 | Read-only tools; regulation text is untrusted input; no real bank data | 1.10(a), 1.11, 5.4(d), 5.22(a), 5.22(b) | proposed |
 | G-016 | Kill switch and a manual fallback that needs no AI | 5.3, 5.23(b) | proposed |
-| G-017 | Change mode is tested on a GapBench slice with agreed thresholds before use | 5.14, 5.15, 5.17(d) | proposed |
+| G-017 | Change mode is tested on a GapBench slice with agreed thresholds before use | 5.14, 5.15, 5.17(d) | decided by Trang 2026-12-08 |
 | G-018 | Change mode is monitored with tiered thresholds after use | 5.23(a), 5.23(b), 5.23(d), 5.24 | proposed |
 | G-019 | Independence gap: developer, owner and approver are one person | 5.18–5.21, fn 19 | proposed |
 | G-020 | The LLM is third-party AI; a model change is a significant change | 1.10(d), 5.10, 5.11(d), 5.25(a) | proposed |
@@ -297,10 +297,14 @@ A living record of each design decision in RegTrust and the paragraph of the
 
 ### G-017 · Testing before use
 
-- **Date:** 2026-12-08 · **Status:** proposed (thresholds need agreement)
+- **Date:** 2026-12-08 · **Status:** thresholds decided by Trang on 2026-12-08 (decision card
+  in the project thread, option "As proposed, plus a hard rule").
 - **Decision:** Change mode is not run on a schedule until it passes a change-mode slice of
-  GapBench (one real `mas-n626` version pair plus synthetic amendments with an answer key), with
-  the measures and thresholds in section 7 of the design doc.
+  GapBench (one real `mas-n626` version pair plus synthetic amendments with an answer key).
+  Pass marks: triage recall of substantive changes ≥ 0.95; impact-map recall ≥ 0.90; severity
+  agreement ≥ 0.80 exact and 1.00 within one level; citation validity 1.00; status accuracy as
+  set for full review. Hard rule: missing any S4 change at triage fails the run, whatever the
+  overall recall.
 - **Paragraphs:** `mas-airm:5.14` testing to an appropriate level "before deployment" with
   "clear, measurable thresholds", across "real-world scenarios to edge cases". `5.14(a)` agreed
   thresholds. `5.14(b)` error analysis, stress and adversarial testing. `5.15` and footnote 46:

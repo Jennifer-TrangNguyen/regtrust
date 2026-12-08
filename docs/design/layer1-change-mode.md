@@ -261,15 +261,18 @@ finding). Change mode adds:
   policy still relies on; no effective date; staged effective dates (as in `mas-airm:1.8`); a
   paragraph containing injected instructions.
 
-Proposed measures and thresholds, to be agreed before use:
+Measures and thresholds, agreed by Trang on 2026-12-08 (`G-017`):
 
-| Measure | Proposed threshold | Why this one |
+| Measure | Threshold | Why this one |
 | --- | --- | --- |
 | Recall of substantive changes at triage | ≥ 0.95 | A missed substantive change is invisible later |
 | Impact-map recall (clauses found / clauses in answer key) | ≥ 0.90 | Same reason |
 | Status accuracy on re-checked clauses | Same threshold as full review | Shared logic |
 | Severity agreement with hand labels | ≥ 0.80 exact, 1.00 within one level | Ranking only orders the queue, so near-misses are tolerable |
 | Citations that resolve to the cited version and hash | 1.00 | Plain code check; any failure is a defect |
+| **Hard rule:** substantive S4 changes (new prohibitions or mandatory controls) missed at triage | 0. Any miss fails the run, whatever the recall | The costliest error; a 95% average must not hide it |
+
+The status-accuracy threshold is set in the full-review design and reused here.
 
 **After use** (`G-018`), tracked per run with an early-warning and an action level:
 
