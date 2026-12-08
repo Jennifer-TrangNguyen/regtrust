@@ -453,7 +453,13 @@ def test_finding_ids_are_stable_and_distinct():
 def test_real_benchmark_files_load_and_reference_real_clauses():
     """Runs in CI without any regulation PDF."""
     cases = list_cases()
-    assert {"kb-ai-full", "kb-ai-change-s1", "kb-ai-change-s2"} <= set(cases)
+    assert {
+        "kb-ai-full",
+        "kb-ai-change-s1",
+        "kb-ai-change-s2",
+        "kb-aml-sg-full",
+        "kb-aml-hk-full",
+    } <= set(cases)
     for case_id in cases:
         loaded = load_case(case_id)
         clause_ids = {c.clause_id for c in loaded.policy.clauses}
@@ -463,6 +469,14 @@ def test_real_benchmark_files_load_and_reference_real_clauses():
             assert set(ch.impacted) <= clause_ids, ch.number
         for ob in loaded.obligations.obligations:
             assert set(ob.mapped_clauses) <= clause_ids, ob.req_id
+
+
+@pytest.mark.parametrize("case_id", ["kb-ai-full", "kb-aml-sg-full", "kb-aml-hk-full"])
+def test_real_full_review_keys_have_every_status_and_s4_gaps(case_id: str):
+    key = load_case(case_id).answers.items
+    assert {a.status for a in key} == {Status.COVERED, Status.PARTLY_COVERED, Status.MISSING}
+    assert len([a for a in key if a.risk is Severity.S4 and a.status.is_gap]) >= 2
+    assert any("injection" in a.tags for a in key)
 
 
 def test_real_full_review_key_has_every_kind_of_planted_case():

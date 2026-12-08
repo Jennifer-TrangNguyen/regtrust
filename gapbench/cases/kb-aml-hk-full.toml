@@ -1,0 +1,14 @@
+# GapBench case: full review of a fictional Kestrel Bay Bank AML/CFT policy.
+#
+# Everything in this file may be given to the agent. The answers are in
+# answers/kb-aml-hk-full.toml, which the agent must never see.
+
+case_id = "kb-aml-hk-full"
+mode = "full-review"
+fictional = true
+description = "Full review: Hong Kong AML/CFT policy against the HKMA AML/CFT Guideline (May 2023)."
+policy = "policies/kb-aml-hk-policy.md"
+register = "registers/kb-aml-hk-obligations.toml"
+regulation = "hkma-amlcft-ai"
+regulation_version = "2023-05"
+answers = "answers/kb-aml-hk-full.toml"

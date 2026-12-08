@@ -1,0 +1,321 @@
+# Kestrel Bay Bank, Singapore Branch: obligations register for the AML/CFT Policy against MAS Notice 626.
+#
+# FICTIONAL. PROPOSED in the GapBench PR (governance log G-025); not yet agreed.
+# The register is the bank's CLAIM about which clause meets each obligation, not the truth.
+# The agent may read this file; it must never read gapbench/answers/.
+# Field meanings: see kb-ai-obligations.toml.
+
+register_id = "kb-aml-sg-obligations"
+version = "v1"
+policy_id = "kb-aml-sg-policy"
+regulation = "mas-n626"
+regulation_version = "2025-06-30"
+fictional = true
+
+[[obligation]]
+req_id = "mas-n626:4.1"
+para_id = "mas-n626:4.1"
+item = ""
+version = "2025-06-30"
+text_hash = "f97e408698f7e229"
+quote = "identify, assess and understand, its money laundering and terrorism financing risks"
+obligation = "Identify and assess ML/TF risks for customers, their countries, the countries the bank operates in, and products, services, transactions and channels."
+risk = "S3"
+mapped_clauses = ["kb-aml-sg-policy:2.1"]
+
+[[obligation]]
+req_id = "mas-n626:4.2"
+para_id = "mas-n626:4.2"
+item = ""
+version = "2025-06-30"
+text_hash = "ffa5f49a760a4ba8"
+quote = "keeping the bank’s risk assessments up-to-date"
+obligation = "Risk assessments are documented, consider all risk factors, are kept up to date and can be given to MAS."
+risk = "S2"
+mapped_clauses = ["kb-aml-sg-policy:2.2"]
+
+[[obligation]]
+req_id = "mas-n626:4.3(a)"
+para_id = "mas-n626:4.3"
+item = "(a)"
+version = "2025-06-30"
+text_hash = "347e78638894bda4"
+quote = "which are approved by senior management"
+obligation = "AML/CFT policies, procedures and controls are approved by senior management, monitored and enhanced."
+risk = "S3"
+mapped_clauses = ["kb-aml-sg-policy:1.2"]
+
+[[obligation]]
+req_id = "mas-n626:5.2"
+para_id = "mas-n626:5.2"
+item = ""
+version = "2025-06-30"
+text_hash = "b4561c97f83c4c0c"
+quote = "prior to the launch or use of such products, practices and technologies"
+obligation = "New products, practices and technologies are risk-assessed before launch, and the risks mitigated."
+risk = "S3"
+mapped_clauses = ["kb-aml-sg-policy:2.3"]
+
+[[obligation]]
+req_id = "mas-n626:6.1"
+para_id = "mas-n626:6.1"
+item = ""
+version = "2025-06-30"
+text_hash = "5e327bd5ca18c236"
+quote = "No bank shall open or maintain an anonymous account or an account in a fictitious name"
+obligation = "No anonymous or fictitious-name accounts."
+risk = "S4"
+mapped_clauses = ["kb-aml-sg-policy:3.1"]
+
+[[obligation]]
+req_id = "mas-n626:6.14"
+para_id = "mas-n626:6.14"
+item = ""
+version = "2025-06-30"
+text_hash = "c1f13c520dc9adb0"
+quote = "Where there is one or more beneficial owners in relation to a customer, the bank shall identify the beneficial owners"
+obligation = "Identify beneficial owners: those who ultimately own, failing that those who control, failing that senior managing officials; and the equivalents for legal arrangements."
+risk = "S4"
+mapped_clauses = ["kb-aml-sg-policy:3.3"]
+
+[[obligation]]
+req_id = "mas-n626:6.14B"
+para_id = "mas-n626:6.14B"
+item = ""
+version = "2025-06-30"
+text_hash = "12283ece9e4b6392"
+quote = "verify the identity of each person identified under paragraph 6.14"
+obligation = "Verify beneficial owners using reliable, independent sources, including legal form and existence for entities."
+risk = "S3"
+mapped_clauses = ["kb-aml-sg-policy:3.4"]
+
+[[obligation]]
+req_id = "mas-n626:6.18"
+para_id = "mas-n626:6.18"
+item = ""
+version = "2025-06-30"
+text_hash = "7d9db967b23f13ea"
+quote = "information as to the purpose and intended nature of business relations"
+obligation = "Understand and obtain the purpose and intended nature of business relations."
+risk = "S2"
+mapped_clauses = ["kb-aml-sg-policy:3.2"]
+
+[[obligation]]
+req_id = "mas-n626:6.22"
+para_id = "mas-n626:6.22"
+item = ""
+version = "2025-06-30"
+text_hash = "d2a82598fb18780e"
+quote = "detect and report suspicious, complex, unusually large or unusual patterns of transactions"
+obligation = "Adequate monitoring systems, commensurate with size, to monitor relations and detect and report unusual transactions."
+risk = "S3"
+mapped_clauses = ["kb-aml-sg-policy:5.2"]
+
+[[obligation]]
+req_id = "mas-n626:6.23"
+para_id = "mas-n626:6.23"
+item = ""
+version = "2025-06-30"
+text_hash = "aceb8a022e1b50d7"
+quote = "inquire into the background and purpose of the transactions in paragraph 6.21 and document its findings"
+obligation = "Inquire into the background and purpose of unusual transactions and document the findings."
+risk = "S2"
+mapped_clauses = ["kb-aml-sg-policy:5.2"]
+
+[[obligation]]
+req_id = "mas-n626:6.24"
+para_id = "mas-n626:6.24"
+item = ""
+version = "2025-06-30"
+text_hash = "d26d7db08a4b46dc"
+quote = "are relevant and kept up-to-date by undertaking reviews of existing CDD data"
+obligation = "Keep CDD data up to date by reviews, especially for higher-risk customers."
+risk = "S3"
+mapped_clauses = ["kb-aml-sg-policy:5.3"]
+
+[[obligation]]
+req_id = "mas-n626:6.27"
+para_id = "mas-n626:6.27"
+item = ""
+version = "2025-06-30"
+text_hash = "dd9002a1264fe228"
+quote = "address any specific risks associated with non-face-to-face business relations"
+obligation = "Policies and procedures address the specific risks of non-face-to-face business."
+risk = "S3"
+mapped_clauses = ["kb-aml-sg-policy:3.6"]
+
+[[obligation]]
+req_id = "mas-n626:6.35"
+para_id = "mas-n626:6.35"
+item = ""
+version = "2025-06-30"
+text_hash = "c1480331aab8e2a9"
+quote = "it shall not commence or continue business relations with any customer or undertake any transaction for any customer"
+obligation = "If CDD cannot be completed, do not start or continue the relationship, and consider an STR."
+risk = "S4"
+mapped_clauses = ["kb-aml-sg-policy:3.5"]
+
+[[obligation]]
+req_id = "mas-n626:7.4"
+para_id = "mas-n626:7.4"
+item = ""
+version = "2025-06-30"
+text_hash = "79bb11fe7b2bcf58"
+quote = "A bank shall not perform simplified CDD measures"
+obligation = "No simplified CDD for FATF-countermeasure or weak-AML jurisdictions, or where ML/TF is suspected."
+risk = "S4"
+mapped_clauses = ["kb-aml-sg-policy:3.7"]
+
+[[obligation]]
+req_id = "mas-n626:8.2"
+para_id = "mas-n626:8.2"
+item = ""
+version = "2025-06-30"
+text_hash = "76c2379cd27ee82b"
+quote = "to determine if a customer, any natural person appointed to act on behalf of the customer, any connected party of the customer or any beneficial owner of the customer is a politically exposed person"
+obligation = "Systems to determine whether customers and related persons are PEPs or their family or close associates."
+risk = "S3"
+mapped_clauses = ["kb-aml-sg-policy:4.1"]
+
+[[obligation]]
+req_id = "mas-n626:8.3"
+para_id = "mas-n626:8.3"
+item = ""
+version = "2025-06-30"
+text_hash = "0e9bb5123fd08b89"
+quote = "conduct, during the course of business relations with the customer, enhanced monitoring of business relations"
+obligation = "For PEPs: senior management approval, source of wealth and funds, and enhanced ongoing monitoring."
+risk = "S4"
+mapped_clauses = ["kb-aml-sg-policy:4.2"]
+
+[[obligation]]
+req_id = "mas-n626:8.6(a)"
+para_id = "mas-n626:8.6"
+item = "(a)"
+version = "2025-06-30"
+text_hash = "d50163c718c0e2a5"
+quote = "in relation to which the FATF has called for countermeasures"
+obligation = "Treat customers from FATF-countermeasure jurisdictions as higher risk."
+risk = "S3"
+mapped_clauses = ["kb-aml-sg-policy:4.3"]
+
+[[obligation]]
+req_id = "mas-n626:10.6"
+para_id = "mas-n626:10.6"
+item = ""
+version = "2025-06-30"
+text_hash = "022f25f16e3a4d54"
+quote = "or is a shell financial institution"
+obligation = "No correspondent relationship with shell institutions or institutions without adequate controls or supervision."
+risk = "S4"
+mapped_clauses = ["kb-aml-sg-policy:4.4"]
+
+[[obligation]]
+req_id = "mas-n626:12.3"
+para_id = "mas-n626:12.3"
+item = ""
+version = "2025-06-30"
+text_hash = "74a9ddf94cf93b94"
+quote = "a period of at least 5 years following the termination of such business relations"
+obligation = "Keep CDD records 5 years after the relationship ends, and transaction records 5 years after the transaction."
+risk = "S3"
+mapped_clauses = ["kb-aml-sg-policy:7.1"]
+
+[[obligation]]
+req_id = "mas-n626:14.1(a)"
+para_id = "mas-n626:14.1"
+item = "(a)"
+version = "2025-06-30"
+text_hash = "1abacab823e0f5d1"
+quote = "establish a single reference point within the organisation"
+obligation = "A single reference point to whom staff promptly refer suspicious transactions."
+risk = "S3"
+mapped_clauses = ["kb-aml-sg-policy:6.1"]
+
+[[obligation]]
+req_id = "mas-n626:14.2"
+para_id = "mas-n626:14.2"
+item = ""
+version = "2025-06-30"
+text_hash = "d1c532a7553a27fe"
+quote = "regardless of the amount of the transaction"
+obligation = "Promptly report suspicious transactions, including attempted ones, whatever the amount."
+risk = "S4"
+mapped_clauses = ["kb-aml-sg-policy:6.2"]
+
+[[obligation]]
+req_id = "mas-n626:14.3"
+para_id = "mas-n626:14.3"
+item = ""
+version = "2025-06-30"
+text_hash = "8f3e37c116b0bca0"
+quote = "document the basis for its determination"
+obligation = "Consider whether circumstances warrant an STR, and document the basis, including when CDD cannot be completed."
+risk = "S2"
+mapped_clauses = ["kb-aml-sg-policy:6.3"]
+
+[[obligation]]
+req_id = "mas-n626:15.9A"
+para_id = "mas-n626:15.9A"
+item = ""
+version = "2025-06-30"
+text_hash = "0ed5c56aaf36bfcc"
+quote = "the Singapore branch shall share customer, account and transaction information within the bank’s financial group"
+obligation = "A Singapore branch of a foreign bank shares customer, account and transaction information within the group, with safeguards."
+risk = "S2"
+mapped_clauses = ["kb-aml-sg-policy:8.5"]
+
+[[obligation]]
+req_id = "mas-n626:15.10"
+para_id = "mas-n626:15.10"
+item = ""
+version = "2025-06-30"
+text_hash = "3fd6dae5c080db37"
+quote = "the appointment of an AML/CFT compliance officer at the management level"
+obligation = "Appoint an AML/CFT compliance officer at management level."
+risk = "S3"
+mapped_clauses = ["kb-aml-sg-policy:8.1"]
+
+[[obligation]]
+req_id = "mas-n626:15.11"
+para_id = "mas-n626:15.11"
+item = ""
+version = "2025-06-30"
+text_hash = "e495561bd29825c8"
+quote = "is suitably qualified, and has adequate resources and timely access to all customer records"
+obligation = "The compliance officer is qualified, resourced and has timely access to records."
+risk = "S2"
+mapped_clauses = ["kb-aml-sg-policy:8.2"]
+
+[[obligation]]
+req_id = "mas-n626:15.12"
+para_id = "mas-n626:15.12"
+item = ""
+version = "2025-06-30"
+text_hash = "59fe1e7102890c57"
+quote = "maintain an audit function that is adequately resourced and independent"
+obligation = "An adequately resourced, independent audit function regularly assesses the controls."
+risk = "S3"
+mapped_clauses = ["kb-aml-sg-policy:8.3"]
+
+[[obligation]]
+req_id = "mas-n626:15.13"
+para_id = "mas-n626:15.13"
+item = ""
+version = "2025-06-30"
+text_hash = "4706d1f1d9f4ce51"
+quote = "screening procedures to ensure high standards when hiring employees"
+obligation = "Screening procedures when hiring employees and appointing officers."
+risk = "S2"
+mapped_clauses = ["kb-aml-sg-policy:8.4"]
+
+[[obligation]]
+req_id = "mas-n626:15.14"
+para_id = "mas-n626:15.14"
+item = ""
+version = "2025-06-30"
+text_hash = "537702b6d9a541be"
+quote = "prevailing techniques, methods and trends in money laundering and terrorism financing"
+obligation = "Regular training on AML/CFT law and CDD, on ML/TF techniques and trends, and on internal policies and roles."
+risk = "S2"
+mapped_clauses = ["kb-aml-sg-policy:8.4"]
