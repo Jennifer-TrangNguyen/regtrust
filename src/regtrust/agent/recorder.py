@@ -1,7 +1,7 @@
 """The run recorder: builds the `RunOutput` file and the step log as the agent works.
 
 Everything the agent does goes through here, so the step log is complete by construction
-(governance log G-014, G-034):
+(governance log G-014, G-035):
 
 - every tool call becomes a `StepLogEntry` (the tools call `log_step` for you);
 - every refused tool call is logged too, with no tool name, so a refusal never looks like use;

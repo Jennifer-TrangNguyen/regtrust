@@ -54,10 +54,10 @@ A living record of each design decision in RegTrust and the paragraph of the
 | G-029 | Known limitation: the answer key is not independent of the benchmark author | 5.18, 5.20, 5.14(a), 5.17(f) | proposed |
 | G-030 | Fix: parser leaks footnotes, headings and margin notes into paragraph text; citation hashes depend on it | 5.4(c), 5.4(g) | proposed |
 | G-031 | Fix: `mas-n626` has a 28 March 2024 version that `sources.toml` leaves out | 5.4(c), 5.4(g), 5.14 | proposed |
-| G-032 | Plumbing and agent core are separate; the agent sees a workspace with no answer key | 5.14, 5.22(a), 1.11, 5.17(f) | proposed |
-| G-033 | Tools fill versions, hashes and IDs by code and reject quotes not in the text | 5.17, 5.25(b), 5.5, 5.6 | proposed |
-| G-034 | Every tool call states its purpose; refusals and model calls are logged too | 5.23(a), 5.23(d), 5.9(d), 5.17 | proposed |
-| G-035 | `agent.toml` pins the model and holds a per-mode kill switch; no automatic model fallback | 5.3, 5.23(b), 5.25(a), 5.11(d), 1.10(d) | proposed |
+| G-033 | Plumbing and agent core are separate; the agent sees a workspace with no answer key | 5.14, 5.22(a), 1.11, 5.17(f) | proposed |
+| G-034 | Tools fill versions, hashes and IDs by code and reject quotes not in the text | 5.17, 5.25(b), 5.5, 5.6 | proposed |
+| G-035 | Every tool call states its purpose; refusals and model calls are logged too | 5.23(a), 5.23(d), 5.9(d), 5.17 | proposed |
+| G-036 | `agent.toml` pins the model and holds a per-mode kill switch; no automatic model fallback | 5.3, 5.23(b), 5.25(a), 5.11(d), 1.10(d) | proposed |
 
 ---
 
@@ -548,7 +548,7 @@ A living record of each design decision in RegTrust and the paragraph of the
 - **How it is satisfied:** Not yet. Needs the 28 March 2024 PDF as issued. Changing
   `sources.toml` is a registration under `G-007`, so the system owner confirms it.
 
-### G-032 · Plumbing and agent core are separate; the agent sees a workspace with no answer key
+### G-033 · Plumbing and agent core are separate; the agent sees a workspace with no answer key
 
 - **Date:** 2026-12-08 · **Status:** proposed (merging the agent-plumbing PR agrees it) ·
   **Guide:** [agent core guide](../guides/agent-core-guide.md)
@@ -569,7 +569,7 @@ A living record of each design decision in RegTrust and the paragraph of the
   also means the plumbing that scores and logs the agent was not written by the person tuning
   it, a small step towards the independence `G-019` records as missing.
 
-### G-033 · Tools fill versions, hashes and IDs by code and reject quotes not in the text
+### G-034 · Tools fill versions, hashes and IDs by code and reject quotes not in the text
 
 - **Date:** 2026-12-08 · **Status:** proposed
 - **Decision:** In every `record_*` call the model gives only a reference (`mas-airm:5.25`,
@@ -589,7 +589,7 @@ A living record of each design decision in RegTrust and the paragraph of the
   the step log. The harness's citation checks run again on the finished run, so a fault in the
   tools would show up as a failed `citation_validity`, not as a silent pass.
 
-### G-034 · Every tool call states its purpose; refusals and model calls are logged too
+### G-035 · Every tool call states its purpose; refusals and model calls are logged too
 
 - **Date:** 2026-12-08 · **Status:** proposed
 - **Decision:** Every tool input has a required `purpose` field, written to the step log as the
@@ -607,7 +607,7 @@ A living record of each design decision in RegTrust and the paragraph of the
   logging happens inside the tools. Logging the API-reported version, not just the configured
   one, shows if the served model ever differs from the pin (`G-020`).
 
-### G-035 · `agent.toml` pins the model and holds a per-mode kill switch; no automatic model fallback
+### G-036 · `agent.toml` pins the model and holds a per-mode kill switch; no automatic model fallback
 
 - **Date:** 2026-12-08 · **Status:** proposed
 - **Decision:** `agent.toml` holds the model ID (`claude-opus-5-5`), effort, token and turn limits,

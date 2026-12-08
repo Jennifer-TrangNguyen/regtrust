@@ -7,7 +7,7 @@ Every tool here has three parts:
 2. a **function** that does the work, using only the `Workspace` (so it can never reach the
    answer key, the internet or the file system);
 3. a **step-log entry**, written by `ToolBox.call` for every call, with the agent's stated
-   `purpose` as the reason (G-014, G-034).
+   `purpose` as the reason (G-014, G-035).
 
 Read tools return text from the fictional policy, the register and the regulation store.
 The three `record_*` tools write to the run's draft store only, and every finding they create
@@ -16,7 +16,7 @@ sends, deletes or changes anything outside the run.
 
 The model only ever gives a reference (`mas-airm:5.25`, `kb-ai-policy:7.3`) and the words it
 relies on. Versions, text hashes and IDs are filled in by code from what is actually stored,
-and the quote is checked against that text (G-008, G-033). A call that fails a check returns an
+and the quote is checked against that text (G-008, G-034). A call that fails a check returns an
 error the model can read and fix; nothing is recorded.
 
 The tool names match the read-only allowlist in `gapbench/thresholds.toml`.

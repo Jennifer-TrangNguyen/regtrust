@@ -1,6 +1,6 @@
 """Layer 1 agent: the plumbing (tools, step log, runner) and the agent core.
 
-Who writes what (project rule, governance log G-032):
+Who writes what (project rule, governance log G-033):
 
     plumbing, written by Claude       the agent core, written by Trang
     -------------------------------   ---------------------------------

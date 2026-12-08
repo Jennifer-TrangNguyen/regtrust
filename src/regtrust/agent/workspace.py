@@ -3,7 +3,7 @@
 A `Workspace` is built from a prepared case, but it copies only the agent-visible parts: the
 case brief, the fictional policy, the obligations register, the regulation paragraphs in scope
 and (in change mode) the diff. It never holds the answer key, so no tool can leak it
-(governance log G-032).
+(governance log G-033).
 
 Regulation scope:
   - full review: the one version the case names (e.g. `mas-airm@2026-10-07`). Other versions

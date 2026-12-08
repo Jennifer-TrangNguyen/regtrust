@@ -7,7 +7,7 @@
 The runner does the parts that are plain code and the same for every core:
 
 1. refuse to start if the mode is switched off in `agent.toml` (kill switch, G-016);
-2. load the case and build the agent's `Workspace`, which leaves the answer key out (G-032);
+2. load the case and build the agent's `Workspace`, which leaves the answer key out (G-033);
 3. label pure renumberings by code, before the agent starts (design doc step 3a, G-005);
 4. hand the core an `AgentSession` and let it work;
 5. write the run file and the model transcript, then score the run with the harness.
