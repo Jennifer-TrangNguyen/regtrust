@@ -197,6 +197,55 @@ def cmd_bench_schema(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_agent_run(args: argparse.Namespace) -> int:
+    from .agent.config import DEFAULT_CONFIG, load_config
+    from .agent.runner import ModeDisabled, load_core, run_case
+    from .gapbench.score import format_report
+
+    config = load_config(Path(args.config) if args.config else DEFAULT_CONFIG)
+    core = load_core(args.core)
+    with Store(_data_dir(args) / "regtrust.duckdb") as store:
+        try:
+            result = run_case(
+                args.case,
+                core,
+                store=store,
+                config=config,
+                bench_root=_bench_root(args),
+                out_dir=Path(args.out),
+                trigger=args.trigger,
+            )
+        except ModeDisabled as e:
+            sys.exit(str(e))
+        except NotImplementedError as e:
+            sys.exit(f"Not written yet: {e}")
+    print(format_report(result.report))
+    print(f"\nrun file:   {result.run_path}\ntranscript: {result.transcript_path}")
+    return 0 if result.report.passed else 1
+
+
+def cmd_agent_tools(args: argparse.Namespace) -> int:
+    import json
+
+    from .agent.recorder import RunRecorder
+    from .agent.tools import ToolBox
+    from .agent.workspace import Workspace
+    from .gapbench.cases import load_case, prepare
+
+    with Store(_data_dir(args) / "regtrust.duckdb") as store:
+        ws = Workspace.from_prepared(prepare(load_case(args.case, _bench_root(args)), store))
+    rec = RunRecorder(
+        case_id=args.case,
+        mode=ws.mode,
+        model="-",
+        prompt_version="-",
+        rubric_version=None,
+        trigger="inspect",
+    )
+    print(json.dumps(ToolBox(ws, rec).specs(), indent=2))
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="regtrust", description=__doc__)
     parser.add_argument("--data", help="data folder (default: ./data or $REGTRUST_DATA)")
@@ -258,6 +307,24 @@ def build_parser() -> argparse.ArgumentParser:
     bsub.add_parser("schema", help="print the run output JSON Schema").set_defaults(
         func=cmd_bench_schema
     )
+
+    agent = sub.add_parser("agent", help="Layer 1 agent: run a core on a GapBench case")
+    agent.add_argument("--bench", help="benchmark folder (default: ./gapbench)")
+    asub = agent.add_subparsers(dest="agent_command", required=True)
+    p = asub.add_parser("run", help="run a core on a case, save the run and score it")
+    p.add_argument("case")
+    p.add_argument(
+        "--core",
+        default="regtrust.agent.core:run_agent",
+        help="'demo', or module:function (default: Trang's core)",
+    )
+    p.add_argument("--out", default="runs", help="folder for run files (default: ./runs)")
+    p.add_argument("--config", help="agent settings (default: ./agent.toml)")
+    p.add_argument("--trigger", default="gapbench", help="who or what started the run")
+    p.set_defaults(func=cmd_agent_run)
+    p = asub.add_parser("tools", help="print the tool definitions the model sees for a case")
+    p.add_argument("case")
+    p.set_defaults(func=cmd_agent_tools)
     return parser
 
 

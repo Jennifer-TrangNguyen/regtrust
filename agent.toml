@@ -1,0 +1,19 @@
+# Layer 1 agent settings. Changing anything here is a gated change (G-006): new PR, GapBench
+# re-run, sign-off. The runner records these values in every run file and step-log entry.
+
+[model]
+# Pinned model (G-020). A change of model or model version is a significant change under
+# mas-airm:5.25(a) and needs a full GapBench re-run before use. The API reports the exact
+# version it served; the recorder logs it on every step.
+id = "claude-opus-5-5"
+effort = "high"          # output_config.effort: low | medium | high | xhigh | max
+max_tokens = 16000       # per model reply
+
+[loop]
+max_turns = 80           # hard stop for the tool loop (one turn = one model call)
+
+[kill_switch]
+# G-016: set a mode to false to switch it off. The runner refuses to start a disabled mode,
+# and the manual fallback (`regtrust diff --verbose`) needs no AI.
+full_review = true
+change = true
