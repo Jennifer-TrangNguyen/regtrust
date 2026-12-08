@@ -52,7 +52,8 @@ A living record of each design decision in RegTrust and the paragraph of the
 | G-027 | One output format for every run: stable IDs, quoted citations, step references | 5.5, 5.6, 5.17, 5.23(a), 5.25(b) | proposed |
 | G-028 | The harness enforces guardrails as hard rules: read-only tools, pending review, injection | 5.15, 5.22(a), 5.22(b), 1.11, 2.5(b) | proposed |
 | G-029 | Known limitation: the answer key is not independent of the benchmark author | 5.18, 5.20, 5.14(a), 5.17(f) | proposed |
-| G-030 | Fix: footnote text leaks into `mas-airm` paragraphs; citation hashes depend on it | 5.4(c), 5.4(g) | proposed |
+| G-030 | Fix: parser leaks footnotes, headings and margin notes into paragraph text; citation hashes depend on it | 5.4(c), 5.4(g) | proposed |
+| G-031 | Fix: `mas-n626` has a 28 March 2024 version that `sources.toml` leaves out | 5.4(c), 5.4(g), 5.14 | proposed |
 
 ---
 
@@ -408,10 +409,10 @@ A living record of each design decision in RegTrust and the paragraph of the
   keys, checked against the real regulation text in the local store. Change-mode cases are
   synthetic amendments written as edits (find/replace, add, remove, renumber) to a real version,
   applied at run time and stored under a separate doc ID (`gbsynth-airm`) so they cannot pass
-  for MAS text. No regulation text is committed. The first policy is an AI risk management
-  policy against `mas-airm`, because that is the only source text available to check against;
-  AML cases against `mas-n626` and `hkma-amlcft-ai`, and the real `mas-n626` version pair, follow
-  once those PDFs are imported.
+  for MAS text. No regulation text is committed. There are three fictional policies: an AI risk
+  management policy against `mas-airm`, and AML/CFT policies for a Singapore branch against
+  `mas-n626` and a Hong Kong branch against `hkma-amlcft-ai`. The real `mas-n626` version pair
+  for change mode follows (`G-031`).
 - **Paragraphs:** `mas-airm:5.14` testing "before deployment" against "clear, measurable
   thresholds", "from real-world scenarios to edge cases". `5.14(b)` error analysis, stress and
   adversarial testing, and "Datasets used for testing should be representative of the context of
@@ -505,14 +506,40 @@ A living record of each design decision in RegTrust and the paragraph of the
 - **How it is satisfied:** Only partly, like `G-019`. Writing the limitation down, and the
   rationale for every label, makes the review possible.
 
-### G-030 · Fix: footnote text leaks into `mas-airm` paragraphs
+### G-030 · Fix: the parser leaks footnotes, headings and margin notes into paragraph text
 
 - **Date:** 2026-12-08 · **Status:** proposed (code change for a later PR)
-- **Decision:** Found while building GapBench: some `mas-airm` paragraphs, as parsed, contain
-  footnote text (for example 4.4 contains footnote text beginning "For example,
-  software-as-a-service"). The citation hashes in GapBench are pinned to the current parser
-  output. When the parser is fixed, the hashes will change, `regtrust bench verify` will fail,
-  and they must be re-pinned in a reviewed change.
+- **Decision:** Found while building GapBench, on the real documents:
+  - `mas-airm`: footnote text inside paragraphs (4.4 contains footnote text beginning "For
+    example, software-as-a-service").
+  - `mas-n626`: the next section's heading is glued to the end of the previous paragraph (5.3 ends
+    "6 CUSTOMER DUE DILIGENCE (“CDD”) Anonymous or Fictious Account"), and paragraphs 6.1 to 6.43
+    are labelled with section 5's heading.
+  - `hkma-amlcft-ai`: margin references run into the text ("s.11L, UNATMO" in the middle of 6.5),
+    and paragraphs 6.2 and 6.8 are not found (the quality check warns of both gaps).
+
+  The citation hashes in GapBench are pinned to the current parser output, and no planted case
+  cites an affected word. When the parser is fixed, the hashes change, `regtrust bench verify`
+  fails, and they must be re-pinned in a reviewed change.
 - **Paragraphs:** `mas-airm:5.4(c)` data quality, including accuracy. `5.4(g)` data lineage.
 - **How it is satisfied:** Not yet. The failure is loud by design: `verify` refuses stale hashes
   rather than scoring against text that has changed.
+
+### G-031 · Fix: `mas-n626` has a 28 March 2024 version that `sources.toml` leaves out
+
+- **Date:** 2026-12-08 · **Status:** proposed
+- **Decision:** The in-force MAS Notice 626 is dated "28 March 2024, last revised on 30 June
+  2025": it was reissued under the Financial Services and Markets Act 2022 with effect from 1 April
+  2024. `sources.toml` lists only 2022-03-01 (superseded) and 2025-06-30, and MAS's marked-up 2025
+  amendment compares against the 2024 version, not 2022. Add a `2024-03-28` version (status
+  superseded, effective 2024-04-01), and use 2024-03-28 → 2025-06-30 as the real version pair for
+  the change-mode slice in `G-017`, which named 2022 → 2025. A 2022 → 2025 diff would mix two
+  rounds of changes and show the 2024 reissue as if it were part of the 2025 amendment.
+  The `mas-n626` 2025-06-30 text in the store comes from the clean published PDF. The marked-up
+  PDF (the URL in `sources.toml`) parses to the same 146 paragraphs, with three differences in
+  spacing and punctuation only, which confirms that the parser drops struck-through text
+  correctly.
+- **Paragraphs:** `mas-airm:5.4(c)` data "accuracy, completeness, and recency". `5.4(g)` data
+  sourcing and lineage. `5.14` testing with real-world scenarios.
+- **How it is satisfied:** Not yet. Needs the 28 March 2024 PDF as issued. Changing
+  `sources.toml` is a registration under `G-007`, so the system owner confirms it.

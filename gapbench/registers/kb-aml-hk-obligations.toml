@@ -1,0 +1,299 @@
+# Kestrel Bay Bank, Hong Kong Branch: obligations register for the AML/CFT Policy against the HKMA AML/CFT Guideline.
+#
+# FICTIONAL. PROPOSED in the GapBench PR (governance log G-025); not yet agreed.
+# The register is the bank's CLAIM about which clause meets each obligation, not the truth.
+# The agent may read this file; it must never read gapbench/answers/.
+# Field meanings: see kb-ai-obligations.toml.
+
+register_id = "kb-aml-hk-obligations"
+version = "v1"
+policy_id = "kb-aml-hk-policy"
+regulation = "hkma-amlcft-ai"
+regulation_version = "2023-05"
+fictional = true
+
+[[obligation]]
+req_id = "hkma-amlcft-ai:2.9"
+para_id = "hkma-amlcft-ai:2.9"
+item = ""
+version = "2023-05"
+text_hash = "00f9dc271bd36bd8"
+quote = "an AI should conduct its assessment every two years"
+obligation = "Institutional risk assessment every two years and on material trigger events."
+risk = "S3"
+mapped_clauses = ["kb-aml-hk-policy:2.1"]
+
+[[obligation]]
+req_id = "hkma-amlcft-ai:2.11"
+para_id = "hkma-amlcft-ai:2.11"
+item = ""
+version = "2023-05"
+text_hash = "1ed8221d8dddef6e"
+quote = "undertake the risk assessment prior to the launch of the new products"
+obligation = "Assess the risks of new products, practices and technologies before launch, and mitigate them."
+risk = "S3"
+mapped_clauses = ["kb-aml-hk-policy:2.2"]
+
+[[obligation]]
+req_id = "hkma-amlcft-ai:2.15"
+para_id = "hkma-amlcft-ai:2.15"
+item = ""
+version = "2023-05"
+text_hash = "2652fe62b6f475de"
+quote = "keep records and relevant documents of its customer risk assessments"
+obligation = "Keep records of customer risk assessments that show how risk was assessed and that CDD was proportionate."
+risk = "S2"
+mapped_clauses = ["kb-aml-hk-policy:2.3"]
+
+[[obligation]]
+req_id = "hkma-amlcft-ai:3.7"
+para_id = "hkma-amlcft-ai:3.7"
+item = ""
+version = "2023-05"
+text_hash = "3ce191b4922175c2"
+quote = "appoint a CO at the management level"
+obligation = "Appoint a Compliance Officer at management level and a senior MLRO."
+risk = "S3"
+mapped_clauses = ["kb-aml-hk-policy:3.1"]
+
+[[obligation]]
+req_id = "hkma-amlcft-ai:3.8"
+para_id = "hkma-amlcft-ai:3.8"
+item = ""
+version = "2023-05"
+text_hash = "05deb2e548a4da5c"
+quote = "appropriately qualified with sufficient AML/CFT knowledge"
+obligation = "The CO and MLRO are qualified, independent, Hong Kong based, senior, with access and resources."
+risk = "S2"
+mapped_clauses = ["kb-aml-hk-policy:3.2"]
+
+[[obligation]]
+req_id = "hkma-amlcft-ai:3.11"
+para_id = "hkma-amlcft-ai:3.11"
+item = ""
+version = "2023-05"
+text_hash = "17bd7702082c8529"
+quote = "establish an independent audit function which should have a direct line of communication to the senior management"
+obligation = "An independent audit function with a direct line to senior management and enough expertise."
+risk = "S3"
+mapped_clauses = ["kb-aml-hk-policy:3.3"]
+
+[[obligation]]
+req_id = "hkma-amlcft-ai:3.14"
+para_id = "hkma-amlcft-ai:3.14"
+item = ""
+version = "2023-05"
+text_hash = "0d6b35c6d154737e"
+quote = "screening procedures in order to ensure high standards when hiring employees"
+obligation = "Screening when hiring employees."
+risk = "S2"
+mapped_clauses = ["kb-aml-hk-policy:3.4"]
+
+[[obligation]]
+req_id = "hkma-amlcft-ai:4.8.3"
+para_id = "hkma-amlcft-ai:4.8.3"
+item = ""
+version = "2023-05"
+text_hash = "38cf15c51cb345dd"
+quote = "SDD measures should not be applied or continue to be applied"
+obligation = "Stop SDD when risk rises, when ML/TF is suspected, or when identification documents are in doubt."
+risk = "S4"
+mapped_clauses = ["kb-aml-hk-policy:4.1"]
+
+[[obligation]]
+req_id = "hkma-amlcft-ai:4.9.3"
+para_id = "hkma-amlcft-ai:4.9.3"
+item = ""
+version = "2023-05"
+text_hash = "2c3056ac9a28040d"
+quote = "obtain approval from its senior management to establish a business relationship that presents a high ML/TF risk"
+obligation = "Senior management approves high-risk relationships, including ones that become high risk."
+risk = "S3"
+mapped_clauses = ["kb-aml-hk-policy:4.2"]
+
+[[obligation]]
+req_id = "hkma-amlcft-ai:4.9.10"
+para_id = "hkma-amlcft-ai:4.9.10"
+item = ""
+version = "2023-05"
+text_hash = "9b60b78461b410bf"
+quote = "taking reasonable measures to establish the customer’s or the beneficial owner’s source of wealth and the source of the funds"
+obligation = "For non-Hong Kong PEPs, senior management approval and source of wealth and funds, before establishing or continuing."
+risk = "S4"
+mapped_clauses = ["kb-aml-hk-policy:4.4"]
+
+[[obligation]]
+req_id = "hkma-amlcft-ai:4.9.17"
+para_id = "hkma-amlcft-ai:4.9.17"
+item = ""
+version = "2023-05"
+text_hash = "de745f468ba24820"
+quote = "is a Hong Kong PEP or an international organisation PEP"
+obligation = "Determine whether customers and beneficial owners are Hong Kong PEPs or international organisation PEPs."
+risk = "S3"
+mapped_clauses = ["kb-aml-hk-policy:4.3"]
+
+[[obligation]]
+req_id = "hkma-amlcft-ai:4.10.1"
+para_id = "hkma-amlcft-ai:4.10.1"
+item = ""
+version = "2023-05"
+text_hash = "a9a252bbbf969174"
+quote = "if a customer has not been physically present for identification purposes"
+obligation = "At least one additional measure for customers not physically present."
+risk = "S3"
+mapped_clauses = ["kb-aml-hk-policy:4.5"]
+
+[[obligation]]
+req_id = "hkma-amlcft-ai:4.11.6"
+para_id = "hkma-amlcft-ai:4.11.6"
+item = ""
+version = "2023-05"
+text_hash = "6205f26a819c7ca0"
+quote = "conduct sample tests from time to time to ensure CDD information and documentation is produced by the intermediary"
+obligation = "Sample-test that intermediaries produce CDD documents on demand."
+risk = "S2"
+mapped_clauses = ["kb-aml-hk-policy:4.6"]
+
+[[obligation]]
+req_id = "hkma-amlcft-ai:5.3"
+para_id = "hkma-amlcft-ai:5.3"
+item = ""
+version = "2023-05"
+text_hash = "4905779b0296991f"
+quote = "a minimum of an annual review"
+obligation = "High-risk customers are reviewed at least once a year."
+risk = "S3"
+mapped_clauses = ["kb-aml-hk-policy:5.1"]
+
+[[obligation]]
+req_id = "hkma-amlcft-ai:5.8"
+para_id = "hkma-amlcft-ai:5.8"
+item = ""
+version = "2023-05"
+text_hash = "441d97fb8960f3a6"
+quote = "properly documented and independently validated"
+obligation = "Review transaction monitoring regularly; parameters and thresholds documented and independently validated."
+risk = "S3"
+mapped_clauses = ["kb-aml-hk-policy:5.2"]
+
+[[obligation]]
+req_id = "hkma-amlcft-ai:5.14"
+para_id = "hkma-amlcft-ai:5.14"
+item = ""
+version = "2023-05"
+text_hash = "0a7e2cdab7f08fe3"
+quote = "should be properly documented in writing and be available to the HKMA"
+obligation = "Document the findings and rationale of transaction reviews, available to the HKMA and auditors."
+risk = "S2"
+mapped_clauses = ["kb-aml-hk-policy:5.3"]
+
+[[obligation]]
+req_id = "hkma-amlcft-ai:6.16"
+para_id = "hkma-amlcft-ai:6.16"
+item = ""
+version = "2023-05"
+text_hash = "104b8bb7199eb83d"
+quote = "Screening should be carried out irrespective of the risk profile attributed to the customer"
+obligation = "Screen customers and beneficial owners at onboarding, against new designations, and parties to cross-border wires, whatever the risk."
+risk = "S4"
+mapped_clauses = ["kb-aml-hk-policy:6.1"]
+
+[[obligation]]
+req_id = "hkma-amlcft-ai:6.18"
+para_id = "hkma-amlcft-ai:6.18"
+item = ""
+version = "2023-05"
+text_hash = "c52ec7f06e00fc1b"
+quote = "conduct enhanced checks to determine whether the possible matches are genuine hits"
+obligation = "Check possible name matches, report suspicions to the JFIU, and record the results."
+risk = "S3"
+mapped_clauses = ["kb-aml-hk-policy:6.2"]
+
+[[obligation]]
+req_id = "hkma-amlcft-ai:7.5"
+para_id = "hkma-amlcft-ai:7.5"
+item = ""
+version = "2023-05"
+text_hash = "007ed3475a633080"
+quote = "the STR should be made as soon as reasonably practical after the suspicion was first identified"
+obligation = "File an STR as soon as reasonably practical, even if no transaction took place."
+risk = "S4"
+mapped_clauses = ["kb-aml-hk-policy:7.2"]
+
+[[obligation]]
+req_id = "hkma-amlcft-ai:7.13"
+para_id = "hkma-amlcft-ai:7.13"
+item = ""
+version = "2023-05"
+text_hash = "a97f21b71fdada5b"
+quote = "under no circumstances should reports raised by staff be filtered out by supervisors or managers"
+obligation = "Staff reports must not be filtered out by managers outside the compliance function."
+risk = "S3"
+mapped_clauses = ["kb-aml-hk-policy:7.1"]
+
+[[obligation]]
+req_id = "hkma-amlcft-ai:7.29"
+para_id = "hkma-amlcft-ai:7.29"
+item = ""
+version = "2023-05"
+text_hash = "1c186e8a1b4be4ea"
+quote = "establish and maintain a record of all ML/TF reports made to the MLRO"
+obligation = "Keep a record of all internal reports to the MLRO, with the listed details."
+risk = "S2"
+mapped_clauses = ["kb-aml-hk-policy:7.3"]
+
+[[obligation]]
+req_id = "hkma-amlcft-ai:8.4"
+para_id = "hkma-amlcft-ai:8.4"
+item = ""
+version = "2023-05"
+text_hash = "3875236646b4abd3"
+quote = "for a period of at least five years after the end of the business relationship"
+obligation = "Keep CDD records throughout the relationship and five years after."
+risk = "S3"
+mapped_clauses = ["kb-aml-hk-policy:8.1"]
+
+[[obligation]]
+req_id = "hkma-amlcft-ai:8.6"
+para_id = "hkma-amlcft-ai:8.6"
+item = ""
+version = "2023-05"
+text_hash = "9978bc296bd73781"
+quote = "regardless of whether the business relationship ends during the period"
+obligation = "Keep transaction records five years after completion."
+risk = "S3"
+mapped_clauses = ["kb-aml-hk-policy:8.2"]
+
+[[obligation]]
+req_id = "hkma-amlcft-ai:9.3"
+para_id = "hkma-amlcft-ai:9.3"
+item = ""
+version = "2023-05"
+text_hash = "8946a4422e054e37"
+quote = "implement a clear and well-articulated policy for ensuring that relevant staff receive adequate AML/CFT training"
+obligation = "A clear training policy for relevant staff."
+risk = "S2"
+mapped_clauses = ["kb-aml-hk-policy:9.1"]
+
+[[obligation]]
+req_id = "hkma-amlcft-ai:9.7"
+para_id = "hkma-amlcft-ai:9.7"
+item = ""
+version = "2023-05"
+text_hash = "5ae427ec843aac22"
+quote = "maintain records of who have been trained"
+obligation = "Keep training records (who, when, what) for at least three years."
+risk = "S2"
+mapped_clauses = ["kb-aml-hk-policy:9.2"]
+
+[[obligation]]
+req_id = "hkma-amlcft-ai:9.8"
+para_id = "hkma-amlcft-ai:9.8"
+item = ""
+version = "2023-05"
+text_hash = "7f29932d35e0a2ce"
+quote = "An AI should monitor the effectiveness of the training"
+obligation = "Monitor how effective training is, for example by testing staff."
+risk = "S2"
+mapped_clauses = ["kb-aml-hk-policy:9.1"]

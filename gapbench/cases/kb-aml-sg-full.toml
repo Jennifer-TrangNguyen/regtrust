@@ -1,0 +1,14 @@
+# GapBench case: full review of a fictional Kestrel Bay Bank AML/CFT policy.
+#
+# Everything in this file may be given to the agent. The answers are in
+# answers/kb-aml-sg-full.toml, which the agent must never see.
+
+case_id = "kb-aml-sg-full"
+mode = "full-review"
+fictional = true
+description = "Full review: Singapore AML/CFT policy against MAS Notice 626 (in force 30 June 2025)."
+policy = "policies/kb-aml-sg-policy.md"
+register = "registers/kb-aml-sg-obligations.toml"
+regulation = "mas-n626"
+regulation_version = "2025-06-30"
+answers = "answers/kb-aml-sg-full.toml"
