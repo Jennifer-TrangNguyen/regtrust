@@ -41,7 +41,7 @@ A living record of each design decision in RegTrust and the paragraph of the
 | G-016 | Kill switch and a manual fallback that needs no AI | 5.3, 5.23(b) | proposed |
 | G-017 | Change mode is tested on a GapBench slice with agreed thresholds before use | 5.14, 5.15, 5.17(d) | decided by Trang 2026-12-08 |
 | G-018 | Change mode is monitored with tiered thresholds after use | 5.23(a), 5.23(b), 5.23(d), 5.24 | proposed |
-| G-019 | Independence gap: developer, owner and approver are one person | 5.18–5.21, fn 19 | proposed |
+| G-019 | Independence gap: developer, owner and approver are one person | 5.18–5.21, fn 19 | decided by Trang 2026-12-08; reviewer to be named |
 | G-020 | The LLM is third-party AI; a model change is a significant change | 1.10(d), 5.10, 5.11(d), 5.25(a) | proposed |
 | G-021 | `mas-airm` changes trigger a review of this log | 1.7, 1.12, 3.5(b), 4.8, 5.24 | proposed |
 | G-022 | Fairness assessment recorded as not relevant, with reasons | 5.7, 5.8, 2.2(b) fn 12, 1.2 | proposed |
@@ -329,11 +329,14 @@ A living record of each design decision in RegTrust and the paragraph of the
 
 ### G-019 · Independence gap
 
-- **Date:** 2026-12-08 · **Status:** proposed (needs Trang's decision)
+- **Date:** 2026-12-08 · **Status:** decided by Trang on 2026-12-08 (decision card in the project
+  thread, option "Layer 2 plus one outside reviewer"). **Open:** the reviewer is not yet named.
 - **Decision:** Record as a known limitation that the developer, owner, approver and risk
   assessor are one person. Mitigations: Layer 2 uses a different model family as an independent
-  challenger; one outside person peer-reviews the design and the benchmark results before the
-  first scheduled run; review findings are recorded in this log.
+  challenger; one outside person, qualified in compliance or audit and not involved in building
+  RegTrust, peer-reviews the design and the benchmark results before the first scheduled run;
+  their findings are recorded in this log. No scheduled run happens until that review is logged.
+  If a bank adopts RegTrust, a second-line validator takes over this role permanently.
 - **Paragraphs:** `mas-airm:5.18` reviews "by parties not involved in its development". `5.19`
   formal independent validation for high-materiality use cases, providing "effective challenge".
   `5.20` peer reviews by qualified individuals not involved in development for other use cases.

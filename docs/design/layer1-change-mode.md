@@ -309,7 +309,8 @@ These are places where the guidelines push back on the current plan.
    validation for high-materiality use cases. A one-person project cannot meet that literally.
    Proposal: record it as a known limitation, use Layer 2 (different model family) as partial
    independent challenge, and ask one outside person to peer-review the design under
-   `mas-airm:5.20` before the first real run (`G-019`). Do you have someone in mind?
+   `mas-airm:5.20` before the first real run (`G-019`). **Decided 2026-12-08:** this approach,
+   with the reviewer still to be named.
 2. **Triage confirmation costs reviewer time.** Asking a human to confirm every triage label
    is the safe choice, but on a large amendment it is tedious. An alternative is to auto-accept
    "wording only" when the word diff changes only punctuation or capitalisation (plain code, not
