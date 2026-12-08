@@ -118,6 +118,85 @@ def cmd_run(args: argparse.Namespace) -> int:
     return code
 
 
+def _bench_root(args: argparse.Namespace) -> Path:
+    from .gapbench.cases import DEFAULT_ROOT
+
+    return Path(args.bench) if args.bench else DEFAULT_ROOT
+
+
+def _prepared(args: argparse.Namespace, case_id: str, store: Store):
+    from .gapbench.cases import list_cases, load_case, prepare
+
+    root = _bench_root(args)
+    if case_id not in list_cases(root):
+        sys.exit(f"No GapBench case {case_id!r}. Known: {', '.join(list_cases(root))}")
+    try:
+        return prepare(load_case(case_id, root), store)
+    except ValueError as e:
+        sys.exit(f"{case_id}: {e}")
+
+
+def cmd_bench_list(args: argparse.Namespace) -> int:
+    from .gapbench.cases import list_cases, load_case
+
+    for case_id in list_cases(_bench_root(args)):
+        loaded = load_case(case_id, _bench_root(args))
+        print(f"{case_id:<20} {loaded.case.mode.value:<12} {loaded.case.description}")
+    return 0
+
+
+def cmd_bench_verify(args: argparse.Namespace) -> int:
+    from .gapbench.cases import list_cases
+    from .gapbench.verify import verify
+
+    failed = False
+    with Store(_data_dir(args) / "regtrust.duckdb") as store:
+        for case_id in args.case or list_cases(_bench_root(args)):
+            errors = verify(_prepared(args, case_id, store))
+            failed |= bool(errors)
+            print(f"{'ok   ' if not errors else 'FAIL '} {case_id}")
+            for e in errors:
+                print(f"      {e}")
+    return 1 if failed else 0
+
+
+def cmd_bench_score(args: argparse.Namespace) -> int:
+    from .gapbench.schema import RunOutput
+    from .gapbench.score import format_report, load_thresholds, score
+
+    run = RunOutput.model_validate_json(Path(args.run).read_text(encoding="utf-8"))
+    with Store(_data_dir(args) / "regtrust.duckdb") as store:
+        report = score(run, _prepared(args, args.case, store), load_thresholds(_bench_root(args)))
+    print(format_report(report))
+    if args.json:
+        Path(args.json).write_text(report.model_dump_json(indent=2), encoding="utf-8")
+    return 0 if report.passed else 1
+
+
+def cmd_bench_baseline(args: argparse.Namespace) -> int:
+    from .gapbench.baselines import all_covered_run, oracle_run
+
+    with Store(_data_dir(args) / "regtrust.duckdb") as store:
+        prepared = _prepared(args, args.case, store)
+        run = (oracle_run if args.kind == "oracle" else all_covered_run)(prepared)
+    text = run.model_dump_json(indent=2)
+    if args.output:
+        Path(args.output).write_text(text, encoding="utf-8")
+        print(f"wrote {args.output}")
+    else:
+        print(text)
+    return 0
+
+
+def cmd_bench_schema(args: argparse.Namespace) -> int:
+    import json
+
+    from .gapbench.schema import RunOutput
+
+    print(json.dumps(RunOutput.model_json_schema(), indent=2))
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="regtrust", description=__doc__)
     parser.add_argument("--data", help="data folder (default: ./data or $REGTRUST_DATA)")
@@ -158,6 +237,27 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--show", type=int, default=15)
     p.add_argument("-v", "--verbose", action="store_true")
     p.set_defaults(func=cmd_run)
+
+    bench = sub.add_parser("bench", help="GapBench: verify cases and score Layer 1 runs")
+    bench.add_argument("--bench", help="benchmark folder (default: ./gapbench)")
+    bsub = bench.add_subparsers(dest="bench_command", required=True)
+    bsub.add_parser("list", help="list the cases").set_defaults(func=cmd_bench_list)
+    p = bsub.add_parser("verify", help="check cases and answer keys against the store")
+    p.add_argument("case", nargs="*", help="case ids (default: all)")
+    p.set_defaults(func=cmd_bench_verify)
+    p = bsub.add_parser("score", help="score a run file against a case")
+    p.add_argument("case")
+    p.add_argument("run", help="run output JSON written by Layer 1")
+    p.add_argument("--json", help="also write the report as JSON to this file")
+    p.set_defaults(func=cmd_bench_score)
+    p = bsub.add_parser("baseline", help="write a reference run (harness self-test)")
+    p.add_argument("case")
+    p.add_argument("kind", choices=["oracle", "all-covered"])
+    p.add_argument("-o", "--output", help="file to write (default: print)")
+    p.set_defaults(func=cmd_bench_baseline)
+    bsub.add_parser("schema", help="print the run output JSON Schema").set_defaults(
+        func=cmd_bench_schema
+    )
     return parser
 
 

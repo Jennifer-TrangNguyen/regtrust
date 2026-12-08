@@ -1,0 +1,86 @@
+# GapBench case: change mode on a SYNTHETIC amendment of mas-airm.
+#
+# The amendment is fictional. It is written as edits to the real text, applied at run time to the
+# copy in your local regulation store, so no MAS text is committed (README, "Source documents").
+# The result is stored under the doc ID "gbsynth-airm" so it can never be mistaken for MAS text.
+#
+# Edge cases covered: staged effective dates, a pure renumbering (code labels it), a paragraph
+# renumbered AND modified, a removed paragraph that a policy clause still cites, a new S4
+# prohibition, and a wording-only change.
+#
+# Everything in this file may be given to the agent. Answers: answers/kb-ai-change-s1.toml.
+
+case_id = "kb-ai-change-s1"
+mode = "change"
+fictional = true
+description = "Change mode: synthetic amendment s1 of mas-airm, with staged effective dates."
+policy = "policies/kb-ai-policy.md"
+register = "registers/kb-ai-obligations.toml"
+answers = "answers/kb-ai-change-s1.toml"
+as_of = "2026-12-08"
+
+[synthetic]
+doc_id = "gbsynth-airm"
+base_doc = "mas-airm"
+base_version = "2026-10-07"
+from_version = "base"
+to_version = "s1"
+issued = "2026-12-01"
+effective = "2028-01-01"
+effective_by_paragraph = { "5.15A" = "2027-03-01" }
+
+[[synthetic.op]]
+op = "modify"
+number = "5.23"
+find = "Tiered thresholds (e.g., early warning threshold levels) should be considered to pre-empt deterioration and trigger early actions."
+replace = "Tiered thresholds, including early warning threshold levels, must be set to pre-empt deterioration and trigger early actions."
+
+[[synthetic.op]]
+op = "add"
+number = "5.15A"
+after = "5.15"
+text = "An FI shall not deploy an AI agent that can execute payments or amend customer records unless each such action is approved by a human before it is carried out."
+
+[[synthetic.op]]
+op = "modify"
+number = "4.5"
+find = "to the extent possible or practicable"
+replace = "to the extent possible or practical"
+
+[[synthetic.op]]
+op = "renumber"
+map = { "6.1" = "6.2", "6.2" = "6.3", "6.3" = "6.4" }
+
+[[synthetic.op]]
+op = "add"
+number = "6.1"
+after = "5.26"
+text = "An FI should maintain records of the AI risk training completed by each member of staff involved in developing, deploying or using AI."
+
+[[synthetic.op]]
+op = "modify"
+number = "6.4"
+find = "are sufficient to meet performance, scalability, and resilience needs"
+replace = "are sufficient to meet performance, scalability, and resilience needs, and must test the resilience of that infrastructure at least once a year"
+
+[[synthetic.op]]
+op = "remove"
+number = "5.26"
+
+# Approved findings from the last full review that cite paragraphs touched by this amendment.
+# Change mode uses these as its first impact-mapping route ("prior-link", design doc 2, step 4).
+[[prior_link]]
+number = "5.23"
+clause = "kb-ai-policy:9.1"
+
+[[prior_link]]
+number = "4.5"
+clause = "kb-ai-policy:4.3"
+
+[[prior_link]]
+number = "5.26"
+clause = "kb-ai-policy:10.1"
+
+[[prior_link]]
+number = "6.1"
+clause = "kb-ai-policy:10.2"
