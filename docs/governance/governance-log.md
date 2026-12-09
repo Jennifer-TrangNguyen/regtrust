@@ -55,6 +55,21 @@ A living record of each design decision in RegTrust and the paragraph of the
 | G-030 | Fix: parser leaks footnotes, headings and margin notes into paragraph text; citation hashes depend on it | 5.4(c), 5.4(g) | proposed |
 | G-031 | Fix: `mas-n626` has a 28 March 2024 version that `sources.toml` leaves out | 5.4(c), 5.4(g), 5.14 | proposed |
 | G-032 | Relaxations get their own severity level, S0 | 5.14(a), 5.6 | decided by Trang 2026-12-08 |
+| G-033 | Plumbing and agent core are separate; the agent sees a workspace with no answer key | 5.14, 5.22(a), 1.11, 5.17(f) | proposed |
+| G-034 | Tools fill versions, hashes and IDs by code and reject quotes not in the text | 5.17, 5.25(b), 5.5, 5.6 | proposed |
+| G-035 | Every tool call states its purpose; refusals and model calls are logged too | 5.23(a), 5.23(d), 5.9(d), 5.17 | proposed |
+| G-036 | `agent.toml` pins the model and holds a per-mode kill switch; no automatic model fallback | 5.3, 5.23(b), 5.25(a), 5.11(d), 1.10(d) | proposed |
+| G-037 | The watchlist is curated by a named person and changed only by reviewed PR | 5.4(g), 4.7, 5.25(b) | proposed |
+| G-038 | The watcher only raises change events; a person triages each event before registration | 5.25(c), 5.9(c), 5.4(c) | proposed |
+| G-039 | Acquisition ladder: feed, then direct download, then a person; never get around bot protection | 5.4(g), 5.4(c), 1.10(d) | proposed |
+| G-040 | Raw files stored by content hash; every version traces to how and by whom it was acquired | 5.4(g), 5.17, 5.25(b), 5.5 | proposed |
+| G-041 | Files supplied by a person pass extra checks and are logged as human-acquired | 1.10(a), 5.4(c), 5.4(g), 5.22(b) | proposed |
+| G-042 | Source freshness is monitored with tiered thresholds; a silent source is an incident | 5.23(a), 5.23(b), 5.24, 5.4(c) | proposed |
+| G-043 | Regulator adapters are plain code, tested before use; a new jurisdiction is a change of scope | 1.3 (fn 6), 5.14, 5.25(a) fn 49, 4.7 | proposed |
+| G-044 | A bank profile sets jurisdiction scope; a coverage check flags topics with no watched source | 5.4(c), 4.7, 5.5 | proposed |
+| G-045 | Store facts, not pages; regulator documents stay local and are never redistributed | 5.4(g), 5.4(d) | proposed |
+| G-046 | Dagster orchestrates the watcher, locally and as an optional extra; the core runs without it | 5.4(g), 5.23(a), 5.3 | decided by Trang 2026-12-09 |
+| G-047 | The UK FCA is the first regulator added after MAS and HKMA | 5.25(a) fn 49, 4.7, 5.14 | decided by Trang 2026-12-09 |
 
 ---
 
@@ -568,3 +583,239 @@ A living record of each design decision in RegTrust and the paragraph of the
   be dropped at triage. A level of its own tells the reviewer in one word why the item is in the
   queue, which S1 ("clarification") did not (5.6). Severity agreement is still scored on the same
   numeric scale, so S0 against S1 is "within one level" and S0 against S2 is not.
+
+### G-033 · Plumbing and agent core are separate; the agent sees a workspace with no answer key
+
+- **Date:** 2026-12-08 · **Status:** proposed (merging the agent-plumbing PR agrees it) ·
+  **Guide:** [agent core guide](../guides/agent-core-guide.md)
+- **Decision:** Layer 1 is split in two. The plumbing (`src/regtrust/agent/`: workspace, tools,
+  recorder, runner, config) is written by Claude. The agent core (prompts, tool loop,
+  guardrails) is written by Trang, in three files marked `TODO(Trang)`. The core receives one
+  `AgentSession`; the only way it can reach case data is through the tools, which read from a
+  `Workspace` built without the answer key and limited to the regulation versions in scope.
+- **Paragraphs:** `mas-airm:5.14` testing before deployment: a test the agent can see the answers
+  to is no test. `5.22(a)` least privilege. `1.11` AI agents with tools executing unauthorised
+  actions (as cited in `G-015`). `5.17(f)` documenting "key assumptions, limitations and
+  mitigants".
+- **How it is satisfied:** The model cannot ask for the answer key, because no tool exposes files
+  or paths; a test checks the workspace holds no answer key and cannot read a superseded
+  version. **Limitation:** Python cannot stop the core's own code from importing the answer key
+  module. The mitigation is a written rule in `core.py` ("must not import from
+  `regtrust.gapbench.cases`") and code review of every core change. Splitting who writes what
+  also means the plumbing that scores and logs the agent was not written by the person tuning
+  it, a small step towards the independence `G-019` records as missing.
+
+### G-034 · Tools fill versions, hashes and IDs by code and reject quotes not in the text
+
+- **Date:** 2026-12-08 · **Status:** proposed
+- **Decision:** In every `record_*` call the model gives only a reference (`mas-airm:5.25`,
+  `kb-ai-policy:7.3`), an optional item and the words it relies on. The tool fills the version
+  and text hash from the stored text, derives the finding ID the documented way (`G-027`), and
+  rejects the call, recording nothing, if the quote is not in the cited text, the paragraph or
+  clause does not exist, or a change-mode severity quote is not in the new paragraph. Pure
+  renumbering is labelled by code before the agent starts, and the agent cannot overwrite that
+  label. Impact links claimed as `prior-link` or `explicit-reference` must match a link plain code
+  found; anything else must be recorded as `semantic-search`.
+- **Paragraphs:** `mas-airm:5.17` documentation detailed enough "to understand and potentially
+  replicate". `5.25(b)` traceability. `5.5` and `5.6` explainability, including "the ability for
+  users to identify key drivers of the output". Applies `G-005` (plain code wherever plain code
+  is enough) and `G-008` (version-pinned citations).
+- **How it is satisfied:** The model never types a hash or an ID, so it cannot invent one. A
+  rejected call returns an error the model can read and correct, and the attempt is still in
+  the step log. The harness's citation checks run again on the finished run, so a fault in the
+  tools would show up as a failed `citation_validity`, not as a silent pass.
+
+### G-035 · Every tool call states its purpose; refusals and model calls are logged too
+
+- **Date:** 2026-12-08 · **Status:** proposed
+- **Decision:** Every tool input has a required `purpose` field, written to the step log as the
+  agent's stated reason. Every call is logged, including invalid and rejected ones. A call that
+  never ran (unknown tool, or blocked by a guardrail) is logged with no tool name, so the
+  read-only check of `G-028` counts only tools that ran. Every model call is written to a
+  transcript file next to the run file: the new messages sent, the full reply, the system prompt
+  and tool list when they change, and the model version the API reports. A run file is saved
+  even when the core crashes.
+- **Paragraphs:** `mas-airm:5.23(a)` monitoring "reasoning processes, actions taken, tools used".
+  `5.23(d)` for AI agents, "logging prompts and model responses, together with applicable model
+  versions and reasoning processes used". `5.9(d)` documenting logs to review human oversight.
+  `5.17` reproducibility. Extends `G-014`.
+- **How it is satisfied:** The core only has to call `log_model_call` after each request; tool
+  logging happens inside the tools. Logging the API-reported version, not just the configured
+  one, shows if the served model ever differs from the pin (`G-020`).
+
+### G-036 · `agent.toml` pins the model and holds a per-mode kill switch; no automatic model fallback
+
+- **Date:** 2026-12-08 · **Status:** proposed
+- **Decision:** `agent.toml` holds the model ID (`claude-opus-5-5`), effort, token and turn limits,
+  and a kill switch for each mode. The runner refuses to start a mode that is switched off and
+  points to the manual fallback (`regtrust diff --verbose`). The core reads the model from config,
+  never from its own code. The API's automatic refusal fallback, which retries a declined
+  request on a different model, is not used: a refusal stops the run.
+- **Paragraphs:** `mas-airm:5.3` contingency plans and tested kill-switch activation. `5.23(b)`
+  kill switches or override mechanisms. `5.25(a)` significant changes trigger review.
+  `5.11(d)` managing changes to third-party AI. `1.10(d)` third-party AI risks. Implements
+  `G-016` and `G-020`.
+- **How it is satisfied:** A test switches full review off and checks the runner refuses to
+  start. Changing `agent.toml` is a gated change under `G-006`. Leaving the fallback off means
+  every finding in a run comes from the pinned model, so a benchmark result describes the model
+  that will be used.
+
+### G-037 · The watchlist is curated by a named person and changed only by reviewed PR
+
+- **Date:** 2026-12-09 · **Status:** proposed · **Design doc:** [regulation watch](../design/regulation-watch.md)
+- **Decision:** `watchlist.toml` lists every page and feed the watcher checks, with the regulator,
+  jurisdiction, the documents it can announce, the check frequency, an owner and a reason. It is
+  changed only by pull request. Trang owns it until a bank reassigns the role.
+- **Paragraphs:** `mas-airm:5.4(g)` documentation of "data sourcing" and "recording approvals ...
+  related to data". `4.7` inventory attributes including data used, dependencies and owners.
+  `5.25(b)` change control with version control.
+- **How it is satisfied:** The watchlist is the list of data sources for regulation text (5.4(g)),
+  and each target names its owner (4.7). Git history records who added each target, when and why
+  (5.25(b)).
+
+### G-038 · The watcher only raises change events; a person triages each event
+
+- **Date:** 2026-12-09 · **Status:** proposed
+- **Decision:** A detected change produces a `change_event`. A person labels each event (new
+  version, consultation, noise, irrelevant) before anything is registered. Events labelled noise
+  are counted, not deleted. Extends `G-007`: detection is automatic, registration is not.
+- **Paragraphs:** `mas-airm:5.25(c)` "clear definitions of what can be updated automatically".
+  `5.9(c)` designing systems to enable human oversight. `5.4(c)` data accuracy and recency.
+- **How it is satisfied:** The watcher's automatic scope is "notice and tell a person", which is
+  added to the table in section 3 of the change-mode design. A wrong "irrelevant" would hide a new
+  rule from every later step, so that judgement stays with a person (5.9(c)).
+
+### G-039 · Acquisition ladder; never get around bot protection
+
+- **Date:** 2026-12-09 · **Status:** proposed
+- **Decision:** Files are acquired by an official feed or API where one exists, then by direct
+  download from the registered URL, then by a manual request that a person fulfils. Every
+  automatic request uses an honest User-Agent, obeys robots.txt, stays under one request per host
+  every 10 seconds and one check per target per day, and uses conditional requests. A refusal
+  (403, 429, challenge page, HTML instead of PDF) stops automatic attempts for that host until the
+  next scheduled check and opens a manual request. No browser impersonation, headless browsers for
+  passing challenges, proxy rotation or CAPTCHA solving.
+- **Paragraphs:** `mas-airm:5.4(g)` documentation of data sourcing. `5.4(c)` data recency.
+  `1.10(d)` risks from third parties the system depends on.
+- **Other sources:** MAS website terms of use (no unreasonable load on MAS systems; downloading
+  for personal, non-commercial use). FEAT Ethics: the system should be one a regulator would
+  consider fair dealing with its own website.
+- **How it is satisfied:** The route used is recorded on each acquisition (5.4(g)). The manual
+  rung means a blocked site delays a version but never leaves it missing (5.4(c)). Treating the
+  regulator's site as a dependency it does not control, and not working around its controls, is
+  how the 1.10(d) risk is handled.
+
+### G-040 · Raw files stored by content hash; every version traces to its acquisition
+
+- **Date:** 2026-12-09 · **Status:** proposed
+- **Decision:** Raw files are stored under their SHA-256. Each `versions` row points to its file
+  hash and to an `acquisitions` row (route, source URL, acquired by, time, checks passed, and the
+  fetch attempt, manual request or change event behind it). Existing files are migrated as route
+  `legacy`.
+- **Paragraphs:** `mas-airm:5.4(g)` data lineage. `5.17` documentation detailed enough to
+  "understand and potentially replicate". `5.25(b)` traceability and rollback. `5.5` transparency
+  so users can assess reliability.
+- **How it is satisfied:** A finding's citation (`G-008`) resolves to a paragraph, its version,
+  the exact bytes it was parsed from and how those bytes were obtained, in one query (5.4(g),
+  5.17). A reviewer can see that a finding rests on a human-supplied file and weigh it (5.5).
+  Content addressing means re-runs never duplicate data and old bytes are never overwritten
+  (5.25(b)).
+
+### G-041 · Files supplied by a person pass extra checks and are logged as human-acquired
+
+- **Date:** 2026-12-09 · **Status:** proposed
+- **Decision:** A file from `regtrust import` or the inbox must pass: PDF magic bytes; a hash not
+  already stored under another version; the page-1 title matches the registered document; the
+  printed date matches the version label; the existing blocking quality checks. The person
+  confirms the URL they downloaded it from. Failing any check blocks ingestion.
+- **Paragraphs:** `mas-airm:1.10(a)` data poisoning. `5.4(c)` data accuracy. `5.4(g)` data
+  sourcing and approvals. `5.22(b)` testing against manipulation and poisoning.
+- **How it is satisfied:** The manual route is the easiest way for a wrong or altered file to
+  enter the store, so it gets checks an automatic download does not need (1.10(a), 5.4(c)). The
+  person's name and source URL are the approval record (5.4(g)). The benchmark gets a case with a
+  mislabelled file to show the checks work (5.22(b)).
+
+### G-042 · Source freshness is monitored with tiered thresholds
+
+- **Date:** 2026-12-09 · **Status:** proposed
+- **Decision:** Per target, track the last successful check, blocked attempts, open manual
+  requests and the share of events triaged as noise. Early warning when a target has not been
+  checked successfully in twice its interval, or a manual request is open for 7 days; action level
+  at four times the interval. An action-level breach is logged as an incident.
+- **Paragraphs:** `mas-airm:5.23(a)` metrics with tiered thresholds. `5.23(b)` incident
+  management. `5.24` re-validation triggered by monitoring breaches. `5.4(c)` data recency.
+- **How it is satisfied:** A watcher that silently stops is the failure that matters most: no
+  error appears, and a new rule is simply never seen. Freshness metrics turn that silence into an
+  alert (5.23(a)) and an incident (5.23(b)).
+
+### G-043 · Regulator adapters are plain code, tested before use; a new jurisdiction is a change of scope
+
+- **Date:** 2026-12-09 · **Status:** proposed
+- **Decision:** Each regulator's extraction and parsing rules live in an adapter behind one
+  interface. Adapters are deterministic code with golden-file tests (synthetic fixtures, not
+  copies of regulator documents) that block CI. Using Layer 1 against a new regulator requires an
+  updated inventory entry and a GapBench case for that regulator before use.
+- **Paragraphs:** `mas-airm:1.3` and footnote 6 exclude rule-based tools from the definition of
+  AI. `5.14` testing before deployment. `5.25(a)` and footnote 49 list "scope of use" as a
+  significant change. `4.7` approved scope of use in the inventory.
+- **How it is satisfied:** Adapters add no AI surface (1.3). Golden tests are their pre-use
+  testing (5.14). The approved scope is "MAS and HKMA"; widening it is treated as a significant
+  change, not a data update (5.25(a), 4.7).
+
+### G-044 · A bank profile sets jurisdiction scope; a coverage check flags gaps
+
+- **Date:** 2026-12-09 · **Status:** proposed
+- **Decision:** A profile per (fictional) bank lists its entities, jurisdictions, licences and
+  topics. A plain-code check reports every (jurisdiction, topic) pair with no source in
+  `sources.toml` or no watch target. Layer 1 runs for an entity use only documents matching it.
+- **Paragraphs:** `mas-airm:5.4(c)` data completeness. `4.7` approved scope of use. `5.5`
+  transparency about limitations.
+- **How it is satisfied:** The coverage report states exactly which obligations RegTrust is not
+  watching for a given bank (5.4(c), 5.5), and scoping by entity keeps each run inside its approved
+  scope (4.7).
+
+### G-045 · Store facts, not pages; regulator documents stay local
+
+- **Date:** 2026-12-09 · **Status:** proposed
+- **Decision:** The watcher keeps only extracted facts from each page (title, "last revised" line,
+  document links and their text) and their hash, not page copies. Regulator documents stay in
+  `data/` on the user's machine, are never committed, and are never redistributed. The repository
+  holds links, metadata and hashes only.
+- **Paragraphs:** `mas-airm:5.4(g)` documentation of data sourcing. `5.4(d)` data classification.
+- **Other sources:** MAS website terms of use prohibit caching and reproduction without prior
+  written permission, and allow personal, non-commercial use of one downloaded copy.
+- **How it is satisfied:** Third-party content is classified as "licensed for personal use" and
+  handled accordingly (5.4(d)). Facts plus hashes are enough to detect and describe a change, so
+  nothing more is kept. A bank adopting RegTrust would need its own arrangement with each
+  regulator; this is open question 2 in the design doc.
+
+### G-046 · Dagster orchestrates the watcher, locally and as an optional extra
+
+- **Date:** 2026-12-09 · **Status:** decided by Trang on 2026-12-09 (decision card in the project
+  thread, option "Dagster, local, optional"), over Prefect and plain cron.
+- **Decision:** The watcher, acquisition and ingestion steps are plain Python functions with a CLI.
+  A Dagster project, installed as an optional extra, wraps them: each table in the design's data
+  model is an asset, each quality check is an asset check, the inbox is a sensor, and checks run on
+  schedules. It runs on Trang's own machine, not in the cloud. CI and the tests never need
+  Dagster.
+- **Paragraphs:** `mas-airm:5.4(g)` data lineage. `5.23(a)` monitoring with key metrics and
+  thresholds. `5.3` alternative or manual processes if a system fails.
+- **How it is satisfied:** The asset graph records what each table is built from, and the UI shows
+  that lineage (5.4(g)). Asset checks and run history are where the freshness metrics of `G-042`
+  are recorded (5.23(a)). If Dagster fails or is removed, the same steps still run from the CLI or
+  cron (5.3).
+
+### G-047 · The UK FCA is the first regulator added after MAS and HKMA
+
+- **Date:** 2026-12-09 · **Status:** decided by Trang on 2026-12-09 (decision card in the project
+  thread, option "UK FCA"), over APRA and the EBA.
+- **Decision:** The first new adapter is for the FCA Handbook. Its rules are structured HTML with
+  coded provisions (for example `SYSC 6.1.1R`, R for rule and G for guidance), so the adapter must
+  produce the same `Paragraph` records from HTML that the MAS and HKMA adapters produce from PDF.
+  The FCA news feed is the first watch target for it.
+- **Paragraphs:** `mas-airm:5.25(a)` and footnote 49 ("scope of use" as a significant change).
+  `4.7` approved scope of use. `5.14` testing before deployment.
+- **How it is satisfied:** Under `G-043`, Layer 1 is not run against FCA rules until the inventory
+  entry adds the UK to its approved scope (4.7, 5.25(a)) and a GapBench case for a fictional UK
+  entity passes (5.14). The adapter itself is plain code with golden-file tests.
+

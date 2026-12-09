@@ -112,18 +112,9 @@ Each run writes `runs/<run>.json` (scored by GapBench) and a model transcript ne
 | # | Component | Status |
 | --- | --- | --- |
 | 1 | Regulation pipeline | Done |
-<<<<<<< HEAD
-<<<<<<< HEAD
 | 2 | Layer 1: policy gap agent, with two ways in: full review, and change mode (re-check affected policies when a regulation changes, ranked by risk and urgency) | In progress: plumbing built (tools, step log, runner); agent core being written ([guide](docs/guides/agent-core-guide.md)); change mode [designed](docs/design/layer1-change-mode.md) |
-| 3 | GapBench: fictional bank policies with planted gaps, answer keys and the scoring harness | In progress ([design](docs/design/gapbench.md)): AI-policy and AML cases built; real MAS 626 change-mode pair still to add |
-=======
-| 2 | Layer 1: policy gap agent, with two ways in: full review, and change mode (re-check affected policies when a regulation changes, ranked by risk and urgency) | Next (change mode [designed](docs/design/layer1-change-mode.md)) |
 | 3 | GapBench: fictional bank policies with planted gaps, answer keys and the scoring harness | In progress ([design](docs/design/gapbench.md)): AI-policy and AML cases built, plus a real MAS 626 change-mode case (2024 → 2025) |
->>>>>>> origin/main
-=======
-| 2 | Layer 1: policy gap agent, with two ways in: full review, and change mode (re-check affected policies when a regulation changes, ranked by risk and urgency) | Next (change mode [designed](docs/design/layer1-change-mode.md)) |
-| 3 | GapBench: fictional bank policies with planted gaps, answer keys and the scoring harness | In progress ([design](docs/design/gapbench.md)): AI-policy and AML cases built, plus a real MAS 626 change-mode case (2024 → 2025) |
->>>>>>> 101e9cd76080a755afb10e3469b3b1c03242ba21
+| 1b | Regulation watch: watchlist, change detection, acquisition with a manual fallback, regulator adapters for more countries | Designed ([design](docs/design/regulation-watch.md)) |
 | 4 | Layer 2: offline auditor (benchmark scoring, judge calibration) | Planned |
 | 5 | Layer 2: live auditor (per-run checks, audit reports, human review queue) | Planned |
 | 6 | Scorecard and regression monitoring | Planned |
