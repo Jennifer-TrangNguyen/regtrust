@@ -39,7 +39,7 @@ changes what the bank believes about its compliance.
 
 | # | Step | Done by | Input | Output | Log |
 | --- | --- | --- | --- | --- | --- |
-| 0 | **Detect** a new regulation version | Code (page watcher) + human | Regulator web pages from `sources.toml` | Alert: "MAS Notice 626 page changed" | `G-007` |
+| 0 | **Detect** a new regulation version (designed in [regulation watch](regulation-watch.md), steps W0 to W6) | Code (watcher) + human | Watchlist of regulator pages and feeds | Change event: "new PDF link on the MAS Notice 626 page" | `G-007`, `G-038` |
 | 1 | **Register** the version: URL, status, issue date, effective date(s) | Human | The regulator's publication | New `[[document.version]]` entry, confirmed by a named person | `G-007` |
 | 2 | **Ingest and diff** | Code (existing pipeline) | The new PDF | Paragraphs, quality checks, `ParagraphChange` list | `G-007` |
 | 3a | **Triage, mechanical**: identical text under a new number is "renumbering only" | Code | Diff with `similarity == 1.0` | Change items labelled `renumbered`; citations re-pinned | `G-005` |
@@ -74,6 +74,7 @@ human registers the new version** (`G-006`, `G-007`).
 
 | Change | Automatic? | Control |
 | --- | --- | --- |
+| A watched page or feed changes, and a change event is raised | Yes | A person triages every event; noise is counted, not deleted (`G-038`) |
 | New regulation text enters the store | Yes, after step 1 | Blocking quality checks in the pipeline; `sha256` of the source file kept |
 | A new version becomes "in force" for full-review mode | **No** | Human confirms status and effective date(s), recorded with name and date |
 | Policy clauses re-checked against a changed paragraph | Yes, as drafts | Drafts are invisible outside the review queue until approved |

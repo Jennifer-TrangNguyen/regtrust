@@ -59,6 +59,15 @@ A living record of each design decision in RegTrust and the paragraph of the
 | G-034 | Tools fill versions, hashes and IDs by code and reject quotes not in the text | 5.17, 5.25(b), 5.5, 5.6 | proposed |
 | G-035 | Every tool call states its purpose; refusals and model calls are logged too | 5.23(a), 5.23(d), 5.9(d), 5.17 | proposed |
 | G-036 | `agent.toml` pins the model and holds a per-mode kill switch; no automatic model fallback | 5.3, 5.23(b), 5.25(a), 5.11(d), 1.10(d) | proposed |
+| G-037 | The watchlist is curated by a named person and changed only by reviewed PR | 5.4(g), 4.7, 5.25(b) | proposed |
+| G-038 | The watcher only raises change events; a person triages each event before registration | 5.25(c), 5.9(c), 5.4(c) | proposed |
+| G-039 | Acquisition ladder: feed, then direct download, then a person; never get around bot protection | 5.4(g), 5.4(c), 1.10(d) | proposed |
+| G-040 | Raw files stored by content hash; every version traces to how and by whom it was acquired | 5.4(g), 5.17, 5.25(b), 5.5 | proposed |
+| G-041 | Files supplied by a person pass extra checks and are logged as human-acquired | 1.10(a), 5.4(c), 5.4(g), 5.22(b) | proposed |
+| G-042 | Source freshness is monitored with tiered thresholds; a silent source is an incident | 5.23(a), 5.23(b), 5.24, 5.4(c) | proposed |
+| G-043 | Regulator adapters are plain code, tested before use; a new jurisdiction is a change of scope | 1.3 (fn 6), 5.14, 5.25(a) fn 49, 4.7 | proposed |
+| G-044 | A bank profile sets jurisdiction scope; a coverage check flags topics with no watched source | 5.4(c), 4.7, 5.5 | proposed |
+| G-045 | Store facts, not pages; regulator documents stay local and are never redistributed | 5.4(g), 5.4(d) | proposed |
 
 ---
 
@@ -648,3 +657,132 @@ A living record of each design decision in RegTrust and the paragraph of the
   start. Changing `agent.toml` is a gated change under `G-006`. Leaving the fallback off means
   every finding in a run comes from the pinned model, so a benchmark result describes the model
   that will be used.
+
+### G-037 · The watchlist is curated by a named person and changed only by reviewed PR
+
+- **Date:** 2026-12-09 · **Status:** proposed · **Design doc:** [regulation watch](../design/regulation-watch.md)
+- **Decision:** `watchlist.toml` lists every page and feed the watcher checks, with the regulator,
+  jurisdiction, the documents it can announce, the check frequency, an owner and a reason. It is
+  changed only by pull request. Trang owns it until a bank reassigns the role.
+- **Paragraphs:** `mas-airm:5.4(g)` documentation of "data sourcing" and "recording approvals ...
+  related to data". `4.7` inventory attributes including data used, dependencies and owners.
+  `5.25(b)` change control with version control.
+- **How it is satisfied:** The watchlist is the list of data sources for regulation text (5.4(g)),
+  and each target names its owner (4.7). Git history records who added each target, when and why
+  (5.25(b)).
+
+### G-038 · The watcher only raises change events; a person triages each event
+
+- **Date:** 2026-12-09 · **Status:** proposed
+- **Decision:** A detected change produces a `change_event`. A person labels each event (new
+  version, consultation, noise, irrelevant) before anything is registered. Events labelled noise
+  are counted, not deleted. Extends `G-007`: detection is automatic, registration is not.
+- **Paragraphs:** `mas-airm:5.25(c)` "clear definitions of what can be updated automatically".
+  `5.9(c)` designing systems to enable human oversight. `5.4(c)` data accuracy and recency.
+- **How it is satisfied:** The watcher's automatic scope is "notice and tell a person", which is
+  added to the table in section 3 of the change-mode design. A wrong "irrelevant" would hide a new
+  rule from every later step, so that judgement stays with a person (5.9(c)).
+
+### G-039 · Acquisition ladder; never get around bot protection
+
+- **Date:** 2026-12-09 · **Status:** proposed
+- **Decision:** Files are acquired by an official feed or API where one exists, then by direct
+  download from the registered URL, then by a manual request that a person fulfils. Every
+  automatic request uses an honest User-Agent, obeys robots.txt, stays under one request per host
+  every 10 seconds and one check per target per day, and uses conditional requests. A refusal
+  (403, 429, challenge page, HTML instead of PDF) stops automatic attempts for that host until the
+  next scheduled check and opens a manual request. No browser impersonation, headless browsers for
+  passing challenges, proxy rotation or CAPTCHA solving.
+- **Paragraphs:** `mas-airm:5.4(g)` documentation of data sourcing. `5.4(c)` data recency.
+  `1.10(d)` risks from third parties the system depends on.
+- **Other sources:** MAS website terms of use (no unreasonable load on MAS systems; downloading
+  for personal, non-commercial use). FEAT Ethics: the system should be one a regulator would
+  consider fair dealing with its own website.
+- **How it is satisfied:** The route used is recorded on each acquisition (5.4(g)). The manual
+  rung means a blocked site delays a version but never leaves it missing (5.4(c)). Treating the
+  regulator's site as a dependency it does not control, and not working around its controls, is
+  how the 1.10(d) risk is handled.
+
+### G-040 · Raw files stored by content hash; every version traces to its acquisition
+
+- **Date:** 2026-12-09 · **Status:** proposed
+- **Decision:** Raw files are stored under their SHA-256. Each `versions` row points to its file
+  hash and to an `acquisitions` row (route, source URL, acquired by, time, checks passed, and the
+  fetch attempt, manual request or change event behind it). Existing files are migrated as route
+  `legacy`.
+- **Paragraphs:** `mas-airm:5.4(g)` data lineage. `5.17` documentation detailed enough to
+  "understand and potentially replicate". `5.25(b)` traceability and rollback. `5.5` transparency
+  so users can assess reliability.
+- **How it is satisfied:** A finding's citation (`G-008`) resolves to a paragraph, its version,
+  the exact bytes it was parsed from and how those bytes were obtained, in one query (5.4(g),
+  5.17). A reviewer can see that a finding rests on a human-supplied file and weigh it (5.5).
+  Content addressing means re-runs never duplicate data and old bytes are never overwritten
+  (5.25(b)).
+
+### G-041 · Files supplied by a person pass extra checks and are logged as human-acquired
+
+- **Date:** 2026-12-09 · **Status:** proposed
+- **Decision:** A file from `regtrust import` or the inbox must pass: PDF magic bytes; a hash not
+  already stored under another version; the page-1 title matches the registered document; the
+  printed date matches the version label; the existing blocking quality checks. The person
+  confirms the URL they downloaded it from. Failing any check blocks ingestion.
+- **Paragraphs:** `mas-airm:1.10(a)` data poisoning. `5.4(c)` data accuracy. `5.4(g)` data
+  sourcing and approvals. `5.22(b)` testing against manipulation and poisoning.
+- **How it is satisfied:** The manual route is the easiest way for a wrong or altered file to
+  enter the store, so it gets checks an automatic download does not need (1.10(a), 5.4(c)). The
+  person's name and source URL are the approval record (5.4(g)). The benchmark gets a case with a
+  mislabelled file to show the checks work (5.22(b)).
+
+### G-042 · Source freshness is monitored with tiered thresholds
+
+- **Date:** 2026-12-09 · **Status:** proposed
+- **Decision:** Per target, track the last successful check, blocked attempts, open manual
+  requests and the share of events triaged as noise. Early warning when a target has not been
+  checked successfully in twice its interval, or a manual request is open for 7 days; action level
+  at four times the interval. An action-level breach is logged as an incident.
+- **Paragraphs:** `mas-airm:5.23(a)` metrics with tiered thresholds. `5.23(b)` incident
+  management. `5.24` re-validation triggered by monitoring breaches. `5.4(c)` data recency.
+- **How it is satisfied:** A watcher that silently stops is the failure that matters most: no
+  error appears, and a new rule is simply never seen. Freshness metrics turn that silence into an
+  alert (5.23(a)) and an incident (5.23(b)).
+
+### G-043 · Regulator adapters are plain code, tested before use; a new jurisdiction is a change of scope
+
+- **Date:** 2026-12-09 · **Status:** proposed
+- **Decision:** Each regulator's extraction and parsing rules live in an adapter behind one
+  interface. Adapters are deterministic code with golden-file tests (synthetic fixtures, not
+  copies of regulator documents) that block CI. Using Layer 1 against a new regulator requires an
+  updated inventory entry and a GapBench case for that regulator before use.
+- **Paragraphs:** `mas-airm:1.3` and footnote 6 exclude rule-based tools from the definition of
+  AI. `5.14` testing before deployment. `5.25(a)` and footnote 49 list "scope of use" as a
+  significant change. `4.7` approved scope of use in the inventory.
+- **How it is satisfied:** Adapters add no AI surface (1.3). Golden tests are their pre-use
+  testing (5.14). The approved scope is "MAS and HKMA"; widening it is treated as a significant
+  change, not a data update (5.25(a), 4.7).
+
+### G-044 · A bank profile sets jurisdiction scope; a coverage check flags gaps
+
+- **Date:** 2026-12-09 · **Status:** proposed
+- **Decision:** A profile per (fictional) bank lists its entities, jurisdictions, licences and
+  topics. A plain-code check reports every (jurisdiction, topic) pair with no source in
+  `sources.toml` or no watch target. Layer 1 runs for an entity use only documents matching it.
+- **Paragraphs:** `mas-airm:5.4(c)` data completeness. `4.7` approved scope of use. `5.5`
+  transparency about limitations.
+- **How it is satisfied:** The coverage report states exactly which obligations RegTrust is not
+  watching for a given bank (5.4(c), 5.5), and scoping by entity keeps each run inside its approved
+  scope (4.7).
+
+### G-045 · Store facts, not pages; regulator documents stay local
+
+- **Date:** 2026-12-09 · **Status:** proposed
+- **Decision:** The watcher keeps only extracted facts from each page (title, "last revised" line,
+  document links and their text) and their hash, not page copies. Regulator documents stay in
+  `data/` on the user's machine, are never committed, and are never redistributed. The repository
+  holds links, metadata and hashes only.
+- **Paragraphs:** `mas-airm:5.4(g)` documentation of data sourcing. `5.4(d)` data classification.
+- **Other sources:** MAS website terms of use prohibit caching and reproduction without prior
+  written permission, and allow personal, non-commercial use of one downloaded copy.
+- **How it is satisfied:** Third-party content is classified as "licensed for personal use" and
+  handled accordingly (5.4(d)). Facts plus hashes are enough to detect and describe a change, so
+  nothing more is kept. A bank adopting RegTrust would need its own arrangement with each
+  regulator; this is open question 2 in the design doc.
