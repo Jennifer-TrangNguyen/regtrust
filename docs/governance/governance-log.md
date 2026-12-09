@@ -68,6 +68,7 @@ A living record of each design decision in RegTrust and the paragraph of the
 | G-043 | Regulator adapters are plain code, tested before use; a new jurisdiction is a change of scope | 1.3 (fn 6), 5.14, 5.25(a) fn 49, 4.7 | proposed |
 | G-044 | A bank profile sets jurisdiction scope; a coverage check flags topics with no watched source | 5.4(c), 4.7, 5.5 | proposed |
 | G-045 | Store facts, not pages; regulator documents stay local and are never redistributed | 5.4(g), 5.4(d) | proposed |
+| G-046 | Dagster orchestrates the watcher, locally and as an optional extra; the core runs without it | 5.4(g), 5.23(a), 5.3 | decided by Trang 2026-12-09 |
 
 ---
 
@@ -786,3 +787,20 @@ A living record of each design decision in RegTrust and the paragraph of the
   handled accordingly (5.4(d)). Facts plus hashes are enough to detect and describe a change, so
   nothing more is kept. A bank adopting RegTrust would need its own arrangement with each
   regulator; this is open question 2 in the design doc.
+
+### G-046 · Dagster orchestrates the watcher, locally and as an optional extra
+
+- **Date:** 2026-12-09 · **Status:** decided by Trang on 2026-12-09 (decision card in the project
+  thread, option "Dagster, local, optional"), over Prefect and plain cron.
+- **Decision:** The watcher, acquisition and ingestion steps are plain Python functions with a CLI.
+  A Dagster project, installed as an optional extra, wraps them: each table in the design's data
+  model is an asset, each quality check is an asset check, the inbox is a sensor, and checks run on
+  schedules. It runs on Trang's own machine, not in the cloud. CI and the tests never need
+  Dagster.
+- **Paragraphs:** `mas-airm:5.4(g)` data lineage. `5.23(a)` monitoring with key metrics and
+  thresholds. `5.3` alternative or manual processes if a system fails.
+- **How it is satisfied:** The asset graph records what each table is built from, and the UI shows
+  that lineage (5.4(g)). Asset checks and run history are where the freshness metrics of `G-042`
+  are recorded (5.23(a)). If Dagster fails or is removed, the same steps still run from the CLI or
+  cron (5.3).
+

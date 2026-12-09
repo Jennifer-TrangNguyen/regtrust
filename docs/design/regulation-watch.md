@@ -9,7 +9,7 @@ respects the regulator's site, and prove where every paragraph came from". It al
 pipeline to regulators outside Singapore and Hong Kong.
 
 Every decision links to an entry in the [governance log](../governance/governance-log.md)
-(`G-037` to `G-045`). Paragraph references use the pipeline's IDs, pinned to
+(`G-037` to `G-046`). Paragraph references use the pipeline's IDs, pinned to
 `mas-airm@2026-10-07`.
 
 > **Citation note.** The `mas-airm` PDF could not be opened from the cloud machine this design was
@@ -337,10 +337,10 @@ considered:
 | Weight | None | Light | Heavier: a local daemon and web UI |
 | Data engineering showcase | Low | Medium | High: it is built around lineage and data quality, the two themes of this design |
 
-**Recommendation: Dagster, running locally on Trang's machine, kept optional** (installed as an
+**Decided: Dagster, running locally on Trang's machine, kept optional** (Trang, 2026-12-09, `G-046`) (installed as an
 extra, like the agent SDK). The core stays orchestrator-free, so the tests and CI never need
 Dagster, and a reader can still run `regtrust watch run` by hand. Running locally also solves the
-cloud block in section 4. This is decision 1 for Trang.
+cloud block in section 4.
 
 Sketch of the asset graph:
 
@@ -366,7 +366,7 @@ point where a person registers the version.
 
 ## 11. Decisions for Trang
 
-1. **Orchestration:** Dagster (recommended), Prefect, or plain cron. Section 9.
+1. **Orchestration:** decided, Dagster, local and optional (`G-046`). Section 9.
 2. **First new regulator:** FCA (recommended: HTML format tests the adapter interface, and it has
    a feed), APRA, or EBA. Section 5.
 
