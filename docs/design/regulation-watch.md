@@ -170,8 +170,8 @@ document came from.
 
 ```python
 class RegulatorAdapter(Protocol):
-    regulator: str          # "MAS"
-    jurisdiction: str       # "SG"
+    regulator: str  # "MAS"
+    jurisdiction: str  # "SG"
 
     def extract_facts(self, html: str, url: str) -> PageFacts:
         """Title, 'last revised' line and document links from one page. No other content kept."""
