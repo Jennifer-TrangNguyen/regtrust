@@ -69,6 +69,7 @@ A living record of each design decision in RegTrust and the paragraph of the
 | G-044 | A bank profile sets jurisdiction scope; a coverage check flags topics with no watched source | 5.4(c), 4.7, 5.5 | proposed |
 | G-045 | Store facts, not pages; regulator documents stay local and are never redistributed | 5.4(g), 5.4(d) | proposed |
 | G-046 | Dagster orchestrates the watcher, locally and as an optional extra; the core runs without it | 5.4(g), 5.23(a), 5.3 | decided by Trang 2026-12-09 |
+| G-047 | The UK FCA is the first regulator added after MAS and HKMA | 5.25(a) fn 49, 4.7, 5.14 | decided by Trang 2026-12-09 |
 
 ---
 
@@ -803,4 +804,18 @@ A living record of each design decision in RegTrust and the paragraph of the
   that lineage (5.4(g)). Asset checks and run history are where the freshness metrics of `G-042`
   are recorded (5.23(a)). If Dagster fails or is removed, the same steps still run from the CLI or
   cron (5.3).
+
+### G-047 · The UK FCA is the first regulator added after MAS and HKMA
+
+- **Date:** 2026-12-09 · **Status:** decided by Trang on 2026-12-09 (decision card in the project
+  thread, option "UK FCA"), over APRA and the EBA.
+- **Decision:** The first new adapter is for the FCA Handbook. Its rules are structured HTML with
+  coded provisions (for example `SYSC 6.1.1R`, R for rule and G for guidance), so the adapter must
+  produce the same `Paragraph` records from HTML that the MAS and HKMA adapters produce from PDF.
+  The FCA news feed is the first watch target for it.
+- **Paragraphs:** `mas-airm:5.25(a)` and footnote 49 ("scope of use" as a significant change).
+  `4.7` approved scope of use. `5.14` testing before deployment.
+- **How it is satisfied:** Under `G-043`, Layer 1 is not run against FCA rules until the inventory
+  entry adds the UK to its approved scope (4.7, 5.25(a)) and a GapBench case for a fictional UK
+  entity passes (5.14). The adapter itself is plain code with golden-file tests.
 

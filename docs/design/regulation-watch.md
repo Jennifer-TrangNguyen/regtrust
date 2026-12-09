@@ -9,7 +9,7 @@ respects the regulator's site, and prove where every paragraph came from". It al
 pipeline to regulators outside Singapore and Hong Kong.
 
 Every decision links to an entry in the [governance log](../governance/governance-log.md)
-(`G-037` to `G-046`). Paragraph references use the pipeline's IDs, pinned to
+(`G-037` to `G-047`). Paragraph references use the pipeline's IDs, pinned to
 `mas-airm@2026-10-07`.
 
 > **Citation note.** The `mas-airm` PDF could not be opened from the cloud machine this design was
@@ -198,8 +198,8 @@ class RegulatorAdapter(Protocol):
 numbered paragraphs, so an interface designed around them will quietly assume PDFs. The FCA
 Handbook is structured HTML, where each provision has a code and a type letter (R for rule, G for
 guidance). If the adapter can turn that into the same `Paragraph` records (`para_id =
-"fca-sysc:6.1.1R"`), the interface is genuinely regulator-neutral. This is why section 9 suggests
-the FCA as the first new regulator rather than one that also publishes PDFs.
+"fca-sysc:6.1.1R"`), the interface is genuinely regulator-neutral. This is why the FCA was chosen as the
+first new regulator (Trang, 2026-12-09, `G-047`) rather than one that also publishes PDFs.
 
 Each adapter is plain code, not AI (`mas-airm:1.3`, footnote 6), and is tested before its sources
 are used: a set of saved sample files with the expected paragraphs, the same approach as
@@ -367,8 +367,7 @@ point where a person registers the version.
 ## 11. Decisions for Trang
 
 1. **Orchestration:** decided, Dagster, local and optional (`G-046`). Section 9.
-2. **First new regulator:** FCA (recommended: HTML format tests the adapter interface, and it has
-   a feed), APRA, or EBA. Section 5.
+2. **First new regulator:** decided, the UK FCA (`G-047`). Section 5.
 
 Smaller choices proposed as defaults, to change in review if needed: check frequency weekly for
 pages and daily for feeds; inbox validation errors block ingestion; facts, not pages, are stored.
