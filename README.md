@@ -1,6 +1,6 @@
 # RegTrust
 
-**An AI agent audits bank policies against MAS and HKMA rules. A second AI audits the agent.**
+**An AI agent audits financial institutions' policies against Singapore (MAS) regulations. A second AI audits the agent.**
 
 > Work in progress. The regulation pipeline (component 1) is done. The audit agent, the benchmark
 > and the auditor follow; see the roadmap below.
@@ -12,6 +12,20 @@ cites a rule that was replaced last year is worse than no AI at all. RegTrust bu
 | --- | --- |
 | **Layer 1: audit agent** | Reads a bank policy and the relevant regulations, and reports each requirement as covered, partly covered or missing, citing both the policy clause and the regulation paragraph. |
 | **Layer 2: AI auditor** | Checks the agent's work: on a benchmark with planted gaps (offline), and on every run, finding by finding and citation by citation (live). |
+
+## Scope
+
+RegTrust is scoped to the **Singapore market only**:
+
+- **Regulations audited:** MAS regulations, starting with MAS Notice 626 (AML/CFT for banks) and
+  the MAS Guidelines on AI Risk Management, with MAS Notice 314 (AML/CFT for life insurers)
+  designed next.
+- **The system's own governance:** the MAS Guidelines on AI Risk Management and the MAS FEAT
+  principles.
+
+Earlier work also built a Hong Kong (HKMA) source and benchmark case. They stay in the repository
+and its tests, but are outside the current scope and are not extended (G-056). Wider scope is
+described under [Future directions](#future-directions).
 
 Governance is built in from the start, not added at the end: every design decision is recorded
 in the [governance log](docs/governance/governance-log.md) with the paragraph of the MAS
@@ -114,7 +128,7 @@ Each run writes `runs/<run>.json` (scored by GapBench) and a model transcript ne
 | 1 | Regulation pipeline | Done |
 | 2 | Layer 1: policy gap agent, with two ways in: full review, and change mode (re-check affected policies when a regulation changes, ranked by risk and urgency) | In progress: plumbing built (tools, step log, runner); agent core next, not started ([guide](docs/guides/agent-core-guide.md)); change mode [designed](docs/design/layer1-change-mode.md) |
 | 3 | GapBench: fictional bank policies with planted gaps, answer keys and the scoring harness | In progress ([design](docs/design/gapbench.md)): AI-policy and AML cases built, plus a real MAS 626 change-mode case (2024 → 2025) |
-| 1b | Regulation watch: watchlist, change detection, acquisition with a manual fallback, regulator adapters for more countries | Designed ([design](docs/design/regulation-watch.md)); a minimal MAS-only watch is next, Dagster and the UK FCA are parked (G-055) |
+| 1b | Regulation watch: watchlist, change detection, acquisition with a manual fallback | Designed ([design](docs/design/regulation-watch.md)); a minimal MAS-only watch is next. Dagster and regulators outside Singapore are parked (G-055, G-056) |
 | 3b | Insurance: MAS Notice 314, a fictional life insurer (Kestrel Bay Life), a GapBench case | Designed (G-048) |
 | 2b | Regulatory intelligence: plain-English summary of each substantive change, human-approved, compiled into a weekly digest | Designed (G-053) |
 | 2c | Control assessment: regulation → policy → control → evidence; test of design by the agent, test of operating effectiveness in plain code | Designed (G-049 to G-052) |
@@ -128,6 +142,33 @@ Design documents live in [`docs/design/`](docs/design/), starting with
 [Layer 1 change mode](docs/design/layer1-change-mode.md). Every design decision is recorded in
 the [governance log](docs/governance/governance-log.md) with the paragraph of the MAS Guidelines
 on AI Risk Management it satisfies.
+
+## Future directions
+
+None of this is built. These are directions after the Singapore scope is complete.
+
+1. **More risk categories.** Extend beyond AML/CFT and AI risk to other areas a compliance team
+   covers, such as technology risk, outsourcing, conduct and data protection, each with its own
+   fictional policies and GapBench cases.
+2. **Monitoring across those categories.** Add each category's regulations to the watchlist, so
+   change detection, change mode and the weekly digest cover every category the institution
+   tracks.
+3. **Other markets the institution operates in.** Add each market's regulations and
+   AI-governance expectations to the **same core**, not as a separate pipeline per market:
+   - **Per-regulator ingestion adapters.** Each regulator gets one adapter behind a common
+     interface (fetching, parsing into numbered paragraphs, feed handling); storage, quality
+     checks, diffing, the agent and GapBench stay shared
+     ([design](docs/design/regulation-watch.md#5-regulator-adapters)).
+   - **Jurisdiction as data.** A bank profile lists the markets, licences and topics of each
+     entity; every source and finding carries its jurisdiction, and a run only uses the sources
+     that apply to the entity under review.
+   - **A common control framework.** One set of control objectives, with each requirement mapped
+     both to its MAS source and to the matching local source, so a control is designed once and
+     tested against every market it serves. The system's own AI governance maps the same way:
+     MAS AIRM and FEAT as the baseline, plus each market's AI expectations.
+
+   Adding a market is a change of scope of use, so each one needs an inventory update and its
+   own GapBench case before use (G-043, G-056).
 
 ## Why an AI auditor can be trusted
 
