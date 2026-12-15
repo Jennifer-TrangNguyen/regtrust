@@ -1,4 +1,5 @@
-"""Agent settings from `agent.toml`: the pinned model (G-020) and the kill switch (G-016)."""
+"""Agent settings from `agent.toml`: the pinned provider and model (G-020, G-057) and the kill
+switch (G-016)."""
 
 from __future__ import annotations
 
@@ -13,7 +14,8 @@ DEFAULT_CONFIG = Path(__file__).resolve().parents[3] / "agent.toml"
 
 
 class AgentConfig(BaseModel):
-    model: str = "claude-opus-5-5"
+    provider: str = "gemini"  # which company's API: "gemini" or "anthropic" (see llm.py)
+    model: str = "gemini-2.5-flash"
     effort: str = "high"
     max_tokens: int = 16000
     max_turns: int = 80
@@ -27,6 +29,7 @@ class AgentConfig(BaseModel):
 def load_config(path: Path = DEFAULT_CONFIG) -> AgentConfig:
     raw = tomllib.loads(path.read_text(encoding="utf-8"))
     return AgentConfig(
+        provider=raw["model"].get("provider", "anthropic"),
         model=raw["model"]["id"],
         effort=raw["model"].get("effort", "high"),
         max_tokens=raw["model"].get("max_tokens", 16000),

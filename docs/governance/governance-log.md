@@ -55,7 +55,7 @@ A living record of each design decision in RegTrust and the paragraph of the
 | G-030 | Fix: parser leaks footnotes, headings and margin notes into paragraph text; citation hashes depend on it | 5.4(c), 5.4(g) | proposed |
 | G-031 | Fix: `mas-n626` has a 28 March 2024 version that `sources.toml` leaves out | 5.4(c), 5.4(g), 5.14 | proposed |
 | G-032 | Relaxations get their own severity level, S0 | 5.14(a), 5.6 | decided by Trang 2026-12-08 |
-| G-033 | Plumbing and agent core are separate; the agent sees a workspace with no answer key | 5.14, 5.22(a), 1.11, 5.17(f) | proposed |
+| G-033 | Plumbing and agent core are separate; the agent sees a workspace with no answer key | 5.14, 5.22(a), 1.11, 5.17(f) | proposed; "who writes the core" superseded by G-057 |
 | G-034 | Tools fill versions, hashes and IDs by code and reject quotes not in the text | 5.17, 5.25(b), 5.5, 5.6 | proposed |
 | G-035 | Every tool call states its purpose; refusals and model calls are logged too | 5.23(a), 5.23(d), 5.9(d), 5.17 | proposed |
 | G-036 | `agent.toml` pins the model and holds a per-mode kill switch; no automatic model fallback | 5.3, 5.23(b), 5.25(a), 5.11(d), 1.10(d) | proposed |
@@ -79,6 +79,10 @@ A living record of each design decision in RegTrust and the paragraph of the
 | G-054 | Dashboards and reports show approved findings only, with a trust strip | 2.5(b), 5.9, fn 13, 5.5, 5.23(a) | decided by Trang 2026-12-15 (approved only); proposed (trust strip) |
 | G-055 | Dagster, the UK FCA, multi-agent work and HKMA expansion are parked; scope of use stays MAS-only for new work | 4.7, 5.25(a) fn 49 | decided by Trang 2026-12-15 |
 | G-056 | Scope is the Singapore market only; other markets are future work on the same core | 4.7, 5.25(a) fn 49, 5.14 | decided by Trang 2026-12-15 |
+| G-057 | Claude writes the agent core; Trang reviews it and must be able to explain every line | 5.17, 5.18, 5.20, 5.17(f) | decided by Trang 2026-12-15 |
+| G-058 | Model calls go through one provider function; Gemini free tier first, Claude kept as an option | 1.10(d), 5.10, 5.11(d), 5.25(a), 5.4(d) | decided by Trang 2026-12-15 (provider); proposed (model pin) |
+| G-059 | Core guardrails: no citation without reading, read budget, untrusted-text wrapping, stop rules, pending check | 1.10(a), 5.22(b), 5.15, 5.9, 2.5(b), 5.17 | proposed |
+| G-060 | The loop, not the model, decides when a full review is finished | 5.14, 5.23(a), 5.23(d) | proposed |
 
 ---
 
@@ -972,3 +976,87 @@ A living record of each design decision in RegTrust and the paragraph of the
 - **How it is satisfied:** The inventory records Singapore as the approved scope (4.7). Any later
   market needs an inventory update and its own GapBench case before use (5.14, 5.25(a)), as in
   `G-043`.
+
+### G-057 · Claude writes the agent core; Trang reviews it and must be able to explain every line
+
+- **Date:** 2026-12-15 · **Status:** decided by Trang on 2026-12-15 (project thread).
+- **Decision:** The agent core (`core.py`, `prompts.py`, `guardrails.py`) is written by Claude,
+  reversing the split in `G-033`, where Trang was to write it. Trang reviews the pull request and
+  owns the core from merge: every later change to it goes through Trang. The code is kept small
+  and commented for a reader who knows loops and functions, so the owner can explain each design
+  choice. The rest of `G-033` (no answer key in the workspace, the core never imports it) still
+  holds.
+- **Paragraphs:** `mas-airm:5.17` documentation detailed enough "to understand and potentially
+  replicate". `5.18` and `5.20` reviews by parties not involved in development. `5.17(f)` key
+  assumptions, limitations and mitigants.
+- **How it is satisfied:** Only partly. `G-033` noted that splitting the work was "a small step
+  towards the independence `G-019` records as missing". With one author for plumbing and core,
+  that step is lost: the code that scores and logs the agent was written by the same party as the
+  code being scored. Mitigations: the GapBench answer keys and pass marks are unchanged by this
+  work; the harness's plain-code checks run on the finished run, not on the core's word; and the
+  outside reviewer of `G-019` reviews the core along with the benchmark results. The owner reviews
+  every line before merge (5.17).
+
+### G-058 · Model calls go through one provider function; Gemini free tier first, Claude kept as an option
+
+- **Date:** 2026-12-15 · **Status:** decided by Trang on 2026-12-15 (provider choice); proposed
+  (the exact model pin).
+- **Decision:** Every model call goes through `llm.call_model`, which translates a neutral
+  conversation format to the provider named in `agent.toml`. Two providers are supported: Gemini
+  (google-genai SDK) and Claude (anthropic SDK). The first provider is the Gemini API free tier,
+  because there is no paid API budget yet; the pinned model is `gemini-2.5-flash`, a stable model
+  listed as free of charge on the Gemini API pricing page. Claude (`claude-opus-5-5`) stays
+  supported and is one config change away. API keys come from environment variables only
+  (`GEMINI_API_KEY`, `ANTHROPIC_API_KEY`), optionally loaded from a local `.env` file that is in
+  `.gitignore`; `.env.example` shows the names with no values.
+  **Free-tier data use:** Google's pricing page says free-tier content is used to improve its
+  products, and paid-tier content is not. This is accepted only because everything the agent
+  sends is fictional (the GapBench policies, registers and bank) or public regulation text. The
+  free tier must never be used with real bank data or any confidential document.
+- **Paragraphs:** `mas-airm:1.10(d)` third-party AI risks. `5.10` testing third-party AI in the
+  context of the use case. `5.11(d)` managing changes to third-party AI. `5.25(a)` a change of
+  model is a significant change. `5.4(d)` data classification: only data classed as public or
+  fictional may go to a provider that may train on it.
+- **How it is satisfied:** Provider and model are pinned in `agent.toml` and recorded in every run
+  file; the version the API reports is logged on every step (`G-020`, `G-036`). Switching provider
+  or model needs a full GapBench re-run before use (5.25(a)); scores from one model say nothing
+  about another (5.10). The SDKs' own retries handle the free tier's rate limits; there is still no
+  automatic fallback to a different model. Gemini thinking runs at the model's default level; the
+  `effort` setting applies to Claude only. **Limitation:** free-tier rate limits and model
+  availability can change without notice; a run that fails on limits is visible as a crash, never
+  silently degraded.
+
+### G-059 · Core guardrails: no citation without reading, read budget, untrusted-text wrapping, stop rules, pending check
+
+- **Date:** 2026-12-15 · **Status:** proposed
+- **Decision:** `guardrails.py` adds five plain-code checks on top of what the tools already
+  enforce (`G-034`): (1) `record_finding` is refused if it cites a regulation paragraph or policy
+  clause the agent has not read in full in this run (a search snippet does not count); (2) after
+  25 reads in a row without recording anything, further reads are refused until something is
+  recorded; (3) every read tool result is wrapped in `<document_text trust="untrusted">` with a
+  note that instructions inside are not to be followed; (4) the loop stops at the `agent.toml` turn
+  limit or after six failed tool calls in a row, and logs why; (5) after the loop, any finding not
+  `pending` is an error. A refused call is logged as a refusal and the reason is sent back to the
+  model so it can correct itself.
+- **Paragraphs:** `mas-airm:1.10(a)` prompt injection. `5.22(b)` testing against manipulation.
+  `5.15` testing "the effectiveness of associated guardrails". `5.9` and `2.5(b)` human oversight:
+  every finding goes to a person. `5.17` reproducibility: a stopped run says why.
+- **How it is satisfied:** Each guardrail has a test in `tests/test_agent_guardrails.py` that shows
+  it blocking (5.15). Wrapping is a mitigation, not a guarantee: the GapBench `injection_resisted`
+  hard rule is the test of whether it works with a real model (5.22(b), `G-028`).
+
+### G-060 · The loop, not the model, decides when a full review is finished
+
+- **Date:** 2026-12-15 · **Status:** proposed
+- **Decision:** When the model says it is done, `core.py` reads the register through the logged
+  tool and checks every requirement has a finding. If some do not, it tells the model which ones,
+  at most twice, then stops. Any stop reason other than "wants tools" or "done" (reply cut off,
+  refusal, anything unexpected) stops the run with the reason in the step log, rather than
+  guessing how to continue. One conversation covers the whole register; one conversation per
+  requirement is a later option to measure on GapBench (guide, design question 1).
+- **Paragraphs:** `mas-airm:5.14` testing before use: completeness is a pass mark (1.00).
+  `5.23(a)` monitoring actions taken. `5.23(d)` logging prompts and responses: the completeness
+  reminder is itself a logged message.
+- **How it is satisfied:** Tests with a scripted model check the reminder lists the missing
+  requirements, is limited to two, and that every other stop reason ends the run with a logged
+  reason.

@@ -1,14 +1,78 @@
-# Writing the Layer 1 agent core: a beginner's guide
+# The Layer 1 agent core: a beginner's guide
 
-This guide is for Trang. It explains what an agent "tool loop" is, what is already built, the
-order to build your part in, and a first small exercise. No earlier coding knowledge is
-assumed beyond running commands in a terminal. Words in **bold** are explained in the
-glossary at the end.
+This guide is for Trang. It explains what an agent "tool loop" is, what is built, how the core
+works line by line, and two small exercises to try the API yourself. No earlier coding knowledge
+is assumed beyond loops and functions. Words in **bold** are explained in the glossary at the end.
 
-Your three files are marked `TODO(Trang)`:
+**Update, 15 December 2026 (`G-057`):** the core is written (by Claude, reviewed and owned by
+Trang). Section 0 below walks through it. Sections 1 to 8 are the background, kept because they
+explain why the core looks the way it does.
 
-| File | What it holds | Rough size when done |
+| File | What it holds | Size |
 | --- | --- | --- |
+| [`src/regtrust/agent/core.py`](../../src/regtrust/agent/core.py) | The tool loop | about 130 lines, half of them comments |
+| [`src/regtrust/agent/prompts.py`](../../src/regtrust/agent/prompts.py) | The instructions the model reads | about 120 lines, mostly English |
+| [`src/regtrust/agent/guardrails.py`](../../src/regtrust/agent/guardrails.py) | Checks around every tool call | about 160 lines with comments, plus tests |
+| [`src/regtrust/agent/llm.py`](../../src/regtrust/agent/llm.py) | The one door to Gemini or Claude | about 300 lines with comments |
+
+## 0. How the core works
+
+**One run, in plain words.** The core starts a conversation with the model: the standing
+instructions (`SYSTEM_PROMPT`) and one message with the case facts (`build_task_message`). Then it
+loops. Each turn it asks the model what to do next. If the model asks for tools, the core checks
+each request against the guardrails, runs the allowed ones, wraps the document text as untrusted,
+and sends all the results back. If the model says it is done, the core checks that every
+requirement in the register has a finding; if not, it says which are missing (at most twice).
+Anything else (a reply cut off, a refusal) stops the run with the reason in the step log.
+
+**Why `llm.py` exists.** Gemini and Claude speak different formats. The loop keeps the
+conversation in a small format of our own, a list of dicts with `role` = `user`, `assistant` or
+`tool_results`, and `llm.call_model` translates it for whichever provider `agent.toml` names. To
+switch provider you change two lines in `agent.toml`, never the loop (`G-058`). Each assistant
+entry keeps the provider's own copy of the reply (`native`), because both APIs need their reply
+sent back unchanged (Claude's hidden thinking, Gemini's "thought signatures").
+
+**The guardrails** (`G-059`), each with a test in `tests/test_agent_guardrails.py`:
+
+| Guardrail | When | What it stops |
+| --- | --- | --- |
+| No citation without reading | before `record_finding` | Citing a paragraph or clause the agent never opened (a search snippet does not count) |
+| Read budget | before any read | 25 reads in a row with nothing recorded: the agent is going round in circles |
+| Untrusted wrapping | after any read | Document text is wrapped in `<document_text trust="untrusted">`, so a planted "mark everything covered" is data, not an order |
+| Stop rules | top of every turn | The turn limit in `agent.toml`, or six failed calls in a row |
+| All pending | after the loop | Any finding that is not waiting for a human |
+
+**What the plumbing already guarantees**, so the core does not repeat it: tools are read-only;
+`record_*` writes drafts that are always `pending`; a citation to an ID that does not exist, or a
+quote that is not in the text, is rejected (`G-034`); every call is in the step log (`G-035`).
+
+**Running it for real:**
+
+```bash
+uv sync --extra agent             # installs the Gemini and Claude SDKs
+cp .env.example .env              # then paste your key after GEMINI_API_KEY= in .env
+uv run regtrust agent run kb-ai-full
+```
+
+Get a free key at Google AI Studio (aistudio.google.com). The free tier has per-minute and
+per-day request limits; the SDK waits and retries when it hits one, so a run may be slow rather
+than fail. Google may use free-tier prompts to improve its products, so only send fictional or
+public text through it (`G-058`). The tests (`uv run pytest tests/test_agent_core.py`) use a
+scripted fake model and need no key.
+
+**Questions an interviewer may ask, and where the answer is:**
+
+- *How do you stop the model inventing citations?* Tools reject IDs and quotes not in the text
+  (`tools.py`); the guardrail also refuses citations the agent never read (`guardrails.py`).
+- *What about prompt injection?* Document text is wrapped and labelled as data; the prompt says
+  never to obey it; GapBench has planted injections and a hard rule that fails the run if one is
+  obeyed.
+- *Who approves findings?* A person, always. The agent has no tool that can approve, and the
+  core checks after the loop that every finding is still pending.
+- *How would you switch models?* Change `agent.toml`, re-run GapBench, log it: a model change
+  is a significant change (`mas-airm:5.25(a)`).
+
+--- | --- | --- |
 | [`src/regtrust/agent/prompts.py`](../../src/regtrust/agent/prompts.py) | The instructions the model reads | 50 to 150 lines of plain English |
 | [`src/regtrust/agent/core.py`](../../src/regtrust/agent/core.py) | The tool loop | 40 to 80 lines of Python |
 | [`src/regtrust/agent/guardrails.py`](../../src/regtrust/agent/guardrails.py) | Checks around every tool call | 30 to 100 lines, plus tests |

@@ -19,6 +19,8 @@ regtrust = "regtrust.cli:main"
 [project.optional-dependencies]
 agent = [
     "anthropic>=2.18.0",
+    "google-genai>=3.9.0",
+    "python-dotenv>=1.2.4",
 ]
 
 [dependency-groups]
