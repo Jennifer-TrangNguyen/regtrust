@@ -78,6 +78,7 @@ A living record of each design decision in RegTrust and the paragraph of the
 | G-053 | Plain-English change summaries are drafted by the agent, quote the regulation, and are approved by a person before the digest | 4.7, 5.5, 5.6, 5.9, 5.9(c), 5.14 | proposed |
 | G-054 | Dashboards and reports show approved findings only, with a trust strip | 2.5(b), 5.9, fn 13, 5.5, 5.23(a) | decided by Trang 2026-12-15 (approved only); proposed (trust strip) |
 | G-055 | Dagster, the UK FCA, multi-agent work and HKMA expansion are parked; scope of use stays MAS-only for new work | 4.7, 5.25(a) fn 49 | decided by Trang 2026-12-15 |
+| G-056 | Scope is the Singapore market only; other markets are future work on the same core | 4.7, 5.25(a) fn 49, 5.14 | decided by Trang 2026-12-15 |
 
 ---
 
@@ -954,3 +955,20 @@ A living record of each design decision in RegTrust and the paragraph of the
 - **How it is satisfied:** The approved scope of use does not widen to the UK until `G-047` is
   resumed with its own GapBench case. Parking is recorded so the design docs are not read as
   current plans.
+
+### G-056 · Scope is the Singapore market only; other markets are future work on the same core
+
+- **Date:** 2026-12-15 · **Status:** decided by Trang on 2026-12-15 (project thread).
+- **Decision:** The approved scope of use is Singapore: MAS regulations are audited, and the
+  system governs itself under the MAS Guidelines on AI Risk Management and the FEAT principles.
+  The HKMA source and the `kb-aml-hk-full` case stay in the repository and its tests but are not
+  extended or relied on. Other markets and risk categories are future directions (README). A new
+  market is added to the same core through a regulator adapter, jurisdiction as data in the bank
+  profile, and a common control framework that maps each requirement to MAS and to the local
+  source, never as a separate pipeline. This narrows `G-048` to MAS Notice 314 and keeps
+  `G-047` (UK FCA) parked under `G-055`.
+- **Paragraphs:** `mas-airm:4.7` approved scope of use. `5.25(a)` and footnote 49: a change of
+  scope of use is a significant change. `5.14` testing before deployment.
+- **How it is satisfied:** The inventory records Singapore as the approved scope (4.7). Any later
+  market needs an inventory update and its own GapBench case before use (5.14, 5.25(a)), as in
+  `G-043`.
