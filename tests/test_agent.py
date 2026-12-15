@@ -302,5 +302,5 @@ def test_agent_toml_pins_a_model_and_has_a_kill_switch():
     from regtrust.agent.config import load_config
 
     cfg = load_config()
-    assert cfg.model.startswith("claude-")
+    assert cfg.provider in {"gemini", "anthropic"} and cfg.model
     assert set(cfg.enabled) == {"full_review", "change"}

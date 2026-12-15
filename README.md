@@ -108,16 +108,51 @@ terms of use.
 
 ## Layer 1 agent
 
-The agent's tools, step log and runner are in [`src/regtrust/agent/`](src/regtrust/agent/). The
-agent core (prompts, tool loop, guardrails) is written separately; start with the
-[agent core guide](docs/guides/agent-core-guide.md).
+The agent's tools, step log, runner and core (prompts, tool loop, guardrails) are in
+[`src/regtrust/agent/`](src/regtrust/agent/). The [agent core guide](docs/guides/agent-core-guide.md)
+explains how they fit together.
 
 ```bash
-uv sync --extra agent                                # the Claude API SDK
+uv sync --extra agent                                # the Gemini and Claude SDKs
+cp .env.example .env                                 # then put your GEMINI_API_KEY in .env
 uv run regtrust agent tools kb-ai-full               # the tools the model sees
 uv run regtrust agent run kb-ai-full --core demo     # a no-AI stand-in; fails on purpose
-uv run regtrust agent run kb-ai-full                 # the real core (needs Claude API credentials)
+uv run regtrust agent run kb-ai-full                 # the real core (provider set in agent.toml)
 ```
+
+### Try it yourself, with your own API key
+
+The agent calls an AI model, and each person who runs it uses **their own** API key. No key is
+included in this repository, and none is shared.
+
+1. **Get a key.** Either:
+   - **Gemini (free tier, the default):** sign in to [Google AI Studio](https://aistudio.google.com)
+     with a Google account and create a key ([Google's instructions](https://ai.google.dev/gemini-api/docs/api-key)).
+     No payment card is needed for the free tier.
+   - **Claude (paid):** create a key in the [Claude Console](https://platform.claude.com)
+     ([Anthropic's instructions](https://platform.claude.com/docs/en/get-api-key)), then in
+     `agent.toml` set `provider = "anthropic"` and `id = "claude-opus-5-5"`.
+2. **Put it in `.env`.** From the project folder:
+   ```bash
+   cp .env.example .env
+   ```
+   Open `.env` and paste your key after `GEMINI_API_KEY=` (or `ANTHROPIC_API_KEY=`), with no
+   quotes or spaces.
+3. **Install, load the regulation text, run:**
+   ```bash
+   uv sync --extra agent
+   uv run regtrust run                  # or `import` + `ingest`, see Quick start
+   uv run regtrust agent run kb-ai-full
+   ```
+   The report at the end says PASS or FAIL against the GapBench pass marks.
+
+Your key stays on your machine: `.env` is listed in `.gitignore`, so git never commits it, and
+`.env.example` holds only the empty names. Never paste a key into a file other than `.env`, an
+issue or a pull request. If a key leaks, delete it in AI Studio or the Console and make a new one.
+
+The Gemini free tier has rate limits, so a run can take a while; the SDK waits and retries by
+itself. Google may use free-tier prompts to improve its products, so only fictional and public
+data may ever be sent through it (`G-058`). Everything in GapBench is fictional or public.
 
 Each run writes `runs/<run>.json` (scored by GapBench) and a model transcript next to it.
 
@@ -126,7 +161,7 @@ Each run writes `runs/<run>.json` (scored by GapBench) and a model transcript ne
 | # | Component | Status |
 | --- | --- | --- |
 | 1 | Regulation pipeline | Done |
-| 2 | Layer 1: policy gap agent, with two ways in: full review, and change mode (re-check affected policies when a regulation changes, ranked by risk and urgency) | In progress: plumbing built (tools, step log, runner); agent core next, not started ([guide](docs/guides/agent-core-guide.md)); change mode [designed](docs/design/layer1-change-mode.md) |
+| 2 | Layer 1: policy gap agent, with two ways in: full review, and change mode (re-check affected policies when a regulation changes, ranked by risk and urgency) | In progress: plumbing and agent core built and tested with a scripted model; first live GapBench run next ([guide](docs/guides/agent-core-guide.md)); change mode [designed](docs/design/layer1-change-mode.md) |
 | 3 | GapBench: fictional bank policies with planted gaps, answer keys and the scoring harness | In progress ([design](docs/design/gapbench.md)): AI-policy and AML cases built, plus a real MAS 626 change-mode case (2024 → 2025) |
 | 1b | Regulation watch: watchlist, change detection, acquisition with a manual fallback | Designed ([design](docs/design/regulation-watch.md)); a minimal MAS-only watch is next. Dagster and regulators outside Singapore are parked (G-055, G-056) |
 | 3b | Insurance: MAS Notice 314, a fictional life insurer (Kestrel Bay Life), a GapBench case | Designed (G-048) |

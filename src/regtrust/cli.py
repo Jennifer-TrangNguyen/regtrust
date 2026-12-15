@@ -316,7 +316,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument(
         "--core",
         default="regtrust.agent.core:run_agent",
-        help="'demo', or module:function (default: Trang's core)",
+        help="'demo', or module:function (default: the agent core)",
     )
     p.add_argument("--out", default="runs", help="folder for run files (default: ./runs)")
     p.add_argument("--config", help="agent settings (default: ./agent.toml)")

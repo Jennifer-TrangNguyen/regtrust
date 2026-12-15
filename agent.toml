@@ -2,15 +2,24 @@
 # re-run, sign-off. The runner records these values in every run file and step-log entry.
 
 [model]
-# Pinned model (G-020). A change of model or model version is a significant change under
-# mas-airm:5.25(a) and needs a full GapBench re-run before use. The API reports the exact
-# version it served; the recorder logs it on every step.
-id = "claude-opus-5-5"
-effort = "high"          # output_config.effort: low | medium | high | xhigh | max
+# Pinned provider and model (G-020, G-057). A change of provider, model or model version is a
+# significant change under mas-airm:5.25(a) and needs a full GapBench re-run before use. The API
+# reports the exact version it served; the recorder logs it on every step.
+#
+# Gemini free tier (G-058): needs GEMINI_API_KEY in your environment or in .env. Free-tier
+# prompts may be used by Google to improve its products, which is acceptable only because every
+# document the agent sees is fictional or public regulation text. Never use it with real data.
+provider = "gemini"
+id = "gemini-3.5-flash-lite"   # G-061: gemini-2.5-flash is closed to new users
+#
+# The Claude alternative (paid, needs ANTHROPIC_API_KEY). Swap the two lines above for:
+#   provider = "anthropic"
+#   id = "claude-opus-5-5"
+effort = "high"          # Claude only (output_config.effort): low | medium | high | xhigh | max
 max_tokens = 16000       # per model reply
 
 [loop]
-max_turns = 80           # hard stop for the tool loop (one turn = one model call)
+max_turns = 200          # hard stop for the tool loop (one turn = one model call)
 
 [kill_switch]
 # G-016: set a mode to false to switch it off. The runner refuses to start a disabled mode,
