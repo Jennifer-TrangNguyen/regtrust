@@ -112,9 +112,13 @@ Each run writes `runs/<run>.json` (scored by GapBench) and a model transcript ne
 | # | Component | Status |
 | --- | --- | --- |
 | 1 | Regulation pipeline | Done |
-| 2 | Layer 1: policy gap agent, with two ways in: full review, and change mode (re-check affected policies when a regulation changes, ranked by risk and urgency) | In progress: plumbing built (tools, step log, runner); agent core being written ([guide](docs/guides/agent-core-guide.md)); change mode [designed](docs/design/layer1-change-mode.md) |
+| 2 | Layer 1: policy gap agent, with two ways in: full review, and change mode (re-check affected policies when a regulation changes, ranked by risk and urgency) | In progress: plumbing built (tools, step log, runner); agent core next, not started ([guide](docs/guides/agent-core-guide.md)); change mode [designed](docs/design/layer1-change-mode.md) |
 | 3 | GapBench: fictional bank policies with planted gaps, answer keys and the scoring harness | In progress ([design](docs/design/gapbench.md)): AI-policy and AML cases built, plus a real MAS 626 change-mode case (2024 → 2025) |
-| 1b | Regulation watch: watchlist, change detection, acquisition with a manual fallback, regulator adapters for more countries | Designed ([design](docs/design/regulation-watch.md)) |
+| 1b | Regulation watch: watchlist, change detection, acquisition with a manual fallback, regulator adapters for more countries | Designed ([design](docs/design/regulation-watch.md)); a minimal MAS-only watch is next, Dagster and the UK FCA are parked (G-055) |
+| 3b | Insurance: MAS Notice 314, a fictional life insurer (Kestrel Bay Life), a GapBench case | Designed (G-048) |
+| 2b | Regulatory intelligence: plain-English summary of each substantive change, human-approved, compiled into a weekly digest | Designed (G-053) |
+| 2c | Control assessment: regulation → policy → control → evidence; test of design by the agent, test of operating effectiveness in plain code | Designed (G-049 to G-052) |
+| 6b | Reporting: Board view and analyst view built from approved findings only, with a trust strip | Designed (G-054) |
 | 4 | Layer 2: offline auditor (benchmark scoring, judge calibration) | Planned |
 | 5 | Layer 2: live auditor (per-run checks, audit reports, human review queue) | Planned |
 | 6 | Scorecard and regression monitoring | Planned |

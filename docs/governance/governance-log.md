@@ -70,6 +70,14 @@ A living record of each design decision in RegTrust and the paragraph of the
 | G-045 | Store facts, not pages; regulator documents stay local and are never redistributed | 5.4(g), 5.4(d) | proposed |
 | G-046 | Dagster orchestrates the watcher, locally and as an optional extra; the core runs without it | 5.4(g), 5.23(a), 5.3 | decided by Trang 2026-12-09 |
 | G-047 | The UK FCA is the first regulator added after MAS and HKMA | 5.25(a) fn 49, 4.7, 5.14 | decided by Trang 2026-12-09 |
+| G-048 | Insurance is in scope: MAS Notice 314 and a fictional life insurer, Kestrel Bay Life | 4.7, 5.25(a) fn 49, 5.14, 5.4(c) | decided by Trang 2026-12-15; designed, not built |
+| G-049 | Control assessment is a third use case of Layer 1, with its own inventory row and materiality assessment | 1.4(c), 4.5, 4.7, 4.10–4.13 | decided by Trang 2026-12-15 (scope); proposed (inventory) |
+| G-050 | Test of design by the agent; test of operating effectiveness by plain code with a logged random seed | 1.3 (fn 6), 5.12, 5.13, 5.14(c), 5.5, 5.6 | decided by Trang 2026-12-15 |
+| G-051 | Four finding types; control findings use the shared output format, pinned citations and pending review | 5.5, 5.6, 5.9, 5.17, 5.23(a) | proposed |
+| G-052 | Fictional controls and evidence logs with planted failures; the generator is plain code and seeded | 5.4(d), 1.11, 5.14(b), 5.17 | proposed |
+| G-053 | Plain-English change summaries are drafted by the agent, quote the regulation, and are approved by a person before the digest | 4.7, 5.5, 5.6, 5.9, 5.9(c), 5.14 | proposed |
+| G-054 | Dashboards and reports show approved findings only, with a trust strip | 2.5(b), 5.9, fn 13, 5.5, 5.23(a) | decided by Trang 2026-12-15 (approved only); proposed (trust strip) |
+| G-055 | Dagster, the UK FCA, multi-agent work and HKMA expansion are parked; scope of use stays MAS-only for new work | 4.7, 5.25(a) fn 49 | decided by Trang 2026-12-15 |
 
 ---
 
@@ -562,6 +570,8 @@ A living record of each design decision in RegTrust and the paragraph of the
   2024-03-28 → 2025-06-30 pair: 4 paragraphs added, 14 modified. Adding a version is a
   registration under `G-007`; merging the PR that adds it is the system owner's confirmation.
   The 2022-03-01 version stays listed but is not in the store yet.
+- **Update 2026-12-15:** re-confirmed by Trang's research (the 2025 amendment is marked up
+  against the 28 March 2024 reissue). No further action: the version is already in `sources.toml`.
 
 ### G-032 · Relaxations get their own severity level, S0
 
@@ -819,3 +829,128 @@ A living record of each design decision in RegTrust and the paragraph of the
   entry adds the UK to its approved scope (4.7, 5.25(a)) and a GapBench case for a fictional UK
   entity passes (5.14). The adapter itself is plain code with golden-file tests.
 
+### G-048 · Insurance is in scope: MAS Notice 314 and a fictional life insurer, Kestrel Bay Life
+
+- **Date:** 2026-12-15 · **Status:** decided by Trang on 2026-12-15 (context update in the project
+  thread, plan item B). **Built:** not yet.
+- **Decision:** Add MAS Notice 314 (AML/CFT for life insurers) as a regulation source, a fictional
+  life insurer "Kestrel Bay Life" with its own AML/CFT policy and obligations register, and a
+  GapBench full-review case with planted gaps. Claude builds the plumbing; Trang reviews the planted
+  gaps and the answer key before the case counts.
+- **Paragraphs:** `mas-airm:4.7` approved scope of use. `5.25(a)` and footnote 49: a change of
+  scope of use is a significant change. `5.14` testing before deployment. `5.4(c)` data accuracy,
+  completeness and recency.
+- **How it is satisfied:** Layer 1's approved scope widens from "banks, MAS and HKMA" to "banks and
+  life insurers, MAS and HKMA". The inventory rows of `G-001` are updated before the first run on
+  an insurer policy (4.7), and no Layer 1 result on insurer policies is relied on until the new
+  GapBench case passes (5.14, 5.25(a)). Notice 314 is registered under `G-007` like any version.
+
+### G-049 · Control assessment is a third use case of Layer 1, with its own inventory row and materiality assessment
+
+- **Date:** 2026-12-15 · **Status:** decided by Trang on 2026-12-15 (in scope, plan item D);
+  inventory and materiality proposed. **Built:** not yet; starts after the agent passes one
+  full-review case and the insurer case exists.
+- **Decision:** Layer 1 extends from regulation → policy to regulation → policy → control →
+  evidence. "Control assessment" is a third use case of the same system, next to policy gap
+  review and regulatory change impact review, with its own inventory row and its own risk
+  materiality assessment.
+- **Paragraphs:** `mas-airm:1.4(c)` a use case is "a specific real-world context". `4.5` inventory
+  of use cases. `4.7` attributes including purpose, scope, data and owners. `4.10` to `4.13`
+  materiality assessed per use case on impact, complexity and reliance.
+- **How it is satisfied:** Control assessment has different inputs (a control library, evidence
+  logs), different outputs (control findings) and a different failure mode (calling a weak control
+  effective), so it is a different context under 1.4(c). Its materiality is likely higher than
+  policy review on impact (4.12(a)): a wrong "effective" verdict can hide a control failure that
+  exists in practice, not only on paper. The assessment is written before the first run.
+
+### G-050 · Test of design by the agent; test of operating effectiveness by plain code with a logged random seed
+
+- **Date:** 2026-12-15 · **Status:** decided by Trang on 2026-12-15 (plan item D).
+- **Decision:** The **test of design** (does the control's procedure, frequency, scope and
+  threshold meet the obligation?) needs reading comprehension, so the agent does it and quotes
+  both the obligation and the control. The **test of operating effectiveness** (did the control
+  run as designed?) is plain code: it samples the evidence log, counts exceptions against the
+  control's rule, and records the sample size and random seed so the test can be re-run exactly.
+  The agent may explain an operating result in words but never changes it.
+- **Paragraphs:** `mas-airm:1.3` and footnote 6: rule-based tools are not AI. `5.12` and `5.13`
+  justify more complex systems over simpler alternatives and weigh hallucination risk. `5.14(c)`
+  favours simpler models. `5.5` and `5.6` explainability.
+- **How it is satisfied:** This applies `G-005` to controls. Counting exceptions in a sample is a
+  rule, so an AI would add risk and no benefit (5.12, 5.13). A logged seed and sample make every
+  operating result reproducible by a reviewer or by Layer 2 (5.5, 5.6).
+
+### G-051 · Four finding types; control findings use the shared output format
+
+- **Date:** 2026-12-15 · **Status:** proposed
+- **Decision:** Control assessment reports four finding types: **policy gap** (the policy does
+  not cover the obligation), **missing control** (no control implements it), **design
+  deficiency** (a control exists but would not meet the obligation even if run perfectly), and
+  **operating deficiency** (a well-designed control did not run as designed). Control findings use
+  the shared run file of `G-027`: stable IDs, version-pinned citations to the regulation, policy
+  and control, a step reference, and review state `pending`. New tools, all draft-only or
+  read-only: `read_control`, `run_control_test` (plain code), `record_control_finding`.
+- **Paragraphs:** `mas-airm:5.5` and `5.6` explainability. `5.9` human oversight. `5.17`
+  documentation for reproducibility. `5.23(a)` monitoring.
+- **How it is satisfied:** Separate types tell the reader what kind of fix is needed (write
+  policy, build a control, redesign it, or enforce it), which is the explanation 5.6 asks for. The
+  shared format means the harness, the review queue, the dashboard and Layer 2 need no new
+  interface.
+
+### G-052 · Fictional controls and evidence logs with planted failures; the generator is plain code and seeded
+
+- **Date:** 2026-12-15 · **Status:** proposed
+- **Decision:** A fictional control library (about 15 to 20 controls for Kestrel Bay Life, each
+  with ID, objective, linked obligation and policy clause, owner, type, frequency and procedure) is
+  written by Trang. Fictional evidence logs (transaction alerts, suspicious transaction report log,
+  customer due diligence records) come from a seeded generator, which Claude may build; Trang
+  chooses the planted failures. The answer key for GapBench case `kb-ctrl-aml-life` is
+  harness-only, as in `G-033`.
+- **Paragraphs:** `mas-airm:5.4(d)` data classification. `1.11` no real customer data needed.
+  `5.14(b)` testing with planted cases and error analysis. `5.17` reproducibility.
+- **How it is satisfied:** No real bank, insurer or customer data is used (5.4(d), `G-015`). A
+  fixed seed reproduces the same evidence logs, so a score can be re-checked (5.17). Planted
+  failures cover each of the four finding types so results can be broken down by type (5.14(b)).
+
+### G-053 · Plain-English change summaries are drafted by the agent and approved by a person before the digest
+
+- **Date:** 2026-12-15 · **Status:** proposed. **Built:** not yet (plan item C).
+- **Decision:** For each change triaged as substantive in change mode, the agent drafts a short
+  summary: what changed, who it affects, and the effective date, quoting the changed words. A
+  person approves or edits each summary; only approved summaries go into a weekly digest compiled
+  by plain code. Trang writes the summarising prompt. The minimal regulation watch for this covers
+  MAS pages only, without Dagster.
+- **Paragraphs:** `mas-airm:4.7` purpose and scope recorded in the inventory. `5.5` and `5.6`
+  explainability. `5.9` and `5.9(c)` human oversight and approval. `5.14` testing before use.
+- **How it is satisfied:** Summarising is a new AI output inside the change-mode use case, so its
+  inventory row is updated (4.7). The quote requirement lets code check each summary against the
+  regulation text, the same check as severity quotes in `G-011`. Human approval keeps a wrong
+  summary out of the digest (5.9(c)). A summary check is added to the change-mode GapBench cases
+  before the digest is used (5.14).
+
+### G-054 · Dashboards and reports show approved findings only, with a trust strip
+
+- **Date:** 2026-12-15 · **Status:** decided by Trang on 2026-12-15 (approved findings only, a
+  lean Board view plus an analyst view); trust strip proposed. **Built:** not yet (plan item E).
+- **Decision:** Every chart, report pack and executive summary is built only from findings a
+  person has approved. Two views: a Board view (two or three charts, a headline sentence) and a
+  management and analyst view (heatmap, change funnel, remediation timeline, burn-down, control
+  2x2, treemap, agent trust). Every view carries a trust strip: share of findings human-approved,
+  latest GapBench score, and data freshness. Planned in Streamlit; the same data model could feed
+  Power BI.
+- **Paragraphs:** `mas-airm:2.5(b)` and footnote 13: human oversight of AI outputs. `5.9` human
+  oversight and automation bias. `5.5` explainability. `5.23(a)` monitoring with key metrics.
+- **How it is satisfied:** A draft never reaches a Board view, so senior readers never see an
+  unreviewed AI output as fact (2.5(b), `G-013`). The trust strip shows the reader how far to rely
+  on the numbers (5.5), and the agent trust chart reuses the monitoring metrics of `G-018` (5.23(a)).
+
+### G-055 · Dagster, the UK FCA, multi-agent work and HKMA expansion are parked
+
+- **Date:** 2026-12-15 · **Status:** decided by Trang on 2026-12-15 (context update, "Parked").
+- **Decision:** `G-046` (Dagster) and `G-047` (UK FCA) stay decided but are not built for now.
+  Multi-agent work and new HKMA sources are also parked. New work follows the order A (agent core)
+  → B and E plumbing in parallel → C → D → F (demo, README, blueprint).
+- **Paragraphs:** `mas-airm:4.7` approved scope of use. `5.25(a)` and footnote 49: scope changes
+  need review.
+- **How it is satisfied:** The approved scope of use does not widen to the UK until `G-047` is
+  resumed with its own GapBench case. Parking is recorded so the design docs are not read as
+  current plans.
