@@ -15,7 +15,7 @@ DEFAULT_CONFIG = Path(__file__).resolve().parents[3] / "agent.toml"
 
 class AgentConfig(BaseModel):
     provider: str = "gemini"  # which company's API: "gemini" or "anthropic" (see llm.py)
-    model: str = "gemini-2.5-flash"
+    model: str = "gemini-3.5-flash-lite"
     effort: str = "high"
     max_tokens: int = 16000
     max_turns: int = 80

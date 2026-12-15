@@ -83,6 +83,7 @@ A living record of each design decision in RegTrust and the paragraph of the
 | G-058 | Model calls go through one provider function; Gemini free tier first, Claude kept as an option | 1.10(d), 5.10, 5.11(d), 5.25(a), 5.4(d) | decided by Trang 2026-12-15 (provider); proposed (model pin) |
 | G-059 | Core guardrails: no citation without reading, read budget, untrusted-text wrapping, stop rules, pending check | 1.10(a), 5.22(b), 5.15, 5.9, 2.5(b), 5.17 | proposed |
 | G-060 | The loop, not the model, decides when a full review is finished | 5.14, 5.23(a), 5.23(d) | proposed |
+| G-061 | Model pin changed to `gemini-3.5-flash-lite`: `gemini-2.5-flash` is closed to new users | 5.11(d), 5.25(a), 1.10(d), 5.10 | proposed |
 
 ---
 
@@ -1004,8 +1005,8 @@ A living record of each design decision in RegTrust and the paragraph of the
 - **Decision:** Every model call goes through `llm.call_model`, which translates a neutral
   conversation format to the provider named in `agent.toml`. Two providers are supported: Gemini
   (google-genai SDK) and Claude (anthropic SDK). The first provider is the Gemini API free tier,
-  because there is no paid API budget yet; the pinned model is `gemini-2.5-flash`, a stable model
-  listed as free of charge on the Gemini API pricing page. Claude (`claude-opus-5-5`) stays
+  because there is no paid API budget yet. The model pin first chosen, `gemini-2.5-flash`, was
+  replaced the same day by `gemini-3.5-flash-lite` (`G-061`). Claude (`claude-opus-5-5`) stays
   supported and is one config change away. API keys come from environment variables only
   (`GEMINI_API_KEY`, `ANTHROPIC_API_KEY`), optionally loaded from a local `.env` file that is in
   `.gitignore`; `.env.example` shows the names with no values.
@@ -1060,3 +1061,23 @@ A living record of each design decision in RegTrust and the paragraph of the
 - **How it is satisfied:** Tests with a scripted model check the reminder lists the missing
   requirements, is limited to two, and that every other stop reason ends the run with a logged
   reason.
+
+### G-061 · Model pin changed to `gemini-3.5-flash-lite`: `gemini-2.5-flash` is closed to new users
+
+- **Date:** 2026-12-15 · **Status:** proposed
+- **Decision:** `agent.toml` pins `gemini-3.5-flash-lite` instead of `gemini-2.5-flash`. Trang's
+  first live call returned HTTP 404: `gemini-2.5-flash` "is no longer available to new users",
+  naming `gemini-3.5-flash-lite` as the replacement. Google's documentation agrees: the
+  deprecations page limits 2.5 access to earlier users and recommends 3.5 Flash-Lite or 3.8
+  Flash for new projects, and the model page lists `gemini-3.5-flash-lite` as stable, with
+  function calling and thinking. It is pinned by its stable ID, not a `-latest` alias, so the
+  served model cannot change under us. No run had been scored on the old pin, so no result is
+  lost. `gemini-3.8-flash` is the stronger alternative if it is free on the owner's key; moving
+  to it is another change under this entry's rules.
+- **Paragraphs:** `mas-airm:5.11(d)` managing changes to third-party AI: here the provider
+  withdrew the model. `5.25(a)` a model change is a significant change. `1.10(d)` third-party AI
+  risks. `5.10` testing third-party AI in context.
+- **How it is satisfied:** The change was found by a live call failing loudly, not by a silent
+  substitution: there is no automatic fallback (`G-036`). The first GapBench run on the new pin
+  is its test before use (5.10, 5.25(a)). **Limitation:** a Flash-Lite model may reason less well
+  than a full Flash or Pro model; GapBench will show whether it meets the pass marks.
