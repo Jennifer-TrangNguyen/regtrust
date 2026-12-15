@@ -120,8 +120,39 @@ uv run regtrust agent run kb-ai-full --core demo     # a no-AI stand-in; fails o
 uv run regtrust agent run kb-ai-full                 # the real core (provider set in agent.toml)
 ```
 
-The default provider is the Gemini API free tier. Google may use free-tier prompts to improve
-its products, so only fictional and public data may ever be sent through it (`G-058`).
+### Try it yourself, with your own API key
+
+The agent calls an AI model, and each person who runs it uses **their own** API key. No key is
+included in this repository, and none is shared.
+
+1. **Get a key.** Either:
+   - **Gemini (free tier, the default):** sign in to [Google AI Studio](https://aistudio.google.com)
+     with a Google account and create a key ([Google's instructions](https://ai.google.dev/gemini-api/docs/api-key)).
+     No payment card is needed for the free tier.
+   - **Claude (paid):** create a key in the [Claude Console](https://platform.claude.com)
+     ([Anthropic's instructions](https://platform.claude.com/docs/en/get-api-key)), then in
+     `agent.toml` set `provider = "anthropic"` and `id = "claude-opus-5-5"`.
+2. **Put it in `.env`.** From the project folder:
+   ```bash
+   cp .env.example .env
+   ```
+   Open `.env` and paste your key after `GEMINI_API_KEY=` (or `ANTHROPIC_API_KEY=`), with no
+   quotes or spaces.
+3. **Install, load the regulation text, run:**
+   ```bash
+   uv sync --extra agent
+   uv run regtrust run                  # or `import` + `ingest`, see Quick start
+   uv run regtrust agent run kb-ai-full
+   ```
+   The report at the end says PASS or FAIL against the GapBench pass marks.
+
+Your key stays on your machine: `.env` is listed in `.gitignore`, so git never commits it, and
+`.env.example` holds only the empty names. Never paste a key into a file other than `.env`, an
+issue or a pull request. If a key leaks, delete it in AI Studio or the Console and make a new one.
+
+The Gemini free tier has rate limits, so a run can take a while; the SDK waits and retries by
+itself. Google may use free-tier prompts to improve its products, so only fictional and public
+data may ever be sent through it (`G-058`). Everything in GapBench is fictional or public.
 
 Each run writes `runs/<run>.json` (scored by GapBench) and a model transcript next to it.
 
