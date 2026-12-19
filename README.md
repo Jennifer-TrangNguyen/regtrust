@@ -1,9 +1,8 @@
 # RegTrust
 
-**An AI agent audits financial institutions' policies against Singapore (MAS) regulations. A second AI audits the agent.**
+**An AI agent audits financial institutions' policies against Singapore (MAS) regulations, with a second AI auditing the first one.**
 
-> Work in progress. The regulation pipeline (component 1) is done. The audit agent, the benchmark
-> and the auditor follow; see the roadmap below.
+> Work in progress. This project showcases how much intervention that human professionals should put in the loop, especially in the verifying phase!
 
 Banks are starting to use AI for compliance work, but an AI that misses a gap, invents one, or
 cites a rule that was replaced last year is worse than no AI at all. RegTrust builds both sides:
