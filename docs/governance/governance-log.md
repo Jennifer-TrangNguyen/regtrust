@@ -84,6 +84,7 @@ A living record of each design decision in RegTrust and the paragraph of the
 | G-059 | Core guardrails: no citation without reading, read budget, untrusted-text wrapping, stop rules, pending check | 1.10(a), 5.22(b), 5.15, 5.9, 2.5(b), 5.17 | proposed |
 | G-060 | The loop, not the model, decides when a full review is finished | 5.14, 5.23(a), 5.23(d) | proposed |
 | G-061 | Model pin changed to `gemini-3.5-flash-lite`: `gemini-2.5-flash` is closed to new users | 5.11(d), 5.25(a), 1.10(d), 5.10 | proposed |
+| G-062 | Review decisions are an append-only log with a named person; reports read only the latest approved or edited decision | 5.9, 5.9(c), 2.5(b), fn 13, 5.17, 5.23(a) | proposed |
 
 ---
 
@@ -937,7 +938,9 @@ A living record of each design decision in RegTrust and the paragraph of the
 ### G-054 · Dashboards and reports show approved findings only, with a trust strip
 
 - **Date:** 2026-12-15 · **Status:** decided by Trang on 2026-12-15 (approved findings only, a
-  lean Board view plus an analyst view); trust strip proposed. **Built:** not yet (plan item E).
+  lean Board view plus an analyst view); trust strip proposed. **Built:** 2026-12-19, first version: review log (G-062),
+  reporting data layer, Streamlit Board and analyst views, CSV export. Change funnel, burn-down,
+  remediation timeline and control 2x2 wait for the data they need.
 - **Decision:** Every chart, report pack and executive summary is built only from findings a
   person has approved. Two views: a Board view (two or three charts, a headline sentence) and a
   management and analyst view (heatmap, change funnel, remediation timeline, burn-down, control
@@ -1082,3 +1085,24 @@ A living record of each design decision in RegTrust and the paragraph of the
   substitution: there is no automatic fallback (`G-036`). The first GapBench run on the new pin
   is its test before use (5.10, 5.25(a)). **Limitation:** a Flash-Lite model may reason less well
   than a full Flash or Pro model; GapBench will show whether it meets the pass marks.
+
+### G-062 · Review decisions are an append-only log with a named person; reports read only the latest approved or edited decision
+
+- **Date:** 2026-12-19 · **Status:** proposed
+- **Decision:** A person records a decision on each finding with `regtrust review decide`:
+  approved, edited (with a corrected status or reason) or rejected (with a note saying why). The
+  decision names the person; names that stand for software ("agent", "Claude", "code" and
+  similar) are refused. Decisions are appended to a `reviews` table in a local DuckDB file and
+  never updated or deleted; the latest decision for a finding is the one in force. The review
+  queue (`regtrust review queue`) lists every finding, undecided first, then by tier, and filters
+  nothing. Reports, the CSV export and the dashboard use only findings whose latest decision is
+  approved or edited; pending and rejected findings are counted on the trust strip but never shown
+  as results. The dashboard's demo mode uses GapBench's reference run with simulated decisions and
+  says so in a banner on every page.
+- **Paragraphs:** `mas-airm:5.9` and `5.9(c)` human oversight and approval. `2.5(b)` and footnote
+  13 human oversight of AI outputs. `5.17` documentation for reproducibility. `5.23(a)` monitoring.
+- **How it is satisfied:** This is the mechanism behind `G-013` and `G-054`: nothing the agent
+  writes reaches a reader until a named person approves it (5.9(c)). The append-only history shows
+  who decided what and when, including decisions later reversed (5.17). The share of decisions
+  that edit or reject a finding is the reviewer overturn rate of `G-018`, shown on every view
+  (5.23(a)).

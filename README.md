@@ -157,6 +157,28 @@ data may ever be sent through it (`G-058`). Everything in GapBench is fictional 
 
 Each run writes `runs/<run>.json` (scored by GapBench) and a model transcript next to it.
 
+## Review and reporting
+
+Every finding leaves the agent as `pending`. A person approves, edits or rejects each one, and
+only approved or edited findings reach a report (G-013, G-054, G-062).
+
+```bash
+uv run regtrust review queue runs/<run>.json                       # findings in review order
+uv run regtrust review decide runs/<run>.json <finding_id> approved --by "Your Name"
+uv run regtrust review decide runs/<run>.json <finding_id> rejected --by "Your Name" --note "why"
+uv run regtrust report export runs/<run>.json -o approved.csv       # for Power BI or Excel
+uv sync --extra dashboard
+uv run regtrust report app --run runs/<run>.json                    # Board and analyst views
+uv run regtrust report app --demo                                   # demo data, clearly marked
+```
+
+The Board view shows a headline sentence, open gaps by priority tier, and the agent's benchmark
+scores against a no-AI baseline. The analyst view adds a heatmap of regulation parts by policy
+area, a treemap of obligations, and the approved findings table. Every view carries a trust
+strip: share human-reviewed, GapBench result, reviewer overturn rate, and which regulation text
+was used. The change funnel, open-gap burn-down, remediation timeline and control 2x2 are planned;
+they need change-mode runs over time, remediation dates and control assessment (plan D).
+
 ## Roadmap
 
 | # | Component | Status |
@@ -168,7 +190,7 @@ Each run writes `runs/<run>.json` (scored by GapBench) and a model transcript ne
 | 3b | Insurance: MAS Notice 314, a fictional life insurer (Kestrel Bay Life), a GapBench case | Built: case `kb-aml-life-full`, 28 obligations; answer key reviewed by Trang, outside review pending (G-048) |
 | 2b | Regulatory intelligence: plain-English summary of each substantive change, human-approved, compiled into a weekly digest | Designed (G-053) |
 | 2c | Control assessment: regulation → policy → control → evidence; test of design by the agent, test of operating effectiveness in plain code | Designed (G-049 to G-052) |
-| 6b | Reporting: Board view and analyst view built from approved findings only, with a trust strip | Designed (G-054) |
+| 6b | Reporting: Board view and analyst view built from approved findings only, with a trust strip | Built, first version: review log, Board and analyst dashboard, CSV export (G-054, G-062) |
 | 4 | Layer 2: offline auditor (benchmark scoring, judge calibration) | Planned |
 | 5 | Layer 2: live auditor (per-run checks, audit reports, human review queue) | Planned |
 | 6 | Scorecard and regression monitoring | Planned |
