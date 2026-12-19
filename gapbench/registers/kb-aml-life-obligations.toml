@@ -1,0 +1,321 @@
+# Kestrel Bay Life: obligations register for the AML/CFT Policy against MAS Notice 314.
+#
+# FICTIONAL. PROPOSED in the insurance GapBench PR (governance log G-048); not yet agreed.
+# The register is the insurer's CLAIM about which clause meets each obligation, not the truth.
+# The agent may read this file; it must never read gapbench/answers/.
+# Field meanings: see kb-ai-obligations.toml.
+
+register_id = "kb-aml-life-obligations"
+version = "v1"
+policy_id = "kb-aml-life-policy"
+regulation = "mas-n314"
+regulation_version = "2025-06-30"
+fictional = true
+
+[[obligation]]
+req_id = "mas-n314:4.1"
+para_id = "mas-n314:4.1"
+item = ""
+version = "2025-06-30"
+text_hash = "1a5b2709ae2f03d4"
+quote = "identify, assess and understand, its money laundering and terrorism financing risks"
+obligation = "Identify and assess ML/TF risks for customers, their countries, the countries the insurer operates in, and products, services, transactions and delivery channels."
+risk = "S3"
+mapped_clauses = ["kb-aml-life-policy:2.1"]
+
+[[obligation]]
+req_id = "mas-n314:4.2"
+para_id = "mas-n314:4.2"
+item = ""
+version = "2025-06-30"
+text_hash = "6c5ad5b468124dcb"
+quote = "keeping the direct life insurer’s risk assessments up-to-date"
+obligation = "Risk assessments are documented, consider all risk factors, are kept up to date and can be given to MAS."
+risk = "S2"
+mapped_clauses = ["kb-aml-life-policy:2.2"]
+
+[[obligation]]
+req_id = "mas-n314:4.3(a)"
+para_id = "mas-n314:4.3"
+item = "(a)"
+version = "2025-06-30"
+text_hash = "a08ab6998961b97b"
+quote = "which are approved by senior management"
+obligation = "AML/CFT policies, procedures and controls are approved by senior management."
+risk = "S3"
+mapped_clauses = ["kb-aml-life-policy:1.2"]
+
+[[obligation]]
+req_id = "mas-n314:5.2"
+para_id = "mas-n314:5.2"
+item = ""
+version = "2025-06-30"
+text_hash = "58f2c6a8ecfb544a"
+quote = "prior to the launch or use of such products, practices and technologies"
+obligation = "Assess the ML/TF risks of new products, practices and technologies before they are launched or used, and mitigate them."
+risk = "S3"
+mapped_clauses = ["kb-aml-life-policy:2.3"]
+
+[[obligation]]
+req_id = "mas-n314:6.1"
+para_id = "mas-n314:6.1"
+item = ""
+version = "2025-06-30"
+text_hash = "898c34f4e59fb946"
+quote = "No direct life insurer shall deal with any person on an anonymous basis"
+obligation = "Never deal with anyone on an anonymous basis or under a fictitious name."
+risk = "S4"
+mapped_clauses = ["kb-aml-life-policy:3.1"]
+
+[[obligation]]
+req_id = "mas-n314:6.5"
+para_id = "mas-n314:6.5"
+item = ""
+version = "2025-06-30"
+text_hash = "c9ba8cfc92711673"
+quote = "nationality"
+obligation = "Obtain at least the listed identification information, including nationality for natural persons."
+risk = "S2"
+mapped_clauses = ["kb-aml-life-policy:3.2"]
+
+[[obligation]]
+req_id = "mas-n314:6.8"
+para_id = "mas-n314:6.8"
+item = ""
+version = "2025-06-30"
+text_hash = "14441aea1020ea4c"
+quote = "verify the identity of the customer using reliable, independent source data, documents or information"
+obligation = "Verify each customer's identity, and for legal persons their legal form, existence and powers, from reliable independent sources."
+risk = "S3"
+mapped_clauses = ["kb-aml-life-policy:3.3"]
+
+[[obligation]]
+req_id = "mas-n314:6.9"
+para_id = "mas-n314:6.9"
+item = ""
+version = "2025-06-30"
+text_hash = "02701b635cfe273a"
+quote = "as soon as a beneficiary is identified or designated"
+obligation = "As soon as a beneficiary is named or designated, obtain the name, or enough information to identify a class beneficiary at payout."
+risk = "S3"
+mapped_clauses = ["kb-aml-life-policy:4.1"]
+
+[[obligation]]
+req_id = "mas-n314:6.15"
+para_id = "mas-n314:6.15"
+item = ""
+version = "2025-06-30"
+text_hash = "cff7eaa9d83a9e56"
+quote = "inquire if there exists any beneficial owner of a customer or beneficial owner of a beneficiary"
+obligation = "Inquire whether a customer, or a beneficiary, has any beneficial owner."
+risk = "S3"
+mapped_clauses = ["kb-aml-life-policy:4.2"]
+
+[[obligation]]
+req_id = "mas-n314:6.21"
+para_id = "mas-n314:6.21"
+item = ""
+version = "2025-06-30"
+text_hash = "4e2c99337cb6f752"
+quote = "refund of premium upon the avoidance, cancellation or termination of a life policy"
+obligation = "Identify and verify a payee who is not the customer before any payment on a life policy, including premium refunds on cancellation."
+risk = "S3"
+mapped_clauses = ["kb-aml-life-policy:6.1"]
+
+[[obligation]]
+req_id = "mas-n314:6.26"
+para_id = "mas-n314:6.26"
+item = ""
+version = "2025-06-30"
+text_hash = "ceca7b0d31c9fb67"
+quote = "detect and report suspicious, complex, unusually large or unusual patterns of transactions"
+obligation = "Have monitoring systems, proportionate to size and complexity, that monitor business relations and detect and report unusual transactions."
+risk = "S3"
+mapped_clauses = ["kb-aml-life-policy:5.1"]
+
+[[obligation]]
+req_id = "mas-n314:6.28"
+para_id = "mas-n314:6.28"
+item = ""
+version = "2025-06-30"
+text_hash = "b24f0bc688c2c383"
+quote = "kept up-to-date by undertaking reviews of existing CDD data, documents and information"
+obligation = "Keep CDD data relevant and up to date through reviews, particularly for higher-risk customers."
+risk = "S2"
+mapped_clauses = ["kb-aml-life-policy:5.1"]
+
+[[obligation]]
+req_id = "mas-n314:6.31"
+para_id = "mas-n314:6.31"
+item = ""
+version = "2025-06-30"
+text_hash = "68959f41e4859221"
+quote = "non-face-to-face business relations"
+obligation = "Have policies and procedures for the specific risks of non-face-to-face business relations."
+risk = "S2"
+mapped_clauses = ["kb-aml-life-policy:3.3"]
+
+[[obligation]]
+req_id = "mas-n314:6.35"
+para_id = "mas-n314:6.35"
+item = ""
+version = "2025-06-30"
+text_hash = "69254af31811063f"
+quote = "before the direct life insurer establishes business relations with the customer"
+obligation = "Complete verification of customers, persons acting for them and their beneficial owners before establishing business relations."
+risk = "S3"
+mapped_clauses = ["kb-aml-life-policy:3.4"]
+
+[[obligation]]
+req_id = "mas-n314:6.38"
+para_id = "mas-n314:6.38"
+item = ""
+version = "2025-06-30"
+text_hash = "d7fdeba2432ecada"
+quote = "at the time of payout"
+obligation = "Verify the identity of beneficiaries, and of beneficiaries' beneficial owners, at the time of payout."
+risk = "S3"
+mapped_clauses = ["kb-aml-life-policy:6.2"]
+
+[[obligation]]
+req_id = "mas-n314:6.39"
+para_id = "mas-n314:6.39"
+item = ""
+version = "2025-06-30"
+text_hash = "a98e3283e4197909"
+quote = "including making any payment to a payee or beneficiary"
+obligation = "Where CDD cannot be completed, do not start or continue business relations, including making any payment to a payee or beneficiary, and consider an STR."
+risk = "S4"
+mapped_clauses = ["kb-aml-life-policy:7.4"]
+
+[[obligation]]
+req_id = "mas-n314:6.44"
+para_id = "mas-n314:6.44"
+item = ""
+version = "2025-06-30"
+text_hash = "dee02650af3e9b42"
+quote = "on a periodic basis after the direct life insurer establishes business relations with the customer"
+obligation = "Screen customers and related persons at onboarding, periodically, and when lists or related persons change."
+risk = "S3"
+mapped_clauses = ["kb-aml-life-policy:5.3"]
+
+[[obligation]]
+req_id = "mas-n314:6.45"
+para_id = "mas-n314:6.45"
+item = ""
+version = "2025-06-30"
+text_hash = "b50e44ea4af9a8b7"
+quote = "screen, at the time of payout, each"
+obligation = "At payout, screen each payee, beneficiary and beneficial owner of a beneficiary against ML/TF information sources and authorities' lists."
+risk = "S4"
+mapped_clauses = ["kb-aml-life-policy:6.2"]
+
+[[obligation]]
+req_id = "mas-n314:7.4"
+para_id = "mas-n314:7.4"
+item = ""
+version = "2025-06-30"
+text_hash = "2fcbea59e748e5c8"
+quote = "shall not perform simplified CDD measures"
+obligation = "Never apply simplified CDD for FATF countermeasure or inadequate-AML/CFT jurisdictions, or where ML/TF is suspected."
+risk = "S4"
+mapped_clauses = ["kb-aml-life-policy:7.1"]
+
+[[obligation]]
+req_id = "mas-n314:8.2"
+para_id = "mas-n314:8.2"
+item = ""
+version = "2025-06-30"
+text_hash = "3a21d263f627ea0f"
+quote = "any beneficiary"
+obligation = "Determine whether a customer, beneficiary, person acting for the customer, connected party or beneficial owner is a PEP or a PEP's family member or close associate."
+risk = "S3"
+mapped_clauses = ["kb-aml-life-policy:7.2"]
+
+[[obligation]]
+req_id = "mas-n314:8.3(a)"
+para_id = "mas-n314:8.3"
+item = "(a)"
+version = "2025-06-30"
+text_hash = "b65f1b2fd5908482"
+quote = "including making any payment to a beneficiary"
+obligation = "For PEPs, obtain senior management approval to establish or continue business relations, including any payment to a beneficiary."
+risk = "S3"
+mapped_clauses = ["kb-aml-life-policy:7.3"]
+
+[[obligation]]
+req_id = "mas-n314:9.3"
+para_id = "mas-n314:9.3"
+item = ""
+version = "2025-06-30"
+text_hash = "e610e5fa39b0363c"
+quote = "No direct life insurer shall rely on a third party to conduct ongoing monitoring"
+obligation = "Never rely on a third party for ongoing monitoring of business relations."
+risk = "S4"
+mapped_clauses = ["kb-aml-life-policy:5.1"]
+
+[[obligation]]
+req_id = "mas-n314:10.3"
+para_id = "mas-n314:10.3"
+item = ""
+version = "2025-06-30"
+text_hash = "e381206615dc840a"
+quote = "a period of at least 5 years following the termination of such business relations"
+obligation = "Keep CDD records at least 5 years after business relations end, and transaction records at least 5 years after the transaction."
+risk = "S2"
+mapped_clauses = ["kb-aml-life-policy:9.1"]
+
+[[obligation]]
+req_id = "mas-n314:12.2"
+para_id = "mas-n314:12.2"
+item = ""
+version = "2025-06-30"
+text_hash = "5aab038747b07b33"
+quote = "regardless of the amount of the transaction"
+obligation = "Promptly report suspicious transactions, including attempts, to STRO regardless of amount, and copy MAS on request."
+risk = "S4"
+mapped_clauses = ["kb-aml-life-policy:8.1"]
+
+[[obligation]]
+req_id = "mas-n314:12.5"
+para_id = "mas-n314:12.5"
+item = ""
+version = "2025-06-30"
+text_hash = "064aafbad4b97044"
+quote = "the direct life insurer shall consider filing an STR"
+obligation = "Where a beneficiary or a beneficiary's beneficial owner is a PEP and higher risks are identified, consider filing an STR."
+risk = "S2"
+mapped_clauses = ["kb-aml-life-policy:8.2"]
+
+[[obligation]]
+req_id = "mas-n314:13.10"
+para_id = "mas-n314:13.10"
+item = ""
+version = "2025-06-30"
+text_hash = "d99589739eb110ec"
+quote = "appointment of an AML/CFT compliance officer at the management level"
+obligation = "Appoint an AML/CFT compliance officer at management level."
+risk = "S3"
+mapped_clauses = ["kb-aml-life-policy:10.1"]
+
+[[obligation]]
+req_id = "mas-n314:13.12"
+para_id = "mas-n314:13.12"
+item = ""
+version = "2025-06-30"
+text_hash = "4e493c3d1b8b72b7"
+quote = "maintain an audit function that is adequately resourced and independent"
+obligation = "Maintain an independent, adequately resourced audit function that regularly assesses AML/CFT controls and compliance."
+risk = "S3"
+mapped_clauses = ["kb-aml-life-policy:10.2"]
+
+[[obligation]]
+req_id = "mas-n314:13.14"
+para_id = "mas-n314:13.14"
+item = ""
+version = "2025-06-30"
+text_hash = "29ec49b4435976a1"
+quote = "officers, employees and agents"
+obligation = "Regularly train officers, employees and agents on AML/CFT laws, ML/TF trends and internal policies."
+risk = "S2"
+mapped_clauses = ["kb-aml-life-policy:10.3"]

@@ -503,6 +503,7 @@ def test_real_benchmark_files_load_and_reference_real_clauses():
         "kb-aml-sg-full",
         "kb-aml-hk-full",
         "kb-aml-sg-change-2025",
+        "kb-aml-life-full",
     } <= set(cases)
     for case_id in cases:
         loaded = load_case(case_id)
@@ -515,7 +516,9 @@ def test_real_benchmark_files_load_and_reference_real_clauses():
             assert set(ob.mapped_clauses) <= clause_ids, ob.req_id
 
 
-@pytest.mark.parametrize("case_id", ["kb-ai-full", "kb-aml-sg-full", "kb-aml-hk-full"])
+@pytest.mark.parametrize(
+    "case_id", ["kb-ai-full", "kb-aml-sg-full", "kb-aml-hk-full", "kb-aml-life-full"]
+)
 def test_real_full_review_keys_have_every_status_and_s4_gaps(case_id: str):
     key = load_case(case_id).answers.items
     assert {a.status for a in key} == {Status.COVERED, Status.PARTLY_COVERED, Status.MISSING}

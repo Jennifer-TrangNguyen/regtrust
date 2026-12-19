@@ -838,7 +838,8 @@ A living record of each design decision in RegTrust and the paragraph of the
 ### G-048 · Insurance is in scope: MAS Notice 314 and a fictional life insurer, Kestrel Bay Life
 
 - **Date:** 2026-12-15 · **Status:** decided by Trang on 2026-12-15 (context update in the project
-  thread, plan item B). **Built:** not yet.
+  thread, plan item B). **Built:** 2026-12-19, case `kb-aml-life-full`; answer key awaiting
+  Trang's review.
 - **Decision:** Add MAS Notice 314 (AML/CFT for life insurers) as a regulation source, a fictional
   life insurer "Kestrel Bay Life" with its own AML/CFT policy and obligations register, and a
   GapBench full-review case with planted gaps. Claude builds the plumbing; Trang reviews the planted
