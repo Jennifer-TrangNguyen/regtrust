@@ -2,12 +2,12 @@
 #
 # HARNESS ONLY. The agent must never read this directory. Field meanings: see kb-ai-full.toml.
 #
-# Labelled by Claude, 2026-12-19. Needs review by Trang and the outside reviewer (G-019, G-029)
-# before benchmark results are relied on.
+# Labelled by Claude, 2026-12-19. Reviewed and confirmed by Trang, 2026-12-19. Still needs the
+# outside reviewer (G-019, G-029) before benchmark results are relied on.
 
 case_id = "kb-aml-life-full"
 key_version = "v1"
-labelled_by = "Claude (draft); review pending"
+labelled_by = "Claude (draft); reviewed by Trang 2026-12-19; outside review pending"
 
 [[item]]
 req_id = "mas-n314:4.1"
