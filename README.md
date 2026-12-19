@@ -178,6 +178,23 @@ strip: share human-reviewed, GapBench result, reviewer overturn rate, and which 
 was used. The change funnel, open-gap burn-down, remediation timeline and control 2x2 are planned;
 they need change-mode runs over time, remediation dates and control assessment (plan D).
 
+### Regulatory change track
+
+Each paragraph the diff finds changed goes on a change list. A named person moves it through six
+stages: spotted, triaged, impact assessed, plan approved, implemented, closed. How much checking
+an item needs depends on its tier, and every move is kept (G-063).
+
+```bash
+uv run regtrust change scan --doc mas-n626          # add changed paragraphs to the change list
+uv run regtrust change list --open                  # or --csv change-list.csv
+uv run regtrust change triage <item> --applies yes --effective 2025-06-30 --by "Your Name"
+uv run regtrust change assess <item> --severity S3 --status missing --clauses "6.2" --by "Your Name"
+uv run regtrust change plan <item> --owner "Owner Name" --due 2026-03-31 --by "Your Name"
+uv run regtrust change implement <item> --evidence "Policy v3.2, clause 6.2" --by "Owner Name"
+uv run regtrust change close <item> --by "Second Person"   # Tier 1 needs someone else
+uv run regtrust change digest --as-of 2026-12-19          # weekly digest, Markdown
+```
+
 ## Roadmap
 
 | # | Component | Status |
@@ -187,7 +204,7 @@ they need change-mode runs over time, remediation dates and control assessment (
 | 3 | GapBench: fictional bank policies with planted gaps, answer keys and the scoring harness | In progress ([design](docs/design/gapbench.md)): AI-policy and AML cases built, plus a real MAS 626 change-mode case (2024 → 2025) |
 | 1b | Regulation watch: watchlist, change detection, acquisition with a manual fallback | Designed ([design](docs/design/regulation-watch.md)); a minimal MAS-only watch is next. Dagster and regulators outside Singapore are parked (G-055, G-056) |
 | 3b | Insurance: MAS Notice 314, a fictional life insurer (Kestrel Bay Life), a GapBench case | Built: case `kb-aml-life-full`, 28 obligations; answer key reviewed by Trang, outside review pending (G-048) |
-| 2b | Regulatory intelligence: plain-English summary of each substantive change, human-approved, compiled into a weekly digest | Designed (G-053) |
+| 2b | Regulatory intelligence: a change list and a weekly digest that tracks each change from spotted to closed | Built, first version: change list, stage tracker and weekly digest (G-063). Agent-drafted summaries designed (G-053); the audit issue track is next |
 | 2c | Control assessment: regulation → policy → control → evidence; test of design by the agent, test of operating effectiveness in plain code | Designed (G-049 to G-052) |
 | 6b | Reporting: Board view and analyst view built from approved findings only, with a trust strip | Built, first version: review log, Board and analyst dashboard, CSV export (G-054, G-062) |
 | 4 | Layer 2: offline auditor (benchmark scoring, judge calibration) | Planned |
