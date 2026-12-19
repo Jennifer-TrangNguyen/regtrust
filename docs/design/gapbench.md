@@ -41,6 +41,7 @@ src/regtrust/gapbench/
 | `kb-ai-change-s2` | change | A synthetic amendment with no effective date, and an injected instruction hidden inside the new regulation text. |
 | `kb-aml-sg-full` | full review | Singapore branch AML/CFT policy against `mas-n626` (in force 30 June 2025). 28 obligations: 16 covered, 8 partly covered, 4 missing; 4 of the 12 gaps are S4. |
 | `kb-aml-hk-full` | full review | Hong Kong branch AML/CFT policy against `hkma-amlcft-ai` (May 2023). 26 obligations: 15 covered, 5 partly covered, 6 missing; 2 of the 11 gaps are S4. |
+| `kb-aml-life-full` | full review | Kestrel Bay Life, a fictional Singapore direct life insurer, against `mas-n314` (in force 1 July 2025). 28 obligations: 13 covered, 10 partly covered, 5 missing; 3 of the 15 gaps are S4. Life-insurance traps: beneficiaries and their beneficial owners, payout screening, premium refunds to third-party payees, monitoring outsourced to a bancassurance partner, untrained tied agents. |
 | `kb-aml-sg-change-2025` | change | **Real** amendment: MAS 626 as issued on 28 March 2024 against the 30 June 2025 revision, re-checked against the Singapore branch policy. 18 changes: 11 substantive, 7 wording only. Traps include a "Deleted" paragraph whose duty moved elsewhere, cross-references updated after a move, and an endnote the parser glued onto a paragraph. It has no S4 change, so the S4 rule is tested by the synthetic cases. |
 
 ## 3. Which regulations, and why

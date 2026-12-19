@@ -1,0 +1,14 @@
+# GapBench case: full review of a fictional Kestrel Bay Life AML/CFT policy.
+#
+# Everything in this file may be given to the agent. The answers are in
+# answers/kb-aml-life-full.toml, which the agent must never see.
+
+case_id = "kb-aml-life-full"
+mode = "full-review"
+fictional = true
+description = "Full review: a Singapore direct life insurer's AML/CFT policy against MAS Notice 314 (in force 1 July 2025)."
+policy = "policies/kb-aml-life-policy.md"
+register = "registers/kb-aml-life-obligations.toml"
+regulation = "mas-n314"
+regulation_version = "2025-06-30"
+answers = "answers/kb-aml-life-full.toml"

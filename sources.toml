@@ -47,6 +47,22 @@ page = "https://www.mas.gov.sg/regulation/guidelines/guidelines-on-artificial-in
   url = "https://www.mas.gov.sg/-/media/mas-media-library/regulation/guidelines/bd/guidelines-on-artificial-intelligence-risk-management-for-financial-institutions/guidelines-on-artificial-intelligence-risk-management.pdf"
 
 [[document]]
+id = "mas-n314"
+title = "MAS Notice 314: Prevention of Money Laundering and Countering the Financing of Terrorism - Direct Life Insurers"
+jurisdiction = "SG"
+regulator = "MAS"
+topic = "aml-cft"
+page = "https://www.mas.gov.sg/regulation/notices/notice-314"
+
+  # Issued 30 June 2025 under section 16 of the FSM Act 2022, in effect from 1 July 2025 (G-048).
+  # The PDF was supplied by hand (`regtrust import`): MAS refuses automated downloads from cloud
+  # machines (G-039). The URL below is the notice page, not a direct PDF link.
+  [[document.version]]
+  label = "2025-06-30"
+  status = "in-force"
+  url = "https://www.mas.gov.sg/regulation/notices/notice-314"
+
+[[document]]
 id = "hkma-amlcft-ai"
 title = "HKMA Guideline on Anti-Money Laundering and Counter-Financing of Terrorism (For Authorized Institutions)"
 jurisdiction = "HK"
