@@ -246,6 +246,122 @@ def cmd_agent_tools(args: argparse.Namespace) -> int:
     return 0
 
 
+def _reviews(args: argparse.Namespace):
+    from .review.log import ReviewLog
+
+    return ReviewLog(_data_dir(args) / "reviews.duckdb")
+
+
+def cmd_review_queue(args: argparse.Namespace) -> int:
+    from .review.log import load_run
+
+    run = load_run(args.run)
+    with _reviews(args) as log:
+        items = log.queue(run)
+    pending = sum(1 for q in items if q.decision.value == "pending")
+    print(f"Run {run.run_id}: {len(items)} findings, {pending} awaiting a decision")
+    for q in items:
+        f = q.finding
+        who = f" by {q.reviewer}" if q.reviewer else ""
+        print(
+            f"  [{q.decision.value:8}{who}] tier {q.tier} {q.risk.value} "
+            f"{f.status.value:14} {f.requirement_id}  {f.finding_id}"
+        )
+        print(f"      {f.reason}")
+    return 0
+
+
+def cmd_review_decide(args: argparse.Namespace) -> int:
+    from .review.log import load_run
+
+    run = load_run(args.run)
+    with _reviews(args) as log:
+        try:
+            log.decide(
+                run,
+                args.finding,
+                args.decision,
+                args.by,
+                status=args.status,
+                reason=args.reason,
+                note=args.note,
+            )
+        except ValueError as e:
+            print(f"refused: {e}")
+            return 1
+    print(f"ok    {args.finding}: {args.decision} by {args.by}")
+    return 0
+
+
+def cmd_report_export(args: argparse.Namespace) -> int:
+    import csv
+
+    from .reporting.data import build
+    from .review.log import load_run
+
+    run = load_run(args.run)
+    with Store(_data_dir(args) / "regtrust.duckdb") as store, _reviews(args) as log:
+        data = build(run, log, store, with_benchmark=False)
+    with open(args.output, "w", newline="", encoding="utf-8") as fh:
+        w = csv.writer(fh)
+        w.writerow(
+            [
+                "finding_id",
+                "requirement_id",
+                "regulation_part",
+                "policy_area",
+                "status",
+                "risk",
+                "tier",
+                "reviewer",
+                "edited",
+                "reason",
+            ]
+        )
+        for r in data.rows:
+            w.writerow(
+                [
+                    r.finding_id,
+                    r.requirement_id,
+                    r.regulation_part,
+                    r.policy_area,
+                    r.status.value,
+                    r.risk.value,
+                    r.tier,
+                    r.reviewer,
+                    r.edited,
+                    r.reason,
+                ]
+            )
+    print(
+        f"ok    {len(data.rows)} approved findings -> {args.output} "
+        f"({data.trust.pending} pending and {data.trust.rejected} rejected left out)"
+    )
+    return 0
+
+
+def cmd_report_app(args: argparse.Namespace) -> int:
+    import subprocess
+
+    app = Path(__file__).parent / "reporting" / "app.py"
+    extra = ["--demo"] if args.demo else ["--run", args.run]
+    if not args.demo and not args.run:
+        print("give --run runs/<run>.json, or --demo")
+        return 1
+    cmd = [
+        sys.executable,
+        "-m",
+        "streamlit",
+        "run",
+        str(app),
+        "--",
+        *extra,
+        "--data",
+        str(_data_dir(args)),
+    ]
+    return subprocess.call(cmd)
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="regtrust", description=__doc__)
     parser.add_argument("--data", help="data folder (default: ./data or $REGTRUST_DATA)")
@@ -325,6 +441,36 @@ def build_parser() -> argparse.ArgumentParser:
     p = asub.add_parser("tools", help="print the tool definitions the model sees for a case")
     p.add_argument("case")
     p.set_defaults(func=cmd_agent_tools)
+
+    review = sub.add_parser("review", help="human review of Layer 1 findings (G-013)")
+    rsub = review.add_subparsers(dest="review_command", required=True)
+    p = rsub.add_parser("queue", help="list a run's findings in review order, with decisions")
+    p.add_argument("run", help="run output JSON")
+    p.set_defaults(func=cmd_review_queue)
+    p = rsub.add_parser("decide", help="record your decision on one finding")
+    p.add_argument("run", help="run output JSON")
+    p.add_argument("finding", help="finding id, from `review queue`")
+    p.add_argument("decision", choices=["approved", "edited", "rejected"])
+    p.add_argument("--by", required=True, help="your name: the person making the decision")
+    p.add_argument(
+        "--status",
+        choices=["covered", "partly-covered", "missing"],
+        help="edited only: the corrected status",
+    )
+    p.add_argument("--reason", help="edited only: the corrected reason")
+    p.add_argument("--note", help="why (required for a rejection)")
+    p.set_defaults(func=cmd_review_decide)
+
+    report = sub.add_parser("report", help="reports and dashboards from approved findings")
+    psub = report.add_subparsers(dest="report_command", required=True)
+    p = psub.add_parser("app", help="open the dashboard (needs the 'dashboard' extra)")
+    p.add_argument("--run", help="run output JSON")
+    p.add_argument("--demo", action="store_true", help="demo data, clearly marked")
+    p.set_defaults(func=cmd_report_app)
+    p = psub.add_parser("export", help="approved findings as CSV (for Power BI or Excel)")
+    p.add_argument("run", help="run output JSON")
+    p.add_argument("-o", "--output", default="approved-findings.csv")
+    p.set_defaults(func=cmd_report_export)
     return parser
 
 
