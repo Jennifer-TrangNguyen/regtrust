@@ -85,6 +85,7 @@ A living record of each design decision in RegTrust and the paragraph of the
 | G-060 | The loop, not the model, decides when a full review is finished | 5.14, 5.23(a), 5.23(d) | proposed |
 | G-061 | Model pin changed to `gemini-3.5-flash-lite`: `gemini-2.5-flash` is closed to new users | 5.11(d), 5.25(a), 1.10(d), 5.10 | proposed |
 | G-062 | Review decisions are an append-only log with a named person; reports read only the latest approved or edited decision | 5.9, 5.9(c), 2.5(b), fn 13, 5.17, 5.23(a) | proposed |
+| G-063 | The regulatory change track: named stages, named people, checking scaled to tier | 5.9, 5.9(c), 2.5(b), fn 13, 5.17, 5.23(a) | proposed |
 
 ---
 
@@ -1106,3 +1107,38 @@ A living record of each design decision in RegTrust and the paragraph of the
   who decided what and when, including decisions later reversed (5.17). The share of decisions
   that edit or reject a finding is the reviewer overturn rate of `G-018`, shown on every view
   (5.23(a)).
+
+### G-063 · The regulatory change track: each changed paragraph moves through named stages, by named people, with checking scaled to its tier
+
+- **Date:** 2026-12-19 · **Status:** proposed. **Built:** first version (plan item C, change
+  track only; the audit issue track comes later).
+- **Decision:** `regtrust change scan` puts every changed paragraph found by the diff on a change
+  list. A person then moves each item through six stages, taken from regulatory change practice
+  (ServiceNow's regulatory change workflow, Wolters Kluwer) and recorded in the plan C design doc:
+  spotted, triaged (does it apply?), impact assessed, plan approved, implemented, closed. Each
+  move names the person, is appended to a `change_moves` table and is never updated or deleted;
+  an item's state is replayed from its moves. Rules in code:
+  - a change that does not apply closes only with a reason, and stays on the list;
+  - the impact assessment records severity and coverage, and the tier follows from the existing
+    GapBench rule (Tier 1: S4 or S3 gap; Tier 2: other gap; Tier 3: no gap);
+  - Tier 3 closes after assessment with a reason; Tier 1 and 2 need an approved plan with a named
+    owner and due date (IIA Global Internal Audit Standard 15.1), and evidence when implemented;
+  - a Tier 1 item must be closed by a second person, not the person who implemented it;
+  - a plan or evidence can be sent back one stage, with a reason;
+  - a due date can move only with an explanation, and every revision is counted (IIA Standard
+    15.2: an explanation for actions that miss their dates);
+  - an item can be escalated to senior management, the Risk Committee or the Audit Committee
+    (MAS Guidelines on Risk Management Practices: Internal Controls 2.6.8, 2.7.1 and 2.7.4).
+  `regtrust change digest` prints the weekly digest: open items by stage, average days to close,
+  average days added by revisions, then new, moved, sent back, overdue, escalated and closed
+  items, one line each. Who may record each kind of move (`WHO_MAY`) is left empty for Trang to
+  decide. The one-line "what changed" summary is written by a person for now; the agent-drafted
+  summary of `G-053` plugs in later, with the same approval.
+- **Paragraphs:** `mas-airm:5.9` and `5.9(c)` human oversight and approval. `2.5(b)` and footnote
+  13 human oversight of AI outputs. `5.17` documentation for reproducibility. `5.23(a)` monitoring.
+- **How it is satisfied:** No AI moves an item: every move names a person, and software names are
+  refused, as in `G-062` (5.9, 5.9(c)). The diff that starts each item is plain code. The
+  append-only moves are the audit trail of who decided what and when, including plans and evidence
+  sent back (5.17). The digest's overdue, revision and escalation counts are the monitoring view
+  (5.23(a)). **Limitation:** Tier 2 closures are not yet sampled for re-checking; the plan C design
+  recommends a quarterly sample.

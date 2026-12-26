@@ -362,6 +362,128 @@ def cmd_report_app(args: argparse.Namespace) -> int:
     return subprocess.call(cmd)
 
 
+def _changes(args: argparse.Namespace):
+    from .changes.tracker import ChangeTracker
+
+    return ChangeTracker(_data_dir(args) / "changes.duckdb")
+
+
+def cmd_change_scan(args: argparse.Namespace) -> int:
+    with Store(_data_dir(args) / "regtrust.duckdb") as store, _changes(args) as tracker:
+        for doc in _selected(args):
+            added = tracker.scan(store, doc.id)
+            print(f"{doc.id}: {len(added)} new changed paragraphs on the change list")
+    return 0
+
+
+def cmd_change_list(args: argparse.Namespace) -> int:
+    import csv
+
+    from .changes.tracker import CHANGE_LIST_COLUMNS, change_list_rows
+
+    with _changes(args) as tracker:
+        items = tracker.items()
+    if args.open:
+        items = [it for it in items if it.is_open]
+    rows = change_list_rows(items)
+    if args.csv:
+        with open(args.csv, "w", newline="") as fh:
+            w = csv.DictWriter(fh, fieldnames=CHANGE_LIST_COLUMNS)
+            w.writeheader()
+            w.writerows(rows)
+        print(f"wrote {len(rows)} rows to {args.csv}")
+        return 0
+    for it, r in zip(items, rows, strict=True):
+        tier = f"tier {r['tier']}" if r["tier"] else "no tier"
+        print(f"[{r['stage']:15}] {tier:7} {it.item_id}")
+        print(f"      {r['what changed'] or '(no summary yet)'}")
+    return 0
+
+
+def cmd_change_show(args: argparse.Namespace) -> int:
+    with _changes(args) as tracker:
+        try:
+            it = tracker.item(args.item)
+        except ValueError as e:
+            print(e)
+            return 1
+    print(f"{it.item_id}: {it.kind}, now {it.stage.value}, tier {it.tier or '-'}")
+    if it.word_diff:
+        print(f"  diff: {it.word_diff[:600]}")
+    for m in it.moves:
+        print(
+            f"  {m.at:%Y-%m-%d} {m.action:12} {m.stage_from.value} -> {m.stage_to.value} "
+            f"by {m.actor}" + (f": {m.note}" if m.note else "")
+        )
+    return 0
+
+
+def _date(text: str | None):
+    from datetime import date
+
+    return date.fromisoformat(text) if text else None
+
+
+def cmd_change_move(args: argparse.Namespace) -> int:
+    with _changes(args) as tracker:
+        try:
+            match args.change_command:
+                case "triage":
+                    tracker.triage(
+                        args.item,
+                        args.by,
+                        args.applies == "yes",
+                        reason=args.reason,
+                        effective=_date(args.effective),
+                    )
+                case "assess":
+                    tracker.assess(
+                        args.item,
+                        args.by,
+                        args.severity,
+                        args.status,
+                        clauses=args.clauses,
+                        note=args.note,
+                    )
+                case "plan":
+                    tracker.approve_plan(
+                        args.item, args.by, args.owner, _date(args.due), note=args.note
+                    )
+                case "implement":
+                    tracker.implement(args.item, args.by, args.evidence)
+                case "close":
+                    tracker.close_item(args.item, args.by, note=args.note)
+                case "send-back":
+                    tracker.send_back(args.item, args.by, args.note)
+                case "revise-due":
+                    tracker.revise_due(args.item, args.by, _date(args.due), args.note)
+                case "escalate":
+                    tracker.escalate(args.item, args.by, args.to, args.note)
+                case "summarise":
+                    tracker.summarise(args.item, args.by, args.text)
+            it = tracker.item(args.item)
+        except ValueError as e:
+            print(f"refused: {e}")
+            return 1
+    print(f"ok    {it.item_id}: now {it.stage.value} (by {args.by})")
+    return 0
+
+
+def cmd_change_digest(args: argparse.Namespace) -> int:
+    from datetime import date
+
+    from .changes.tracker import digest, render_digest
+
+    with _changes(args) as tracker:
+        text = render_digest(digest(tracker.items(), _date(args.as_of) or date.today(), args.days))
+    if args.output:
+        Path(args.output).write_text(text)
+        print(f"wrote {args.output}")
+    else:
+        print(text, end="")
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="regtrust", description=__doc__)
     parser.add_argument("--data", help="data folder (default: ./data or $REGTRUST_DATA)")
@@ -471,6 +593,60 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("run", help="run output JSON")
     p.add_argument("-o", "--output", default="approved-findings.csv")
     p.set_defaults(func=cmd_report_export)
+
+    change = sub.add_parser("change", help="regulatory change track: change list and digest")
+    csub = change.add_subparsers(dest="change_command", required=True)
+    p = with_doc(csub.add_parser("scan", help="add changed paragraphs to the change list"))
+    p.set_defaults(func=cmd_change_scan)
+    p = csub.add_parser("list", help="the change list, one line per changed paragraph")
+    p.add_argument("--open", action="store_true", help="only items not yet closed")
+    p.add_argument("--csv", help="write the list as CSV to this file")
+    p.set_defaults(func=cmd_change_list)
+    p = csub.add_parser("show", help="one item, its diff and every move")
+    p.add_argument("item")
+    p.set_defaults(func=cmd_change_show)
+
+    def move(name: str, help_text: str) -> argparse.ArgumentParser:
+        p = csub.add_parser(name, help=help_text)
+        p.add_argument("item", help="item id, from `change list`")
+        p.add_argument("--by", required=True, help="your name: the person making the move")
+        p.set_defaults(func=cmd_change_move)
+        return p
+
+    p = move("triage", "does the change apply? 'no' closes it with a reason")
+    p.add_argument("--applies", required=True, choices=["yes", "no"])
+    p.add_argument("--reason", help="required when it does not apply")
+    p.add_argument("--effective", help="effective date, YYYY-MM-DD")
+    p = move("assess", "record severity and whether the policy still covers it")
+    p.add_argument("--severity", required=True, choices=["S0", "S1", "S2", "S3", "S4"])
+    p.add_argument("--status", required=True, choices=["covered", "partly-covered", "missing"])
+    p.add_argument("--clauses", help="policy clauses affected (required for a gap)")
+    p.add_argument("--note")
+    p = move("plan", "approve the action plan: owner and due date")
+    p.add_argument("--owner", required=True)
+    p.add_argument("--due", required=True, help="YYYY-MM-DD")
+    p.add_argument("--note")
+    p = move("implement", "record the change as made, with evidence")
+    p.add_argument("--evidence", required=True)
+    p = move("close", "close: Tier 3 after assessment, others after implementation")
+    p.add_argument("--note", help="required for Tier 3: the reason")
+    p = move("send-back", "reject the plan or the evidence; the item goes back one stage")
+    p.add_argument("--note", required=True)
+    p = move("revise-due", "move the due date, with an explanation")
+    p.add_argument("--due", required=True, help="YYYY-MM-DD")
+    p.add_argument("--note", required=True)
+    p = move("escalate", "send to senior management or a committee")
+    p.add_argument(
+        "--to", required=True, choices=["senior-management", "risk-committee", "audit-committee"]
+    )
+    p.add_argument("--note", required=True)
+    p = move("summarise", "the one-line 'what changed' for the change list")
+    p.add_argument("--text", required=True)
+    p = csub.add_parser("digest", help="the weekly digest, as Markdown")
+    p.add_argument("--as-of", help="last day of the week, YYYY-MM-DD (default: today)")
+    p.add_argument("--days", type=int, default=7)
+    p.add_argument("-o", "--output", help="write to this file instead of printing")
+    p.set_defaults(func=cmd_change_digest)
     return parser
 
 
